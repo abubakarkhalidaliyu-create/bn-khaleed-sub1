@@ -2,208 +2,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water Bill - Bn Khaleed SuB</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Payment | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #17213c;
-}
-
-header {
-    background: #07143d;
-    color: white;
-    padding: 22px;
-}
-
-header h2 {
-    margin: 0;
-}
-
-header p {
-    color: #e8b83e;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.container {
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px #00000012;
-}
-
-h3 {
-    margin-top: 0;
-}
-
-label {
-    display: block;
-    margin-top: 17px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    margin-top: 7px;
-    border: 1px solid #d5d9e2;
-    border-radius: 9px;
-    font-size: 15px;
-    background: white;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 24px;
-    background: #07143d;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-button:active {
-    background: #152c68;
-}
-
-.notice {
-    background: #fff7df;
-    border-left: 4px solid #e8b83e;
-    padding: 12px;
-    margin-top: 18px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-nav {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 8px;
-}
-
-nav a {
-    color: #07143d;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
-</style>
 </head>
-
 <body>
 
-<header>
-    <h2>Bn Khaleed SuB</h2>
-    <p>PAY SMART • LIVE BETTER</p>
-</header>
-
 <div class="container">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Water Bill Payment</h2>
+    <a href="index.html">Back to Dashboard</a>
+  </header>
 
-<div class="card">
+  <main>
+    <section class="dashboard">
+      <h3>Pay Water Bill</h3>
+      <p id="message">Checking your account...</p>
 
-<h3>💧 Water Bill Payment</h3>
-<p>Enter your water service details below.</p>
+      <form id="waterForm">
 
-<label>Water Service Provider</label>
-<select id="provider">
-    <option value="">Select provider</option>
-    <option>State Water Board (Demo)</option>
-    <option>Municipal Water Service (Demo)</option>
-    <option>Other Approved Provider (Demo)</option>
-</select>
+        <label for="provider">Select Water Provider</label>
+        <select id="provider" required>
+          <option value="">Choose provider</option>
+          <option value="State Water Board">State Water Board</option>
+          <option value="Water Corporation">Water Corporation</option>
+          <option value="Other">Other</option>
+        </select>
 
-<label>Customer Account Number</label>
-<input
-    type="text"
-    id="account"
-    placeholder="Enter account number"
-    maxlength="30"
->
+        <label for="account">Customer / Account Number</label>
+        <input
+          type="text"
+          id="account"
+          required
+          placeholder="Enter customer account number"
+        >
 
-<label>Customer Name (Optional)</label>
-<input
-    type="text"
-    id="customer"
-    placeholder="Enter customer name"
->
+        <label for="amount">Amount (₦)</label>
+        <input
+          type="number"
+          id="amount"
+          min="500"
+          max="100000"
+          step="1"
+          required
+          placeholder="Enter amount"
+        >
 
-<label>Amount (₦)</label>
-<input
-    type="number"
-    id="amount"
-    placeholder="Enter amount"
-    min="100"
->
+        <button type="submit">Continue</button>
+      </form>
 
-<button onclick="continuePayment()">
-    Continue
-</button>
+      <p>
+        Water bill payments are not activated yet.
+        No payment will be taken and no bill will be processed.
+      </p>
+    </section>
+  </main>
 
-<div class="notice">
-    <b>DEMO MODE:</b> This page is a design prototype.
-    No money will be charged and no water bill will be paid.
-    Provider availability and payment details must be verified
-    through an approved service provider before real integration.
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
 </div>
 
-</div>
-</div>
-
-<nav>
-    <a href="index.html">Home</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="profile.html">Profile</a>
-</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
 <script>
-function continuePayment() {
+async function checkUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
 
-    const provider = document.getElementById("provider").value;
-    const account = document.getElementById("account").value.trim();
-    const customer = document.getElementById("customer").value.trim();
-    const amount = Number(document.getElementById("amount").value);
+  if (error || !data.user) {
+    window.location.replace("login.html");
+    return;
+  }
 
-    if (!provider || !account || !amount) {
-        alert("Please complete all required fields.");
-        return;
-    }
-
-    if (amount < 100) {
-        alert("Enter an amount of at least ₦100.");
-        return;
-    }
-
-    alert(
-        "WATER BILL DETAILS\n\n" +
-        "Provider: " + provider +
-        "\nAccount: " + account +
-        "\nCustomer: " + (customer || "Not provided") +
-        "\nAmount: ₦" + amount.toLocaleString("en-NG") +
-        "\n\nDEMO ONLY: No payment was made."
-    );
+  document.getElementById("message").textContent =
+    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
+
+document.getElementById("waterForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Water payment is not activated yet. Your details have not been submitted.";
+});
+
+checkUser();
 </script>
 
 </body>
