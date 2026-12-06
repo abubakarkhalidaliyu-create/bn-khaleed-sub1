@@ -2,233 +2,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard - Bn Khaleed SuB</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #17213c;
-}
-
-header {
-    background: #07143d;
-    color: white;
-    padding: 20px;
-}
-
-header h2 { margin: 0; }
-
-header p {
-    color: #e8b83e;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 18px;
-}
-
-.welcome {
-    background: white;
-    padding: 20px;
-    border-radius: 13px;
-    margin-bottom: 18px;
-}
-
-.welcome h3 { margin-top: 0; }
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-}
-
-.stat {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.stat small {
-    color: #788096;
-}
-
-.stat h2 {
-    color: #07143d;
-    margin-bottom: 0;
-}
-
-.section {
-    background: white;
-    margin-top: 20px;
-    padding: 20px;
-    border-radius: 13px;
-}
-
-.service {
-    display: flex;
-    justify-content: space-between;
-    padding: 13px 0;
-    border-bottom: 1px solid #edf0f5;
-    font-size: 14px;
-}
-
-.service:last-child {
-    border-bottom: none;
-}
-
-.status {
-    color: #147d45;
-    font-weight: bold;
-}
-
-.demo {
-    background: #fff7df;
-    border-left: 4px solid #e8b83e;
-    padding: 13px;
-    margin-top: 20px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 12px;
-    padding: 20px 8px;
-}
-
-nav a {
-    color: #07143d;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-@media (min-width: 650px) {
-    .stats {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-</style>
 </head>
-
 <body>
 
-<header>
-    <h2>Bn Khaleed SuB</h2>
-    <p>ADMINISTRATION PANEL</p>
-</header>
-
 <div class="container">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Admin Dashboard</h2>
+    <a href="index.html">Customer Dashboard</a>
+  </header>
 
-<div class="welcome">
-    <h3>Welcome, Demo Administrator 👋</h3>
-    <p>Here's an overview of your prototype platform.</p>
+  <main>
+    <section class="dashboard">
+      <h3>Administration</h3>
+      <p id="message">Checking administrator access...</p>
+
+      <div id="adminContent" hidden>
+        <h3>Platform Overview</h3>
+        <p>Customer management: Coming soon</p>
+        <p>Wallet management: Coming soon</p>
+        <p>Transaction monitoring: Coming soon</p>
+        <p>Service management: Coming soon</p>
+      </div>
+
+      <button type="button" id="logoutButton">Logout</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
 </div>
 
-<h3>Platform Overview</h3>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
 
-<div class="stats">
+<script>
+async function checkAdmin() {
+  const message = document.getElementById("message");
+  const content = document.getElementById("adminContent");
 
-    <div class="stat">
-        <small>Demo Users</small>
-        <h2>120</h2>
-    </div>
+  const { data, error } = await supabaseClient.auth.getUser();
 
-    <div class="stat">
-        <small>Demo Transactions</small>
-        <h2>350</h2>
-    </div>
+  if (error || !data.user) {
+    window.location.replace("login.html");
+    return;
+  }
 
-    <div class="stat">
-        <small>Demo Services</small>
-        <h2>8</h2>
-    </div>
+  const { data: profile, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .maybeSingle();
 
-    <div class="stat">
-        <small>Platform Status</small>
-        <h2 style="font-size:19px;">Prototype</h2>
-    </div>
+  if (profileError || !profile || profile.role !== "admin") {
+    message.textContent = "Access denied. Administrator permission is required.";
+    return;
+  }
 
-</div>
+  message.textContent = "Administrator access verified.";
+  content.hidden = false;
+}
 
-<div class="section">
+document.getElementById("logoutButton").addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
 
-    <h3>Available Services</h3>
+  if (!error) {
+    window.location.replace("login.html");
+  } else {
+    document.getElementById("message").textContent = error.message;
+  }
+});
 
-    <div class="service">
-        <span>📱 Airtime</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>🌐 Data</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>⚡ Electricity</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>💧 Water</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>🎓 Education</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>📺 TV Subscription</span>
-        <span class="status">Demo</span>
-    </div>
-
-    <div class="service">
-        <span>📡 Internet</span>
-        <span class="status">Demo</span>
-    </div>
-
-</div>
-
-<div class="section">
-
-    <h3>Platform Activity</h3>
-    <p>There are no live platform activities to display.</p>
-    <p>Demo statistics are fictional and do not represent real users or payments.</p>
-
-</div>
-
-<div class="demo">
-    <b>PROTOTYPE NOTICE:</b> This dashboard does not connect
-    to real customer accounts, payment records or financial
-    systems. Real administration requires secure backend
-    authentication, appropriate adult supervision and
-    authorized access controls.
-</div>
-
-</div>
-
-<nav>
-    <a href="index.html">Website Home</a>
-    <a href="more-services.html">Services</a>
-    <a href="transactions.html">Transactions Demo</a>
-    <a href="profile.html">Profile</a>
-</nav>
+checkAdmin();
+</script>
 
 </body>
 </html>
