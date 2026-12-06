@@ -2,239 +2,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Education Services - Bn Khaleed SuB</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education Services | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #17213c;
-}
-
-header {
-    background: #07143d;
-    color: white;
-    padding: 22px;
-}
-
-header h2 {
-    margin: 0;
-}
-
-header p {
-    color: #e8b83e;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.container {
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px #00000012;
-}
-
-label {
-    display: block;
-    margin-top: 17px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    margin-top: 7px;
-    border: 1px solid #d5d9e2;
-    border-radius: 9px;
-    font-size: 15px;
-    background: white;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 24px;
-    background: #07143d;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.notice {
-    background: #fff7df;
-    border-left: 4px solid #e8b83e;
-    padding: 12px;
-    margin-top: 18px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-nav {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 8px;
-}
-
-nav a {
-    color: #07143d;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
-</style>
 </head>
-
 <body>
 
-<header>
-    <h2>Bn Khaleed SuB</h2>
-    <p>PAY SMART • LIVE BETTER</p>
-</header>
-
 <div class="container">
-<div class="card">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Education Services</h2>
+    <a href="index.html">Back to Dashboard</a>
+  </header>
 
-<h3>🎓 Education Services</h3>
-<p>Select an educational service below.</p>
+  <main>
+    <section class="dashboard">
+      <h3>Examination Services</h3>
+      <p id="message">Checking your account...</p>
 
-<label>Choose Service</label>
-<select id="service" onchange="updateService()">
-    <option value="">Select service</option>
-    <option value="JAMB">JAMB (Demo)</option>
-    <option value="WAEC">WAEC (Demo)</option>
-    <option value="NECO">NECO (Demo)</option>
-    <option value="Other">Other Educational Service</option>
-</select>
+      <form id="educationForm">
 
-<label>Service Type</label>
-<select id="type">
-    <option value="">Select service type</option>
-</select>
+        <label for="exam">Select Examination</label>
+        <select id="exam" required>
+          <option value="">Choose examination</option>
+          <option value="WAEC">WAEC</option>
+          <option value="NECO">NECO</option>
+          <option value="JAMB">JAMB</option>
+        </select>
 
-<label>Candidate / Registration Number</label>
-<input
-    type="text"
-    id="registration"
-    placeholder="Enter reference number"
-    maxlength="30"
->
+        <label for="service">Select Service</label>
+        <select id="service" required>
+          <option value="">Choose service</option>
+          <option value="Result Checker">Result Checker</option>
+          <option value="Registration">Registration</option>
+          <option value="Other">Other</option>
+        </select>
 
-<label>Candidate Name (Optional)</label>
-<input
-    type="text"
-    id="name"
-    placeholder="Enter candidate name"
->
+        <label for="quantity">Quantity</label>
+        <input
+          type="number"
+          id="quantity"
+          min="1"
+          max="10"
+          value="1"
+          required
+        >
 
-<label>Amount (₦)</label>
-<input
-    type="number"
-    id="amount"
-    placeholder="Enter amount"
-    min="100"
->
+        <button type="submit">Continue</button>
+      </form>
 
-<button onclick="continuePayment()">
-    Continue
-</button>
+      <p>
+        Education services are not activated yet.
+        No payment will be taken and no examination PIN will be issued.
+      </p>
+    </section>
+  </main>
 
-<div class="notice">
-    <b>DEMO MODE:</b> No registration, examination service
-    or payment will be processed. Service types and prices
-    must be confirmed with an approved provider.
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
 </div>
 
-</div>
-</div>
-
-<nav>
-    <a href="index.html">Home</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="profile.html">Profile</a>
-</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
 <script>
-function updateService() {
+async function checkUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
 
-    const service = document.getElementById("service").value;
-    const type = document.getElementById("type");
+  if (error || !data.user) {
+    window.location.replace("login.html");
+    return;
+  }
 
-    type.innerHTML = '<option value="">Select service type</option>';
-
-    let options = [];
-
-    if (service === "JAMB") {
-        options = ["JAMB Service (Demo)", "Other JAMB Service (Demo)"];
-    }
-
-    if (service === "WAEC") {
-        options = ["WAEC Service (Demo)", "Other WAEC Service (Demo)"];
-    }
-
-    if (service === "NECO") {
-        options = ["NECO Service (Demo)", "Other NECO Service (Demo)"];
-    }
-
-    if (service === "Other") {
-        options = ["Other Educational Service (Demo)"];
-    }
-
-    options.forEach(function(item) {
-        const option = document.createElement("option");
-        option.value = item;
-        option.textContent = item;
-        type.appendChild(option);
-    });
+  document.getElementById("message").textContent =
+    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-function continuePayment() {
+document.getElementById("educationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    const service = document.getElementById("service").value;
-    const type = document.getElementById("type").value;
-    const registration = document.getElementById("registration").value.trim();
-    const name = document.getElementById("name").value.trim();
-    const amount = Number(document.getElementById("amount").value);
+  document.getElementById("message").textContent =
+    "Education service is not activated yet. Your details have not been submitted.";
+});
 
-    if (!service || !type || !registration || !amount) {
-        alert("Please complete all required fields.");
-        return;
-    }
-
-    if (amount < 100) {
-        alert("Enter an amount of at least ₦100.");
-        return;
-    }
-
-    alert(
-        "EDUCATION SERVICE DETAILS\n\n" +
-        "Service: " + service +
-        "\nType: " + type +
-        "\nRegistration: " + registration +
-        "\nCandidate: " + (name || "Not provided") +
-        "\nAmount: ₦" + amount.toLocaleString("en-NG") +
-        "\n\nDEMO ONLY: No payment or registration was made."
-    );
-}
+checkUser();
 </script>
 
 </body>
