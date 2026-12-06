@@ -2,82 +2,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07143d">
-<title>My Profile | Bn Khaleed SuB</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b35">
+  <title>My Profile | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#f3f5fa;color:#101a35}
-header{background:#07143d;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
-.brand{color:#f4c64e;font-size:22px;font-weight:bold}
-header p{color:#c6cce0;margin-top:8px;font-size:13px}
-main{max-width:480px;margin:auto;padding:20px}
-.profile{text-align:center;background:white;padding:25px;border-radius:18px;margin-bottom:18px}
-.avatar{width:75px;height:75px;background:#07143d;color:#e8b83e;border:3px solid #e8b83e;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:32px;font-weight:bold}
-.profile h2{margin-top:14px}
-.profile p{color:#7b8495;font-size:13px;margin-top:7px}
-.status{color:#16834b;font-size:12px;margin-top:12px}
-.card{background:white;padding:18px;border-radius:16px;margin-bottom:15px}
-.card h3{margin-bottom:15px;font-size:16px}
-.item{padding:15px 0;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px;font-size:14px}
-.item:last-child{border:0}
-.value{color:#778095;text-align:right}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#07143d;color:white;font-weight:bold;margin-top:12px}
-.logout{background:#fff0f0;color:#b72e2e}
-a{text-decoration:none;color:inherit}
-footer{text-align:center;padding:20px;color:#9097a6;font-size:12px}
-</style>
 </head>
 <body>
 
-<header>
-<div class="brand">Bn Khaleed <span style="color:white">SuB</span></div>
-<p>PAY SMART • LIVE BETTER</p>
-</header>
+<div class="container">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <p>My Profile</p>
+    <a href="index.html">Back to Dashboard</a>
+  </header>
 
-<main>
+  <main>
+    <section class="dashboard">
+      <h2>Account Information</h2>
 
-<div class="profile">
-<div class="avatar">K</div>
-<h2>Customer Name</h2>
-<p>customer@example.com</p>
-<div class="status">● Demonstration Account</div>
+      <p id="message">Loading your profile...</p>
+
+      <form id="profileForm">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" readonly>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone">
+
+        <button type="submit" id="saveButton">Save Changes</button>
+      </form>
+
+      <button type="button" id="logoutButton">Logout</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
 </div>
 
-<div class="card">
-<h3>Personal Information</h3>
-<div class="item">
-<span>Full name</span><span class="value">Customer Name</span>
-</div>
-<div class="item">
-<span>Email</span><span class="value">Not connected</span>
-</div>
-<div class="item">
-<span>Phone number</span><span class="value">Not connected</span>
-</div>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
-<div class="card">
-<h3>Account & Security</h3>
-<div class="item"><span>Account verification</span><span class="value">Demo</span></div>
-<div class="item"><span>Password</span><span class="value">••••••••</span></div>
-<div class="item"><span>Biometric login</span><span class="value">Not connected</span></div>
-<div class="item"><span>Transaction PIN</span><span class="value">Not configured</span></div>
-</div>
+<script>
+const form = document.getElementById("profileForm");
+const message = document.getElementById("message");
+const saveButton = document.getElementById("saveButton");
 
-<div class="card">
-<h3>Settings</h3>
-<a href="forgot-password.html"><div class="item"><span>Change password</span><span>›</span></div></a>
-<a href="index.html"><div class="item"><span>Dashboard</span><span>›</span></div></a>
-<a href="login.html"><div class="item"><span>Login page</span><span>›</span></div></a>
-</div>
+let currentUser = null;
 
-<button class="logout" onclick="alert('Demo logout. Real session management will be connected later.')">Logout</button>
+async function loadProfile() {
+  try {
+    const { data, error } = await supabaseClient.auth.getUser();
 
-</main>
+    if (error || !data.user) {
+      window.location.replace("login.html");
+      return;
+    }
 
-<footer>© 2026 Bn Khaleed SuB. All rights reserved.</footer>
+    currentUser = data.user;
+
+    document.getElementById("email").value = currentUser.email || "";
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("full_name, phone")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    document.getElementById("fullName").value =
+      profile?.full_name || currentUser.user_metadata.full_name || "";
+
+    document.getElementById("phone").value =
+      profile?.phone || currentUser.user_metadata.phone || "";
+
+    message.textContent = "Your profile is ready.";
+
+  } catch (error) {
+    message.textContent = "Could not load profile: " + error.message;
+  }
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!fullName) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+  message.textContent = "Updating your profile...";
+
+  try {
+    const { error: profileError } = await supabaseClient
+      .from("profiles")
+      .update({
+        full_name: fullName,
+        phone: phone,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", currentUser.id);
+
+    if (profileError) throw profileError;
+
+    const { error: authError } = await supabaseClient.auth.updateUser({
+      data: {
+        full_name: fullName,
+        phone: phone
+      }
+    });
+
+    if (authError) throw authError;
+
+    message.textContent = "Profile updated successfully!";
+
+  } catch (error) {
+    message.textContent = "Update failed: " + error.message;
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Changes";
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async function() {
+  try {
+    await logoutUser();
+  } catch (error) {
+    message.textContent = "Logout failed: " + error.message;
+  }
+});
+
+loadProfile();
+</script>
+
 </body>
 </html>
