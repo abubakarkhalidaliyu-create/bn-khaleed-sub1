@@ -2,447 +2,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07143d">
-<title>Buy Data | Bn Khaleed SuB</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Subscription | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#f3f5fa;
-color:#101a35;
-}
-
-header{
-background:#07143d;
-color:white;
-padding:25px 20px 35px;
-border-radius:0 0 25px 25px;
-}
-
-.brand{font-size:21px;font-weight:bold}
-.gold{color:#e8b83e}
-header p{color:#c6cce0;font-size:12px;margin-top:7px}
-
-main{
-max-width:480px;
-margin:auto;
-padding:20px;
-}
-
-h2{font-size:23px}
-
-.subtitle{
-color:#7c8494;
-font-size:13px;
-margin-top:8px;
-margin-bottom:22px;
-}
-
-.card{
-background:white;
-border-radius:18px;
-padding:20px;
-box-shadow:0 5px 20px #00000008;
-}
-
-label{
-display:block;
-font-size:13px;
-font-weight:bold;
-margin:18px 0 9px;
-}
-
-.networks{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:8px;
-}
-
-.network{
-padding:14px 3px;
-border:2px solid #e7eaf0;
-border-radius:12px;
-background:white;
-cursor:pointer;
-}
-
-.network.selected{
-border-color:#d7a62f;
-background:#fff9e9;
-}
-
-.network strong{font-size:12px}
-.network small{
-display:block;
-font-size:9px;
-color:#858b99;
-margin-top:5px;
-}
-
-input{
-width:100%;
-padding:15px;
-border:1px solid #dce0e9;
-border-radius:10px;
-font-size:15px;
-outline:none;
-}
-
-input:focus{border-color:#d9a72d}
-
-.plans{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:11px;
-}
-
-.plan{
-padding:17px 10px;
-background:white;
-border:2px solid #e7eaf0;
-border-radius:12px;
-text-align:left;
-cursor:pointer;
-}
-
-.plan.selected{
-border-color:#d7a62f;
-background:#fff9e9;
-}
-
-.plan strong{
-display:block;
-font-size:17px;
-color:#07143d;
-}
-
-.plan small{
-display:block;
-color:#7c8494;
-margin-top:7px;
-font-size:11px;
-}
-
-.plan .price{
-display:block;
-margin-top:12px;
-font-weight:bold;
-color:#b48720;
-}
-
-.summary{
-background:#f3f5fa;
-padding:15px;
-border-radius:12px;
-margin-top:20px;
-font-size:13px;
-line-height:2;
-}
-
-.summary div{
-display:flex;
-justify-content:space-between;
-gap:10px;
-}
-
-.purchase{
-width:100%;
-padding:16px;
-margin-top:20px;
-background:#07143d;
-color:white;
-border:0;
-border-radius:11px;
-font-size:15px;
-font-weight:bold;
-}
-
-.notice{
-background:#fff7e4;
-color:#85651e;
-padding:13px;
-border-radius:10px;
-margin-top:16px;
-font-size:11px;
-line-height:1.6;
-}
-
-nav{
-position:sticky;
-bottom:0;
-background:white;
-display:flex;
-justify-content:space-around;
-padding:14px 5px;
-border-top:1px solid #e5e8ef;
-}
-
-nav a{
-text-decoration:none;
-color:#64708a;
-font-size:11px;
-text-align:center;
-}
-
-nav b{
-display:block;
-font-size:20px;
-margin-bottom:4px;
-}
-
-footer{
-text-align:center;
-padding:20px;
-color:#9299a8;
-font-size:11px;
-}
-</style>
 </head>
-
 <body>
 
-<header>
-<div class="brand">
-Bn Khaleed <span class="gold">SuB</span>
-</div>
-<p>PAY SMART • LIVE BETTER</p>
-</header>
+<div class="container">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Data Subscription</h2>
+    <a href="index.html">Back to Dashboard</a>
+  </header>
 
-<main>
+  <main>
+    <section class="dashboard">
+      <h3>Buy Data</h3>
+      <p id="message">Checking your account...</p>
 
-<h2>Buy Data</h2>
-<p class="subtitle">
-Choose your network and preferred data bundle.
-</p>
+      <form id="dataForm">
 
-<div class="card">
+        <label for="network">Select Network</label>
+        <select id="network" required>
+          <option value="">Choose network</option>
+          <option value="MTN">MTN</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Glo">Glo</option>
+          <option value="9mobile">9mobile</option>
+        </select>
 
-<label>Select Network</label>
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Enter phone number"
+          pattern="[0-9]{11}"
+          maxlength="11"
+          required
+        >
 
-<div class="networks">
+        <label for="plan">Select Data Plan</label>
+        <select id="plan" required>
+          <option value="">Choose a plan</option>
+          <option value="500MB">500MB</option>
+          <option value="1GB">1GB</option>
+          <option value="2GB">2GB</option>
+          <option value="3GB">3GB</option>
+          <option value="5GB">5GB</option>
+          <option value="10GB">10GB</option>
+        </select>
 
-<button class="network"
-data-network="MTN"
-onclick="selectNetwork(this)">
-<strong>MTN</strong>
-<small>Yellow</small>
-</button>
+        <button type="submit">Continue</button>
+      </form>
 
-<button class="network"
-data-network="Airtel"
-onclick="selectNetwork(this)">
-<strong>Airtel</strong>
-<small>Red</small>
-</button>
+      <p>
+        Data purchases are not activated yet.
+        No payment will be taken and no data will be delivered.
+      </p>
+    </section>
+  </main>
 
-<button class="network"
-data-network="Glo"
-onclick="selectNetwork(this)">
-<strong>Glo</strong>
-<small>Green</small>
-</button>
-
-<button class="network"
-data-network="9mobile"
-onclick="selectNetwork(this)">
-<strong>9mobile</strong>
-<small>Green</small>
-</button>
-
-</div>
-
-<label>Phone Number</label>
-
-<input
-type="tel"
-id="phone"
-placeholder="08012345678"
-inputmode="numeric"
-maxlength="11"
->
-
-<label>Select Data Bundle</label>
-
-<div class="plans">
-
-<button class="plan"
-onclick="selectPlan(this,'500MB',500,30)">
-<strong>500 MB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦500</span>
-</button>
-
-<button class="plan"
-onclick="selectPlan(this,'1GB',1000,30)">
-<strong>1 GB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦1,000</span>
-</button>
-
-<button class="plan"
-onclick="selectPlan(this,'2GB',1800,30)">
-<strong>2 GB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦1,800</span>
-</button>
-
-<button class="plan"
-onclick="selectPlan(this,'5GB',3500,30)">
-<strong>5 GB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦3,500</span>
-</button>
-
-<button class="plan"
-onclick="selectPlan(this,'10GB',6000,30)">
-<strong>10 GB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦6,000</span>
-</button>
-
-<button class="plan"
-onclick="selectPlan(this,'20GB',11000,30)">
-<strong>20 GB</strong>
-<small>30 Days (Demo)</small>
-<span class="price">₦11,000</span>
-</button>
-
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
 </div>
 
-<div class="summary">
-
-<strong>Purchase Summary</strong>
-
-<div>
-<span>Network</span>
-<strong id="networkText">Not selected</strong>
-</div>
-
-<div>
-<span>Data Plan</span>
-<strong id="planText">Not selected</strong>
-</div>
-
-<div>
-<span>Amount</span>
-<strong id="amountText">₦0</strong>
-</div>
-
-<div>
-<span>Validity</span>
-<strong id="validityText">Not selected</strong>
-</div>
-
-</div>
-
-<button class="purchase" onclick="purchaseData()">
-Continue
-</button>
-
-<div class="notice">
-<strong>DEMO MODE:</strong>
-The data plans and prices are examples, not live provider offers.
-No data will be delivered and no money will be charged.
-Actual plans, prices and validity must come from the approved provider.
-</div>
-
-</div>
-</main>
-
-<nav>
-<a href="index.html"><b>⌂</b>Home</a>
-<a href="transactions.html"><b>◷</b>History</a>
-<a href="wallet.html"><b>▣</b>Wallet</a>
-<a href="profile.html"><b>♙</b>Profile</a>
-</nav>
-
-<footer>
-© 2026 Bn Khaleed SuB. All rights reserved.
-</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
 <script>
+async function checkUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
 
-let selectedNetwork = "";
-let selectedPlan = "";
-let selectedPrice = 0;
-let selectedValidity = 0;
+  if (error || !data.user) {
+    window.location.replace("login.html");
+    return;
+  }
 
-function selectNetwork(button){
+  document.getElementById("message").textContent =
+    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+}
 
-document.querySelectorAll(".network")
-.forEach(function(item){
-item.classList.remove("selected");
+document.getElementById("dataForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Data service is not activated yet. Your details have not been submitted.";
 });
 
-button.classList.add("selected");
-
-selectedNetwork = button.dataset.network;
-
-document.getElementById("networkText")
-.innerText = selectedNetwork;
-
-}
-
-function selectPlan(button,plan,price,validity){
-
-document.querySelectorAll(".plan")
-.forEach(function(item){
-item.classList.remove("selected");
-});
-
-button.classList.add("selected");
-
-selectedPlan = plan;
-selectedPrice = price;
-selectedValidity = validity;
-
-document.getElementById("planText").innerText = plan;
-
-document.getElementById("amountText").innerText =
-"₦" + price.toLocaleString();
-
-document.getElementById("validityText").innerText =
-validity + " Days (Demo)";
-
-}
-
-function purchaseData(){
-
-const phone =
-document.getElementById("phone").value.trim();
-
-if(!selectedNetwork){
-alert("Please select a network.");
-return;
-}
-
-if(!/^0[0-9]{10}$/.test(phone)){
-alert("Enter a valid 11-digit Nigerian phone number.");
-return;
-}
-
-if(!selectedPlan){
-alert("Please select a data bundle.");
-return;
-}
-
-alert(
-"DATA PURCHASE SUMMARY\n\n" +
-"Network: " + selectedNetwork +
-"\nPhone: " + phone +
-"\nPlan: " + selectedPlan +
-"\nAmount: ₦" + selectedPrice.toLocaleString() +
-"\nValidity: " + selectedValidity + " days" +
-"\n\nDEMO ONLY: No payment has been made."
-);
-
-}
-
+checkUser();
 </script>
 
 </body>
