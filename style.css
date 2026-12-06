@@ -1,0 +1,83 @@
+
+/* BN KHALEED SUB - SHARED DESIGN */
+
+:root {
+  --navy: #07143d;
+  --gold: #e8b83e;
+  --white: #ffffff;
+  --background: #f4f5fa;
+  --text: #18213a;
+  --muted: #858995;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+button:focus,
+input:focus,
+select:focus {
+  outline-color: var(--gold);
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+}
+
+button.primary,
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  border: 1px solid #dfe2e9;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+}

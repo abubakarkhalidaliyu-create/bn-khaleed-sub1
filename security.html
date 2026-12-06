@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security - Bn Khaleed SuB</title>
+
+<style>
+  <link rel="stylesheet" href="style.css">
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #17213c;
+}
+
+header {
+    background: #07143d;
+    color: white;
+    padding: 22px;
+}
+
+header h2 { margin: 0; }
+
+header p {
+    color: #e8b83e;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.setting:last-child {
+    border-bottom: none;
+}
+
+.setting strong {
+    display: block;
+    font-size: 14px;
+}
+
+.setting small {
+    display: block;
+    color: #788096;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    padding: 10px 13px;
+    background: #07143d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.primary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.notice {
+    background: #fff7df;
+    border-left: 4px solid #e8b83e;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 8px;
+}
+
+nav a {
+    color: #07143d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bn Khaleed SuB</h2>
+    <p>PAY SMART • LIVE BETTER</p>
+</header>
+
+<div class="container">
+
+<h3>🔐 Security Settings</h3>
+<p>Manage your account security preferences.</p>
+
+<div class="card">
+
+<h3>Password</h3>
+
+<div class="setting">
+    <div>
+        <strong>Change Password</strong>
+        <small>Manage your account password.</small>
+    </div>
+
+    <button onclick="passwordDemo()">Manage</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Biometric Security</h3>
+
+<div class="setting">
+    <div>
+        <strong>Fingerprint Authentication</strong>
+        <small>Device fingerprint authentication.</small>
+    </div>
+
+    <input type="checkbox" id="fingerprint"
+    style="width:22px;height:22px;"
+    onchange="biometricDemo('Fingerprint',this.checked)">
+</div>
+
+<div class="setting">
+    <div>
+        <strong>Face Authentication</strong>
+        <small>Device face authentication.</small>
+    </div>
+
+    <input type="checkbox" id="face"
+    style="width:22px;height:22px;"
+    onchange="biometricDemo('Face',this.checked)">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Transaction PIN</h3>
+<p>PIN setup interface demonstration.</p>
+
+<input
+    type="password"
+    id="pin"
+    placeholder="Enter a sample 4-digit PIN"
+    maxlength="4"
+    inputmode="numeric"
+>
+
+<button class="primary" onclick="pinDemo()">
+    Demonstrate PIN Setup
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Account Protection</h3>
+
+<div class="setting">
+    <div>
+        <strong>Login Alerts</strong>
+        <small>Security notification preference.</small>
+    </div>
+
+    <input type="checkbox"
+    style="width:22px;height:22px;"
+    onchange="alert('Demo preference only. No real alerts are sent.')">
+</div>
+
+<div class="setting">
+    <div>
+        <strong>Security Status</strong>
+        <small>Prototype account protection.</small>
+    </div>
+
+    <span>Demo</span>
+</div>
+
+</div>
+
+<div class="notice">
+    <b>IMPORTANT:</b> This is a visual prototype only.
+    It does not activate real biometrics, store PINs,
+    change passwords or send login alerts. Never enter
+    your real password or PIN here.
+</div>
+
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="profile.html">Profile</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+</nav>
+
+<script>
+function passwordDemo() {
+    alert("Password management will be connected to secure authentication later.");
+}
+
+function biometricDemo(type, enabled) {
+    alert(
+        type + " authentication " +
+        (enabled ? "selected" : "deselected") +
+        ". This is only a demo preference."
+    );
+}
+
+function pinDemo() {
+    const pin = document.getElementById("pin").value;
+
+    if (!/^[0-9]{4}$/.test(pin)) {
+        alert("Enter exactly 4 sample digits.");
+        return;
+    }
+
+    alert("PIN interface tested successfully. No PIN was saved.");
+    document.getElementById("pin").value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07143d">
+<title>Electricity | Bn Khaleed SuB</title>
+
+<style>
+  <link rel="stylesheet" href="style.css">
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f5fa;
+color:#101a35;
+}
+
+header{
+background:#07143d;
+color:white;
+padding:25px 20px 35px;
+border-radius:0 0 25px 25px;
+}
+
+.brand{font-size:21px;font-weight:bold}
+.gold{color:#e8b83e}
+header p{color:#c6cce0;font-size:12px;margin-top:7px}
+
+main{
+max-width:480px;
+margin:auto;
+padding:20px;
+}
+
+h2{font-size:23px}
+
+.subtitle{
+color:#7c8494;
+font-size:13px;
+margin:8px 0 22px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:18px;
+box-shadow:0 5px 20px #00000008;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin:18px 0 9px;
+}
+
+select,input{
+width:100%;
+padding:15px;
+border:1px solid #dce0e9;
+border-radius:10px;
+font-size:14px;
+background:white;
+outline:none;
+}
+
+select:focus,input:focus{
+border-color:#d9a72d;
+}
+
+.types{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.type{
+padding:16px;
+border:2px solid #e7eaf0;
+border-radius:12px;
+background:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.type.selected{
+border-color:#d7a62f;
+background:#fff9e9;
+color:#07143d;
+}
+
+.type small{
+display:block;
+font-size:11px;
+margin-top:6px;
+color:#7c8494;
+font-weight:normal;
+}
+
+.amounts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+}
+
+.amount{
+padding:13px 4px;
+border:1px solid #dce0e9;
+border-radius:10px;
+background:white;
+font-weight:bold;
+}
+
+.amount.selected{
+background:#07143d;
+color:#e8b83e;
+}
+
+.summary{
+background:#f3f5fa;
+padding:15px;
+border-radius:12px;
+margin-top:20px;
+font-size:13px;
+line-height:2;
+}
+
+.summary div{
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.purchase{
+width:100%;
+padding:16px;
+margin-top:20px;
+background:#07143d;
+color:white;
+border:0;
+border-radius:11px;
+font-size:15px;
+font-weight:bold;
+}
+
+.notice{
+background:#fff7e4;
+color:#85651e;
+padding:13px;
+border-radius:10px;
+margin-top:16px;
+font-size:11px;
+line-height:1.6;
+}
+
+nav{
+position:sticky;
+bottom:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:14px 5px;
+border-top:1px solid #e5e8ef;
+}
+
+nav a{
+text-decoration:none;
+color:#64708a;
+font-size:11px;
+text-align:center;
+}
+
+nav b{
+display:block;
+font-size:20px;
+margin-bottom:4px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#9299a8;
+font-size:11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+Bn Khaleed <span class="gold">SuB</span>
+</div>
+<p>PAY SMART • LIVE BETTER</p>
+</header>
+
+<main>
+
+<h2>Electricity Payment</h2>
+<p class="subtitle">
+Pay your electricity bills conveniently.
+</p>
+
+<div class="card">
+
+<label>Electricity Distribution Company</label>
+
+<select id="disco">
+<option value="">Select electricity company</option>
+<option value="IBEDC">IBEDC</option>
+<option value="EKEDC">Eko Electricity</option>
+<option value="IKEDC">Ikeja Electric</option>
+<option value="AEDC">Abuja Electric</option>
+<option value="KEDCO">Kano Electric</option>
+<option value="JED">Jos Electric</option>
+<option value="KAEDCO">Kaduna Electric</option>
+<option value="BEDC">Benin Electric</option>
+<option value="EEDC">Enugu Electric</option>
+<option value="PHED">Port Harcourt Electric</option>
+</select>
+
+<label>Meter Type</label>
+
+<div class="types">
+
+<button class="type selected"
+onclick="selectType(this,'Prepaid')">
+Prepaid
+<small>Prepaid meter</small>
+</button>
+
+<button class="type"
+onclick="selectType(this,'Postpaid')">
+Postpaid
+<small>Postpaid meter</small>
+</button>
+
+</div>
+
+<label>Meter Number</label>
+
+<input
+type="text"
+id="meter"
+placeholder="Enter meter number"
+inputmode="numeric"
+maxlength="20"
+>
+
+<label>Customer Name (Optional)</label>
+
+<input
+type="text"
+id="customer"
+placeholder="Enter customer name"
+>
+
+<label>Payment Amount (₦)</label>
+
+<div class="amounts">
+
+<button class="amount"
+onclick="selectAmount(this,1000)">₦1,000</button>
+
+<button class="amount"
+onclick="selectAmount(this,2000)">₦2,000</button>
+
+<button class="amount"
+onclick="selectAmount(this,5000)">₦5,000</button>
+
+</div>
+
+<label>Custom Amount</label>
+
+<input
+type="number"
+id="custom"
+placeholder="Enter amount"
+min="100"
+max="100000"
+oninput="customAmount()"
+>
+
+<div class="summary">
+
+<strong>Payment Summary</strong>
+
+<div>
+<span>Company</span>
+<strong id="companyText">Not selected</strong>
+</div>
+
+<div>
+<span>Meter type</span>
+<strong id="typeText">Prepaid</strong>
+</div>
+
+<div>
+<span>Amount</span>
+<strong id="amountText">₦0</strong>
+</div>
+
+</div>
+
+<button class="purchase" onclick="confirmPayment()">
+Continue
+</button>
+
+<div class="notice">
+<strong>DEMO MODE:</strong>
+No electricity payment will be made. Customer verification,
+bill information, tokens and actual charges require an approved
+electricity payment provider.
+</div>
+
+</div>
+</main>
+
+<nav>
+<a href="index.html"><b>⌂</b>Home</a>
+<a href="transactions.html"><b>◷</b>History</a>
+<a href="wallet.html"><b>▣</b>Wallet</a>
+<a href="profile.html"><b>♙</b>Profile</a>
+</nav>
+
+<footer>
+© 2026 Bn Khaleed SuB. All rights reserved.
+</footer>
+
+<script>
+
+let meterType = "Prepaid";
+let paymentAmount = 0;
+
+document.getElementById("disco")
+.addEventListener("change",function(){
+document.getElementById("companyText").innerText =
+this.options[this.selectedIndex].text;
+});
+
+function selectType(button,type){
+
+document.querySelectorAll(".type")
+.forEach(function(item){
+item.classList.remove("selected");
+});
+
+button.classList.add("selected");
+
+meterType = type;
+
+document.getElementById("typeText").innerText = type;
+
+}
+
+function selectAmount(button,amount){
+
+document.querySelectorAll(".amount")
+.forEach(function(item){
+item.classList.remove("selected");
+});
+
+button.classList.add("selected");
+
+paymentAmount = amount;
+
+document.getElementById("custom").value = "";
+
+document.getElementById("amountText").innerText =
+"₦" + amount.toLocaleString();
+
+}
+
+function customAmount(){
+
+document.querySelectorAll(".amount")
+.forEach(function(item){
+item.classList.remove("selected");
+});
+
+paymentAmount =
+Number(document.getElementById("custom").value);
+
+document.getElementById("amountText").innerText =
+"₦" + paymentAmount.toLocaleString();
+
+}
+
+function confirmPayment(){
+
+const company =
+document.getElementById("disco").value;
+
+const meter =
+document.getElementById("meter").value.trim();
+
+if(!company){
+alert("Please select an electricity company.");
+return;
+}
+
+if(!/^[0-9]{6,20}$/.test(meter)){
+alert("Enter a valid meter number.");
+return;
+}
+
+if(!Number.isFinite(paymentAmount) ||
+paymentAmount < 100 ||
+paymentAmount > 100000){
+alert("Enter an amount between ₦100 and ₦100,000.");
+return;
+}
+
+alert(
+"ELECTRICITY PAYMENT DEMO\n\n"+
+"Company: "+company+
+"\nMeter type: "+meterType+
+"\nMeter number: "+meter+
+"\nAmount: ₦"+paymentAmount.toLocaleString()+
+"\n\nNo payment has been made."
+);
+
+}
+
+</script>
+
+</body>
+</html>

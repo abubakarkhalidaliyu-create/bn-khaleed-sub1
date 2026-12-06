@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV Subscription - Bn Khaleed SuB</title>
+
+<style>
+  <link rel="stylesheet" href="style.css">
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #17213c;
+}
+
+header {
+    background: #07143d;
+    color: white;
+    padding: 22px;
+}
+
+header h2 { margin: 0; }
+
+header p {
+    color: #e8b83e;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 7px;
+    border: 1px solid #d5d9e2;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 24px;
+    background: #07143d;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.notice {
+    background: #fff7df;
+    border-left: 4px solid #e8b83e;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 8px;
+}
+
+nav a {
+    color: #07143d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bn Khaleed SuB</h2>
+    <p>PAY SMART • LIVE BETTER</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h3>📺 TV Subscription</h3>
+<p>Choose your television provider and package.</p>
+
+<label>TV Provider</label>
+<select id="provider" onchange="updatePackages()">
+    <option value="">Select provider</option>
+    <option value="DStv">DStv (Demo)</option>
+    <option value="GOtv">GOtv (Demo)</option>
+    <option value="StarTimes">StarTimes (Demo)</option>
+</select>
+
+<label>Subscription Package</label>
+<select id="package">
+    <option value="">Select provider first</option>
+</select>
+
+<label>Smartcard / IUC Number</label>
+<input
+    type="text"
+    id="number"
+    placeholder="Enter smartcard or IUC number"
+    maxlength="30"
+>
+
+<label>Customer Name (Optional)</label>
+<input
+    type="text"
+    id="customer"
+    placeholder="Enter customer name"
+>
+
+<label>Amount (₦)</label>
+<input
+    type="number"
+    id="amount"
+    placeholder="Enter amount"
+    min="100"
+>
+
+<button onclick="continuePayment()">
+    Continue
+</button>
+
+<div class="notice">
+    <b>DEMO MODE:</b> Package names and prices are illustrative.
+    No subscription will be activated and no payment will be made.
+</div>
+
+</div>
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+<script>
+function updatePackages() {
+
+    const provider = document.getElementById("provider").value;
+    const packageSelect = document.getElementById("package");
+
+    packageSelect.innerHTML = '<option value="">Select package</option>';
+
+    let packages = [];
+
+    if (provider === "DStv") {
+        packages = ["DStv Package 1 (Demo)", "DStv Package 2 (Demo)", "DStv Package 3 (Demo)"];
+    }
+
+    if (provider === "GOtv") {
+        packages = ["GOtv Package 1 (Demo)", "GOtv Package 2 (Demo)", "GOtv Package 3 (Demo)"];
+    }
+
+    if (provider === "StarTimes") {
+        packages = ["StarTimes Package 1 (Demo)", "StarTimes Package 2 (Demo)", "StarTimes Package 3 (Demo)"];
+    }
+
+    packages.forEach(function(item) {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        packageSelect.appendChild(option);
+    });
+}
+
+function continuePayment() {
+
+    const provider = document.getElementById("provider").value;
+    const packageName = document.getElementById("package").value;
+    const number = document.getElementById("number").value.trim();
+    const customer = document.getElementById("customer").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+
+    if (!provider || !packageName || !number || !amount) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if (amount < 100) {
+        alert("Enter an amount of at least ₦100.");
+        return;
+    }
+
+    alert(
+        "TV SUBSCRIPTION DETAILS\n\n" +
+        "Provider: " + provider +
+        "\nPackage: " + packageName +
+        "\nSmartcard/IUC: " + number +
+        "\nCustomer: " + (customer || "Not provided") +
+        "\nAmount: ₦" + amount.toLocaleString("en-NG") +
+        "\n\nDEMO ONLY: No payment was made."
+    );
+}
+</script>
+
+</body>
+</html>

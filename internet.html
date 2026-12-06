@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Services - Bn Khaleed SuB</title>
+
+<style>
+  <link rel="stylesheet" href="style.css">
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #17213c;
+}
+
+header {
+    background: #07143d;
+    color: white;
+    padding: 22px;
+}
+
+header h2 { margin: 0; }
+
+header p {
+    color: #e8b83e;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 7px;
+    border: 1px solid #d5d9e2;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 24px;
+    background: #07143d;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.notice {
+    background: #fff7df;
+    border-left: 4px solid #e8b83e;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 8px;
+}
+
+nav a {
+    color: #07143d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bn Khaleed SuB</h2>
+    <p>PAY SMART • LIVE BETTER</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h3>🌐 Internet Subscription</h3>
+<p>Select your internet service provider.</p>
+
+<label>Internet Provider</label>
+<select id="provider" onchange="updatePlans()">
+    <option value="">Select provider</option>
+    <option value="MTN">MTN (Demo)</option>
+    <option value="Airtel">Airtel (Demo)</option>
+    <option value="Glo">Glo (Demo)</option>
+    <option value="9mobile">9mobile (Demo)</option>
+    <option value="Spectranet">Spectranet (Demo)</option>
+    <option value="Smile">Smile (Demo)</option>
+    <option value="Other">Other Internet Provider</option>
+</select>
+
+<label>Internet Plan</label>
+<select id="plan">
+    <option value="">Select provider first</option>
+</select>
+
+<label>Phone Number / Account ID</label>
+<input
+    type="text"
+    id="account"
+    placeholder="Enter phone number or account ID"
+    maxlength="30"
+>
+
+<label>Amount (₦)</label>
+<input
+    type="number"
+    id="amount"
+    placeholder="Enter amount"
+    min="100"
+>
+
+<button onclick="continuePayment()">
+    Continue
+</button>
+
+<div class="notice">
+    <b>DEMO MODE:</b> Plans and prices are examples only.
+    No internet subscription or payment will be processed.
+</div>
+
+</div>
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+<script>
+function updatePlans() {
+
+    const provider = document.getElementById("provider").value;
+    const plan = document.getElementById("plan");
+
+    plan.innerHTML = '<option value="">Select plan</option>';
+
+    let plans = [];
+
+    if (["MTN", "Airtel", "Glo", "9mobile"].includes(provider)) {
+        plans = [
+            "Mobile Internet Plan 1 (Demo)",
+            "Mobile Internet Plan 2 (Demo)",
+            "Mobile Internet Plan 3 (Demo)"
+        ];
+    }
+
+    if (provider === "Spectranet" || provider === "Smile") {
+        plans = [
+            "Home Internet Plan 1 (Demo)",
+            "Home Internet Plan 2 (Demo)",
+            "Home Internet Plan 3 (Demo)"
+        ];
+    }
+
+    if (provider === "Other") {
+        plans = ["Other Internet Plan (Demo)"];
+    }
+
+    plans.forEach(function(item) {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        plan.appendChild(option);
+    });
+}
+
+function continuePayment() {
+
+    const provider = document.getElementById("provider").value;
+    const selectedPlan = document.getElementById("plan").value;
+    const account = document.getElementById("account").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+
+    if (!provider || !selectedPlan || !account || !amount) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if (amount < 100) {
+        alert("Enter an amount of at least ₦100.");
+        return;
+    }
+
+    alert(
+        "INTERNET SUBSCRIPTION DETAILS\n\n" +
+        "Provider: " + provider +
+        "\nPlan: " + selectedPlan +
+        "\nAccount: " + account +
+        "\nAmount: ₦" + amount.toLocaleString("en-NG") +
+        "\n\nDEMO ONLY: No payment was made."
+    );
+}
+</script>
+
+</body>
+</html>

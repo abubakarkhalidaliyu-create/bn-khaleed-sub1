@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions - Bn Khaleed SuB</title>
+
+<style>
+  <link rel="stylesheet" href="style.css">
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #17213c;
+}
+
+header {
+    background: #07143d;
+    color: white;
+    padding: 22px;
+}
+
+header h2 { margin: 0; }
+
+header p {
+    color: #e8b83e;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.summary-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.summary-card small {
+    color: #788096;
+}
+
+.summary-card h2 {
+    margin-bottom: 0;
+    color: #07143d;
+}
+
+.transaction {
+    background: white;
+    padding: 17px;
+    margin-top: 13px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.transaction-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.transaction p {
+    color: #788096;
+    font-size: 12px;
+}
+
+.status {
+    color: #9a6700;
+    background: #fff1c7;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    height: fit-content;
+}
+
+.amount {
+    font-weight: bold;
+    color: #07143d;
+}
+
+.empty {
+    background: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-radius: 12px;
+    margin-top: 18px;
+}
+
+.empty span {
+    font-size: 35px;
+}
+
+.notice {
+    background: #fff7df;
+    border-left: 4px solid #e8b83e;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 8px;
+}
+
+nav a {
+    color: #07143d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Bn Khaleed SuB</h2>
+    <p>PAY SMART • LIVE BETTER</p>
+</header>
+
+<div class="container">
+
+<h3>📋 Transaction History</h3>
+<p>View your recent account activity.</p>
+
+<div class="summary">
+    <div class="summary-card">
+        <small>Total Transactions</small>
+        <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+        <small>Total Spent</small>
+        <h2>₦0.00</h2>
+    </div>
+</div>
+
+<div class="empty">
+    <span>📭</span>
+    <h3>No Transactions Yet</h3>
+    <p>Your transaction history will appear here.</p>
+</div>
+
+<div class="notice">
+    <b>DEMO MODE:</b> This page currently displays an empty
+    transaction history. It does not record actual payments.
+    A secure backend will be needed to store and retrieve
+    real transaction records.
+</div>
+
+</div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="more-services.html">Services</a>
+    <a href="profile.html">Profile</a>
+</nav>
+
+</body>
+</html>
