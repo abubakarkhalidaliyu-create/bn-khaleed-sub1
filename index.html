@@ -2,256 +2,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bn Khaleed SuB - Dashboard</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b35">
+  <title>Dashboard | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #17213c;
-}
-
-header {
-    background: #07143d;
-    color: white;
-    padding: 22px;
-}
-
-header h2 { margin: 0; }
-
-header p {
-    color: #e8b83e;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.container {
-    max-width: 750px;
-    margin: auto;
-    padding: 16px;
-}
-
-.welcome {
-    background: #07143d;
-    color: white;
-    padding: 24px;
-    border-radius: 15px;
-    margin-top: 10px;
-}
-
-.welcome h2 { margin-top: 0; }
-
-.welcome p {
-    color: #dce2f3;
-    line-height: 1.5;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-}
-
-.actions a {
-    text-decoration: none;
-    padding: 11px 17px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.login {
-    background: white;
-    color: #07143d;
-}
-
-.register {
-    background: #e8b83e;
-    color: #07143d;
-}
-
-.section-title {
-    margin-top: 28px;
-}
-
-.services {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-}
-
-.service {
-    background: white;
-    padding: 19px 10px;
-    border-radius: 13px;
-    text-decoration: none;
-    color: #17213c;
-    text-align: center;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.service span {
-    display: block;
-    font-size: 29px;
-    margin-bottom: 10px;
-}
-
-.service strong {
-    font-size: 14px;
-}
-
-.service small {
-    display: block;
-    color: #788096;
-    margin-top: 6px;
-}
-
-.menu {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.menu a {
-    background: white;
-    padding: 16px;
-    text-decoration: none;
-    color: #07143d;
-    border-radius: 10px;
-    font-weight: bold;
-    text-align: center;
-    font-size: 13px;
-}
-
-.notice {
-    background: #fff7df;
-    border-left: 4px solid #e8b83e;
-    padding: 13px;
-    margin-top: 24px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #788096;
-    font-size: 12px;
-}
-
-@media (min-width: 600px) {
-    .services {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-</style>
 </head>
 
 <body>
 
-<header>
-    <h2>Bn Khaleed SuB</h2>
-    <p>PAY SMART • LIVE BETTER</p>
-</header>
+  <div class="container">
 
-<div class="container">
+    <header>
+      <h1>BN KHALEED SuB</h1>
+      <p>PAY SMART • LIVE BETTER</p>
+      <p id="welcome">Loading your account...</p>
+      <button id="logoutButton" type="button">Logout</button>
+    </header>
 
-    <div class="welcome">
-        <h2>Welcome to Bn Khaleed SuB 👋</h2>
-        <p>Your digital services platform. Access your services from one place.</p>
+    <main>
 
-        <div class="actions">
-            <a class="login" href="login.html">Login</a>
-            <a class="register" href="register.html">Create Account</a>
+      <section class="dashboard">
+        <h2>Dashboard</h2>
+
+        <div class="wallet-card">
+          <h3>My Wallet</h3>
+          <h2 id="walletBalance">₦0.00</h2>
+          <a href="wallet.html">View Wallet</a>
         </div>
-    </div>
 
-    <h3 class="section-title">Our Services</h3>
+        <h3>Our Services</h3>
 
-    <div class="services">
+        <div class="services">
+          <p><a href="airtime.html">Airtime</a></p>
+          <p><a href="data.html">Data Subscription</a></p>
+          <p><a href="electricity.html">Electricity</a></p>
+          <p><a href="tv.html">TV Subscription</a></p>
+          <p><a href="education.html">Education</a></p>
+          <p><a href="internet.html">Internet</a></p>
+          <p><a href="water.html">Water</a></p>
+          <p><a href="more-services.html">More Services</a></p>
+        </div>
 
-        <a class="service" href="airtime.html">
-            <span>📱</span>
-            <strong>Airtime</strong>
-            <small>Mobile recharge</small>
-        </a>
+        <h3>Account</h3>
 
-        <a class="service" href="data.html">
-            <span>🌐</span>
-            <strong>Data</strong>
-            <small>Internet bundles</small>
-        </a>
+        <div class="account-links">
+          <p><a href="profile.html">My Profile</a></p>
+          <p><a href="transactions.html">Transaction History</a></p>
+          <p><a href="security.html">Security Settings</a></p>
+        </div>
 
-        <a class="service" href="electricity.html">
-            <span>⚡</span>
-            <strong>Electricity</strong>
-            <small>Power bills</small>
-        </a>
+      </section>
 
-        <a class="service" href="water.html">
-            <span>💧</span>
-            <strong>Water</strong>
-            <small>Water bills</small>
-        </a>
+    </main>
 
-        <a class="service" href="education.html">
-            <span>🎓</span>
-            <strong>Education</strong>
-            <small>JAMB, WAEC, NECO</small>
-        </a>
+    <footer>
+      <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+    </footer>
 
-        <a class="service" href="tv.html">
-            <span>📺</span>
-            <strong>TV Subscription</strong>
-            <small>TV packages</small>
-        </a>
+  </div>
 
-        <a class="service" href="internet.html">
-            <span>📡</span>
-            <strong>Internet</strong>
-            <small>Internet services</small>
-        </a>
+  <!-- Supabase connection -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
 
-        <a class="service" href="more-services.html">
-            <span>✨</span>
-            <strong>More Services</strong>
-            <small>Explore services</small>
-        </a>
+  <!-- Dashboard authentication and wallet -->
+  <script>
+    async function initializeDashboard() {
+      const welcome = document.getElementById("welcome");
+      const balance = document.getElementById("walletBalance");
 
-    </div>
+      try {
+        const { data, error } =
+          await supabaseClient.auth.getUser();
 
-    <h3 class="section-title">My Account</h3>
+        if (error || !data.user) {
+          window.location.replace("login.html");
+          return;
+        }
 
-    <div class="menu">
-        <a href="wallet.html">💰 My Wallet</a>
-        <a href="transactions.html">📋 Transactions</a>
-        <a href="profile.html">👤 My Profile</a>
-        <a href="security.html">🔐 Security</a>
-        <a href="forgot-password.html">🔑 Reset Password</a>
-        <a href="admin.html">⚙️ Admin Demo</a>
-    </div>
+        const user = data.user;
 
-    <div class="notice">
-        <b>Prototype Notice:</b> Bn Khaleed SuB is currently
-        a demonstration project. Login, wallet balances,
-        payments and service delivery are not connected
-        to real systems.
-    </div>
+        welcome.textContent =
+          "Welcome, " +
+          (user.user_metadata.full_name || user.email);
 
-</div>
+        const { data: wallet, error: walletError } =
+          await supabaseClient
+            .from("wallets")
+            .select("balance, currency")
+            .eq("user_id", user.id)
+            .maybeSingle();
 
-<footer>
-    Bn Khaleed SuB © 2026<br>
-    PAY SMART • LIVE BETTER
-</footer>
+        if (walletError) {
+          console.error("Wallet error:", walletError.message);
+          balance.textContent = "Unavailable";
+        } else if (wallet) {
+          balance.textContent =
+            new Intl.NumberFormat("en-NG", {
+              style: "currency",
+              currency: wallet.currency || "NGN"
+            }).format(Number(wallet.balance));
+        } else {
+          balance.textContent = "₦0.00";
+        }
+
+      } catch (error) {
+        console.error(error);
+        welcome.textContent = "Unable to load account.";
+      }
+    }
+
+    document
+      .getElementById("logoutButton")
+      .addEventListener("click", async function() {
+        try {
+          await logoutUser();
+        } catch (error) {
+          alert("Logout failed: " + error.message);
+        }
+      });
+
+    initializeDashboard();
+  </script>
 
 </body>
 </html>
