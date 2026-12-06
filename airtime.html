@@ -2,356 +2,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy Airtime | Bn Khaleed SuB</title>
-<link rel="stylesheet" href="style.css">
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airtime | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #f4f5fa;
-  font-family: Arial, sans-serif;
-  color: #07143d;
-  padding-bottom: 100px;
-}
-
-.header {
-  background: #07143d;
-  color: white;
-  padding: 35px 25px;
-  border-radius: 0 0 35px 35px;
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 27px;
-}
-
-.header p {
-  color: #e8b83e;
-  letter-spacing: 1px;
-  font-size: 12px;
-}
-
-.container {
-  max-width: 600px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
-
-h2 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.subtitle {
-  color: #858995;
-  margin-bottom: 30px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 25px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
-}
-
-.section-title {
-  font-weight: bold;
-  margin: 18px 0 13px;
-}
-
-.network-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.network {
-  background: white;
-  border: 2px solid #e5e7ed;
-  border-radius: 15px;
-  padding: 18px 8px;
-  cursor: pointer;
-  color: #07143d;
-}
-
-.network strong {
-  display: block;
-  font-size: 18px;
-  margin-bottom: 7px;
-}
-
-.network small {
-  color: #737987;
-  font-size: 13px;
-}
-
-.network.selected {
-  border: 2px solid #e8b83e;
-  background: #fff9e8;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 23px 0 10px;
-}
-
-input {
-  width: 100%;
-  padding: 17px;
-  border: 2px solid #e5e7ed;
-  border-radius: 13px;
-  font-size: 16px;
-  outline: none;
-}
-
-.amount-options {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.amount {
-  padding: 17px 5px;
-  background: white;
-  border: 2px solid #e5e7ed;
-  border-radius: 14px;
-  font-weight: bold;
-  font-size: 16px;
-  color: #07143d;
-  cursor: pointer;
-}
-
-.amount.selected {
-  background: #07143d;
-  color: white;
-  border-color: #07143d;
-}
-
-.main-button {
-  width: 100%;
-  padding: 18px;
-  background: #e8b83e;
-  color: #07143d;
-  border: none;
-  border-radius: 13px;
-  font-weight: bold;
-  font-size: 17px;
-  margin-top: 28px;
-  cursor: pointer;
-}
-
-.note {
-  background: #fff8e5;
-  border-left: 4px solid #e8b83e;
-  padding: 13px;
-  font-size: 12px;
-  margin-top: 22px;
-  line-height: 1.6;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top: 1px solid #e5e7ed;
-  display: flex;
-  justify-content: space-around;
-  padding: 13px 5px;
-  z-index: 10;
-}
-
-.bottom-nav a {
-  text-decoration: none;
-  color: #737987;
-  text-align: center;
-  font-size: 13px;
-}
-
-.bottom-nav span {
-  display: block;
-  font-size: 22px;
-  margin-bottom: 5px;
-}
-
-</style>
 </head>
-
 <body>
 
-<header class="header">
-  <h1>Bn Khaleed SuB</h1>
-  <p>PAY SMART • LIVE BETTER</p>
-</header>
+<div class="container">
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Buy Airtime</h2>
+    <a href="index.html">Back to Dashboard</a>
+  </header>
 
-<main class="container">
+  <main>
+    <section class="dashboard">
+      <h3>Airtime Recharge</h3>
+      <p id="message">Checking your account...</p>
 
-  <h2>Buy Airtime</h2>
-  <p class="subtitle">Recharge your mobile line easily.</p>
+      <form id="airtimeForm">
+        <label for="network">Select Network</label>
+        <select id="network" required>
+          <option value="">Choose network</option>
+          <option value="MTN">MTN</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Glo">Glo</option>
+          <option value="9mobile">9mobile</option>
+        </select>
 
-  <section class="card">
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Enter phone number"
+          pattern="[0-9]{11}"
+          maxlength="11"
+          required
+        >
 
-    <p class="section-title">Select Network</p>
+        <label for="amount">Amount (₦)</label>
+        <input
+          type="number"
+          id="amount"
+          min="50"
+          max="50000"
+          step="1"
+          placeholder="Enter amount"
+          required
+        >
 
-    <div class="network-options">
+        <button type="submit">Continue</button>
+      </form>
 
-      <button class="network" type="button" onclick="selectNetwork(this, 'MTN')">
-        <strong>MTN</strong>
-        <small>Colour: Yellow</small>
-      </button>
+      <p>
+        Airtime purchases are not yet activated.
+        No payment will be taken and no recharge will be sent.
+      </p>
+    </section>
+  </main>
 
-      <button class="network" type="button" onclick="selectNetwork(this, 'Airtel')">
-        <strong>Airtel</strong>
-        <small>Colour: Red</small>
-      </button>
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
+</div>
 
-      <button class="network" type="button" onclick="selectNetwork(this, 'Glo')">
-        <strong>Glo</strong>
-        <small>Colour: Green</small>
-      </button>
-
-      <button class="network" type="button" onclick="selectNetwork(this, '9mobile')">
-        <strong>9mobile</strong>
-        <small>Colour: Green</small>
-      </button>
-
-    </div>
-
-    <label for="phone">Phone Number</label>
-    <input
-      type="tel"
-      id="phone"
-      placeholder="08012345678"
-      maxlength="11"
-    >
-
-    <label>Select Amount</label>
-
-    <div class="amount-options">
-
-      <button class="amount" type="button" onclick="selectAmount(this, 100)">₦100</button>
-      <button class="amount" type="button" onclick="selectAmount(this, 200)">₦200</button>
-      <button class="amount" type="button" onclick="selectAmount(this, 500)">₦500</button>
-      <button class="amount" type="button" onclick="selectAmount(this, 1000)">₦1,000</button>
-      <button class="amount" type="button" onclick="selectAmount(this, 2000)">₦2,000</button>
-      <button class="amount" type="button" onclick="selectAmount(this, 5000)">₦5,000</button>
-
-    </div>
-
-    <label for="customAmount">Or Enter Custom Amount</label>
-    <input
-      type="number"
-      id="customAmount"
-      placeholder="Enter amount"
-      min="50"
-      oninput="clearSelectedAmount()"
-    >
-
-    <button class="main-button" type="button" onclick="buyAirtime()">
-      Continue
-    </button>
-
-    <div class="note">
-      <strong>Demo Notice:</strong>
-      This is a demonstration interface. No airtime will be purchased,
-      and no payment or real transaction will take place.
-      Use fictional test information only.
-    </div>
-
-  </section>
-
-</main>
-
-<nav class="bottom-nav">
-  <a href="index.html">
-    <span>⌂</span>Home
-  </a>
-
-  <a href="transactions.html">
-    <span>◷</span>History
-  </a>
-
-  <a href="wallet.html">
-    <span>▣</span>Wallet
-  </a>
-
-  <a href="profile.html">
-    <span>♙</span>Profile
-  </a>
-</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
 <script>
+async function checkUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
 
-let selectedNetwork = "";
-let selectedAmount = 0;
-
-function selectNetwork(button, network) {
-  document.querySelectorAll(".network").forEach(item => {
-    item.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-  selectedNetwork = network;
-}
-
-function selectAmount(button, amount) {
-  document.querySelectorAll(".amount").forEach(item => {
-    item.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
-  selectedAmount = amount;
-
-  document.getElementById("customAmount").value = "";
-}
-
-function clearSelectedAmount() {
-  document.querySelectorAll(".amount").forEach(item => {
-    item.classList.remove("selected");
-  });
-
-  selectedAmount = 0;
-}
-
-function buyAirtime() {
-  const phone = document.getElementById("phone").value.trim();
-  const custom = document.getElementById("customAmount").value;
-  const amount = custom ? Number(custom) : selectedAmount;
-
-  if (!selectedNetwork) {
-    alert("Please select a network.");
+  if (error || !data.user) {
+    window.location.replace("login.html");
     return;
   }
 
-  if (!/^0[0-9]{10}$/.test(phone)) {
-    alert("Enter a valid 11-digit demo phone number.");
-    return;
-  }
-
-  if (!Number.isFinite(amount) || amount < 50) {
-    alert("Please select or enter an amount of at least ₦50.");
-    return;
-  }
-
-  alert(
-    "DEMO PREVIEW\n\n" +
-    "Network: " + selectedNetwork +
-    "\nAmount: ₦" + amount +
-    "\nPhone: " + phone +
-    "\n\nNo payment or airtime purchase has taken place."
-  );
+  document.getElementById("message").textContent =
+    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
+document.getElementById("airtimeForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Airtime service is not activated yet. Your details have not been submitted.";
+});
+
+checkUser();
 </script>
 
 </body>
