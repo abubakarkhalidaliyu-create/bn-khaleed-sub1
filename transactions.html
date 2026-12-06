@@ -2,179 +2,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transactions - Bn Khaleed SuB</title>
-
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f4f8;
-    color: #17213c;
-}
-
-header {
-    background: #07143d;
-    color: white;
-    padding: 22px;
-}
-
-header h2 { margin: 0; }
-
-header p {
-    color: #e8b83e;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-.container {
-    max-width: 600px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-.summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.summary-card {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.summary-card small {
-    color: #788096;
-}
-
-.summary-card h2 {
-    margin-bottom: 0;
-    color: #07143d;
-}
-
-.transaction {
-    background: white;
-    padding: 17px;
-    margin-top: 13px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.transaction-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.transaction p {
-    color: #788096;
-    font-size: 12px;
-}
-
-.status {
-    color: #9a6700;
-    background: #fff1c7;
-    padding: 6px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    height: fit-content;
-}
-
-.amount {
-    font-weight: bold;
-    color: #07143d;
-}
-
-.empty {
-    background: white;
-    text-align: center;
-    padding: 35px 15px;
-    border-radius: 12px;
-    margin-top: 18px;
-}
-
-.empty span {
-    font-size: 35px;
-}
-
-.notice {
-    background: #fff7df;
-    border-left: 4px solid #e8b83e;
-    padding: 12px;
-    margin-top: 20px;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-nav {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 8px;
-}
-
-nav a {
-    color: #07143d;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
-</style>
 </head>
-
 <body>
 
-<header>
-    <h2>Bn Khaleed SuB</h2>
-    <p>PAY SMART • LIVE BETTER</p>
-</header>
-
 <div class="container">
+  <h1>BN KHALEED SuB</h1>
+  <h2>Transaction History</h2>
 
-<h3>📋 Transaction History</h3>
-<p>View your recent account activity.</p>
+  <p id="customerEmail">Loading account...</p>
+  <p id="message">Loading transactions...</p>
 
-<div class="summary">
-    <div class="summary-card">
-        <small>Total Transactions</small>
-        <h2>0</h2>
-    </div>
+  <div style="overflow-x:auto;">
+    <table width="100%" border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="transactionList"></tbody>
+    </table>
+  </div>
 
-    <div class="summary-card">
-        <small>Total Spent</small>
-        <h2>₦0.00</h2>
-    </div>
+  <p><a href="index.html">Back to Dashboard</a></p>
+  <button id="logoutButton">Logout</button>
 </div>
 
-<div class="empty">
-    <span>📭</span>
-    <h3>No Transactions Yet</h3>
-    <p>Your transaction history will appear here.</p>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
-<div class="notice">
-    <b>DEMO MODE:</b> This page currently displays an empty
-    transaction history. It does not record actual payments.
-    A secure backend will be needed to store and retrieve
-    real transaction records.
-</div>
+<script>
+async function loadTransactions() {
+  const message = document.getElementById("message");
+  const list = document.getElementById("transactionList");
 
-</div>
+  try {
+    const { data: auth, error: authError } =
+      await supabaseClient.auth.getUser();
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="more-services.html">Services</a>
-    <a href="profile.html">Profile</a>
-</nav>
+    if (authError || !auth.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    document.getElementById("customerEmail").textContent =
+      auth.user.email;
+
+    const { data, error } = await supabaseClient
+      .from("transactions")
+      .select("id, service, amount, status, created_at")
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      message.textContent = "No transactions found yet.";
+      return;
+    }
+
+    message.textContent = "Your transactions";
+
+    data.forEach(transaction => {
+      const row = document.createElement("tr");
+
+      const values = [
+        transaction.service || "General",
+        new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: "NGN"
+        }).format(Number(transaction.amount)),
+        transaction.status,
+        new Date(transaction.created_at).toLocaleString()
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      list.appendChild(row);
+    });
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+  try {
+    await logoutUser();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+loadTransactions();
+</script>
 
 </body>
 </html>
