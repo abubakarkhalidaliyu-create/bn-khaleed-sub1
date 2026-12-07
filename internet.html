@@ -4,26 +4,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
   <title>Internet Subscription | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-<div class="container">
-  <header>
+  <style>
+    .internet-page {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 22px;
+    }
+
+    .internet-top {
+      margin-bottom: 25px;
+    }
+
+    .internet-top a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #64e8ff;
+      text-decoration: none;
+    }
+
+    .internet-panel {
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 25px;
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.11),
+        rgba(255,255,255,.035));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.22);
+    }
+
+    .internet-subtitle {
+      color: #aebfd2;
+      margin-bottom: 20px;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin: 18px 0 25px;
+    }
+
+    .provider-card {
+      padding: 20px 12px;
+      min-height: 110px;
+      text-align: center;
+      border-radius: 19px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.055);
+      color: white;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .provider-card.active {
+      border-color: #49ddff;
+      background: rgba(36,190,220,.17);
+      box-shadow: 0 0 22px rgba(36,190,220,.13);
+      transform: translateY(-3px);
+    }
+
+    .provider-logo {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg,#1bc8e8,#4267ff);
+      font-size: 19px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .provider-card p {
+      margin: 5px 0 0;
+      color: #aebfd2;
+      font-size: 12px;
+    }
+
+    .internet-form label {
+      display: block;
+      margin: 17px 0 8px;
+      color: #dce9f7;
+      font-weight: 600;
+    }
+
+    .internet-form input,
+    .internet-form select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,.13);
+      outline: none;
+      background: rgba(4,15,31,.75);
+      color: white;
+      font-size: 15px;
+    }
+
+    .internet-form select option {
+      background: #10213a;
+      color: white;
+    }
+
+    .internet-form input:focus,
+    .internet-form select:focus {
+      border-color: #42dfff;
+      box-shadow: 0 0 0 3px rgba(66,223,255,.1);
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .plan-card {
+      padding: 15px 8px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.055);
+      color: white;
+      cursor: pointer;
+    }
+
+    .plan-card.active {
+      border-color: #48ddff;
+      background: rgba(36,190,220,.17);
+    }
+
+    .plan-card strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .plan-card small {
+      color: #aebfd2;
+      font-size: 11px;
+    }
+
+    .internet-submit {
+      width: 100%;
+      margin-top: 25px;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(110deg,#13cce9,#416dff);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .internet-notice {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 13px;
+      background: rgba(255,190,70,.09);
+      border: 1px solid rgba(255,190,70,.18);
+      color: #f4d59b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #message {
+      color: #66e6ff;
+      margin-bottom: 15px;
+    }
+
+    @media(max-width:480px) {
+      .internet-page { padding: 12px; }
+      .internet-panel { padding: 17px; }
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container internet-page">
+
+  <header class="internet-top">
     <h1>BN KHALEED SuB</h1>
     <h2>Internet Subscription</h2>
-    <a href="index.html">Back to Dashboard</a>
+    <p>Stay connected with fast and reliable internet services.</p>
+    <a href="index.html">← Back to Dashboard</a>
   </header>
 
   <main>
-    <section class="dashboard">
+    <section class="internet-panel">
       <h3>Internet Services</h3>
+      <p class="internet-subtitle">Choose your internet provider and package.</p>
+
       <p id="message">Checking your account...</p>
 
-      <form id="internetForm">
+      <form id="internetForm" class="internet-form">
 
-        <label for="provider">Select Provider</label>
+        <label>Select Provider</label>
+
+        <div class="provider-grid">
+          <button type="button" class="provider-card" data-provider="Spectranet">
+            <span class="provider-logo">S</span>
+            <strong>Spectranet</strong>
+            <p>Broadband Internet</p>
+          </button>
+
+          <button type="button" class="provider-card" data-provider="Smile">
+            <span class="provider-logo">S!</span>
+            <strong>Smile</strong>
+            <p>Internet Services</p>
+          </button>
+
+          <button type="button" class="provider-card" data-provider="FiberOne">
+            <span class="provider-logo">F</span>
+            <strong>FiberOne</strong>
+            <p>Fibre Broadband</p>
+          </button>
+
+          <button type="button" class="provider-card" data-provider="Other">
+            <span class="provider-logo">+</span>
+            <strong>Other</strong>
+            <p>Other Provider</p>
+          </button>
+        </div>
+
         <select id="provider" required>
           <option value="">Choose provider</option>
           <option value="Spectranet">Spectranet</option>
@@ -37,10 +248,29 @@
           type="text"
           id="account"
           required
-          placeholder="Enter account number"
+          placeholder="Enter your internet account number"
         >
 
-        <label for="plan">Select Plan</label>
+        <label>Select Internet Plan</label>
+
+        <div class="plan-grid">
+          <button type="button" class="plan-card" data-plan="Basic">
+            <strong>Basic</strong>
+            <small>Basic package</small>
+          </button>
+
+          <button type="button" class="plan-card" data-plan="Standard">
+            <strong>Standard</strong>
+            <small>Standard package</small>
+          </button>
+
+          <button type="button" class="plan-card" data-plan="Premium">
+            <strong>Premium</strong>
+            <small>Premium package</small>
+          </button>
+        </div>
+
+        <label for="plan">Selected Plan</label>
         <select id="plan" required>
           <option value="">Choose plan</option>
           <option value="Basic">Basic</option>
@@ -48,13 +278,16 @@
           <option value="Premium">Premium</option>
         </select>
 
-        <button type="submit">Continue</button>
+        <button type="submit" class="internet-submit">
+          Continue →
+        </button>
       </form>
 
-      <p>
-        Internet subscriptions are not activated yet.
-        No payment will be taken and no subscription will be processed.
-      </p>
+      <div class="internet-notice">
+        <strong>Notice:</strong> Internet subscriptions are not activated yet.
+        These are sample package choices. No payment will be taken and no
+        subscription or account details will be submitted.
+      </div>
     </section>
   </main>
 
@@ -81,7 +314,50 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("internetForm").addEventListener("submit", function(event) {
+const providerSelect = document.getElementById("provider");
+const planSelect = document.getElementById("plan");
+
+document.querySelectorAll(".provider-card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".provider-card").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    card.classList.add("active");
+    providerSelect.value = card.dataset.provider;
+  });
+});
+
+providerSelect.addEventListener("change", () => {
+  document.querySelectorAll(".provider-card").forEach(card => {
+    card.classList.toggle(
+      "active",
+      card.dataset.provider === providerSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".plan-card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".plan-card").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    card.classList.add("active");
+    planSelect.value = card.dataset.plan;
+  });
+});
+
+planSelect.addEventListener("change", () => {
+  document.querySelectorAll(".plan-card").forEach(card => {
+    card.classList.toggle(
+      "active",
+      card.dataset.plan === planSelect.value
+    );
+  });
+});
+
+document.getElementById("internetForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
