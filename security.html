@@ -5,265 +5,382 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title>Security Settings | BN KHALEED SuB</title>
+<title>My Profile | BN KHALEED SuB</title>
 <link rel="stylesheet" href="style.css">
 
 <style>
-.security-page {
-  max-width:600px;
+.profile-page {
+  max-width:650px;
   margin:25px auto;
   padding:18px;
   color:white;
+  position:relative;
+  z-index:1;
 }
 
-.security-top {
+.profile-page::before,
+.profile-page::after {
+  content:"";
+  position:fixed;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  filter:blur(85px);
+  opacity:.2;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.profile-page::before {
+  background:#087cb8;
+  top:10%;
+  left:-100px;
+}
+
+.profile-page::after {
+  background:#13cba4;
+  bottom:5%;
+  right:-100px;
+}
+
+.profile-top {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:12px;
-  margin-bottom:30px;
+  margin-bottom:28px;
 }
 
-.security-top a {
+.profile-brand {
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:.5px;
+  background:linear-gradient(90deg,#fff,#80e9d1);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.profile-back {
   color:#80e9d1;
   text-decoration:none;
-  font-weight:600;
+  font-size:13px;
+  font-weight:700;
 }
 
-.security-heading {
+.profile-heading {
+  text-align:center;
   margin-bottom:25px;
 }
 
-.security-heading h2 {
-  font-size:27px;
-  margin-bottom:7px;
-}
-
-.security-heading p {
-  color:#aab9d0;
-}
-
-.security-icon {
-  width:75px;
-  height:75px;
-  border-radius:23px;
+.profile-avatar {
+  width:105px;
+  height:105px;
+  margin:0 auto 17px;
+  border-radius:35px;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:35px;
-  margin-bottom:18px;
+  font-size:43px;
+  font-weight:800;
+  color:white;
   background:linear-gradient(135deg,#087cb8,#13cba4);
-  box-shadow:0 10px 30px rgba(19,203,164,.2);
+  border:3px solid rgba(255,255,255,.2);
+  box-shadow:0 0 35px rgba(19,203,164,.25);
 }
 
-.security-card {
-  padding:24px;
-  border-radius:25px;
+.profile-heading h2 {
+  font-size:28px;
+  margin:0 0 8px;
+}
+
+.profile-heading p {
+  color:#aab9d0;
+  font-size:14px;
+  margin:0;
+}
+
+.profile-card {
+  padding:25px;
+  border-radius:26px;
   background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.13);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  box-shadow:0 15px 40px rgba(0,0,0,.17);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  box-shadow:0 18px 45px rgba(0,0,0,.2);
 }
 
-.security-card h3 {
-  margin:0 0 18px;
+.profile-card h3 {
+  font-size:19px;
+  margin:0 0 8px;
 }
 
-.security-message {
-  padding:13px;
+.profile-description {
+  color:#aab9d0;
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+.profile-message {
+  padding:13px 15px;
   border-radius:13px;
-  background:rgba(69,224,189,.08);
+  margin-bottom:20px;
+  background:rgba(69,224,189,.09);
+  border:1px solid rgba(69,224,189,.13);
   color:#a9f5df;
   font-size:13px;
-  margin-bottom:20px;
   overflow-wrap:anywhere;
 }
 
-.security-form label {
-  display:block;
-  margin:17px 0 8px;
-  color:#d6e1ef;
-  font-size:14px;
+.profile-field {
+  margin-bottom:19px;
 }
 
-.password-wrap {
+.profile-field label {
+  display:block;
+  color:#d6e1ef;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.profile-input-wrap {
   position:relative;
 }
 
-.password-wrap input {
-  width:100%;
-  padding:15px 65px 15px 15px;
-  border-radius:13px;
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(9,20,42,.75);
-  color:white;
-  outline:none;
-  box-sizing:border-box;
-  font-size:15px;
-}
-
-.password-wrap input:focus {
-  border-color:#45e0bd;
-}
-
-.toggle-password {
+.profile-input-wrap .field-icon {
   position:absolute;
-  right:10px;
+  left:15px;
   top:50%;
   transform:translateY(-50%);
-  border:0;
-  background:transparent;
-  color:#80e9d1;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:700;
-  padding:8px;
+  font-size:17px;
 }
 
-.security-save {
+.profile-input-wrap input {
   width:100%;
-  margin-top:25px;
-  padding:16px;
-  border:0;
+  box-sizing:border-box;
+  padding:16px 15px 16px 45px;
   border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(7,20,38,.75);
+  color:white;
+  font-size:14px;
+  outline:none;
+  transition:.25s;
+}
+
+.profile-input-wrap input:focus {
+  border-color:#45e0bd;
+  box-shadow:0 0 0 3px rgba(69,224,189,.09);
+}
+
+.profile-input-wrap input[readonly] {
+  color:#9cacc2;
+  background:rgba(7,20,38,.45);
+  cursor:not-allowed;
+}
+
+.profile-save {
+  width:100%;
+  padding:16px;
+  margin-top:8px;
+  border:0;
+  border-radius:15px;
   background:linear-gradient(120deg,#13cba4,#4c9dff);
   color:#061b29;
-  font-size:16px;
+  font-size:15px;
   font-weight:800;
   cursor:pointer;
+  box-shadow:0 9px 25px rgba(19,203,164,.17);
+  transition:.25s;
 }
 
-.security-save:disabled {
+.profile-save:active {
+  transform:scale(.98);
+}
+
+.profile-save:disabled {
   opacity:.6;
   cursor:not-allowed;
 }
 
-.security-links {
-  text-align:center;
+.profile-security {
   margin-top:20px;
+  padding:17px;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  background:rgba(76,157,255,.08);
+  border:1px solid rgba(76,157,255,.12);
 }
 
-.security-links a {
+.profile-security-icon {
+  font-size:25px;
+}
+
+.profile-security-text {
+  flex:1;
+}
+
+.profile-security-text strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.profile-security-text span {
+  display:block;
+  color:#aab9d0;
+  font-size:11px;
+}
+
+.profile-security a {
   color:#80e9d1;
   text-decoration:none;
-  font-size:13px;
-  font-weight:600;
+  font-size:12px;
+  font-weight:700;
 }
 
-.security-logout {
+.profile-logout {
   width:100%;
-  margin-top:18px;
+  margin-top:17px;
   padding:15px;
-  border:1px solid rgba(255,100,100,.25);
   border-radius:14px;
-  background:rgba(255,80,80,.09);
+  border:1px solid rgba(255,100,100,.22);
+  background:rgba(255,80,80,.08);
   color:#ffaaaa;
-  font-size:15px;
   font-weight:700;
   cursor:pointer;
 }
 
-.security-note {
-  margin-top:18px;
-  padding:14px;
-  border-radius:13px;
-  background:rgba(76,157,255,.08);
-  color:#b8c6d8;
+.profile-footer {
+  text-align:center;
+  padding:25px 0 10px;
+  color:#9eacc1;
   font-size:12px;
-  line-height:1.7;
 }
 
 @media(max-width:380px) {
-  .security-page { padding:10px; }
-  .security-card { padding:18px; }
+  .profile-page {padding:10px;}
+  .profile-card {padding:18px;}
+  .profile-heading h2 {font-size:24px;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="security-page">
+<div class="profile-page">
 
-<header class="security-top">
-  <strong>BN KHALEED SuB</strong>
-  <a href="index.html">← Dashboard</a>
+<header class="profile-top">
+  <div class="profile-brand">BN KHALEED SuB</div>
+  <a href="index.html" class="profile-back">← Dashboard</a>
 </header>
 
-<section class="security-heading">
-  <div class="security-icon">🔐</div>
-  <h2>Security Settings</h2>
-  <p>Manage your password and protect your account.</p>
-</section>
+<section class="profile-heading">
 
-<section class="security-card">
+  <div class="profile-avatar" id="profileAvatar">👤</div>
 
-<h3>Change Password</h3>
-
-<div class="security-message" id="message">
-Checking your account...
-</div>
-
-<form class="security-form" id="passwordForm">
-
-<label for="newPassword">New Password</label>
-
-<div class="password-wrap">
-  <input
-    type="password"
-    id="newPassword"
-    minlength="8"
-    maxlength="128"
-    autocomplete="new-password"
-    required
-    placeholder="Enter new password"
-  >
-  <button type="button" class="toggle-password"
-    data-target="newPassword">Show</button>
-</div>
-
-<label for="confirmPassword">Confirm New Password</label>
-
-<div class="password-wrap">
-  <input
-    type="password"
-    id="confirmPassword"
-    minlength="8"
-    maxlength="128"
-    autocomplete="new-password"
-    required
-    placeholder="Confirm new password"
-  >
-  <button type="button" class="toggle-password"
-    data-target="confirmPassword">Show</button>
-</div>
-
-<button type="submit" class="security-save" id="saveButton">
-Update Password →
-</button>
-
-</form>
-
-<div class="security-links">
-  <a href="forgot-password.html">Forgot your password?</a>
-</div>
-
-<button type="button" class="security-logout" id="logoutButton">
-Logout
-</button>
-
-<div class="security-note">
-<strong>Security Tips</strong><br>
-• Use a unique password for your account.<br>
-• Avoid sharing your password with anyone.<br>
-• Use at least 8 characters.<br>
-• Never save your password in public places.
-</div>
+  <h2>My Profile</h2>
+  <p>Manage your personal account information.</p>
 
 </section>
 
-<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
-© 2026 BN KHALEED SuB. All rights reserved.
+<section class="profile-card">
+
+  <h3>Account Information</h3>
+
+  <p class="profile-description">
+    Keep your account details up to date.
+  </p>
+
+  <div class="profile-message" id="profileMessage">
+    Checking your account...
+  </div>
+
+  <form id="profileForm">
+
+    <div class="profile-field">
+      <label for="fullName">Full Name</label>
+
+      <div class="profile-input-wrap">
+        <span class="field-icon">👤</span>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+          maxlength="100"
+        >
+      </div>
+    </div>
+
+    <div class="profile-field">
+      <label for="email">Email Address</label>
+
+      <div class="profile-input-wrap">
+        <span class="field-icon">✉️</span>
+        <input
+          type="email"
+          id="email"
+          placeholder="Your email address"
+          readonly
+        >
+      </div>
+    </div>
+
+    <div class="profile-field">
+      <label for="phone">Phone Number</label>
+
+      <div class="profile-input-wrap">
+        <span class="field-icon">📱</span>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+          maxlength="20"
+        >
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="profile-save"
+      id="saveButton"
+      disabled
+    >
+      Save Changes →
+    </button>
+
+  </form>
+
+  <div class="profile-security">
+
+    <div class="profile-security-icon">🔐</div>
+
+    <div class="profile-security-text">
+      <strong>Account Security</strong>
+      <span>Manage your password and account protection.</span>
+    </div>
+
+    <a href="security.html">Manage</a>
+
+  </div>
+
+  <button
+    type="button"
+    class="profile-logout"
+    id="logoutButton"
+  >
+    Logout
+  </button>
+
+</section>
+
+<footer class="profile-footer">
+  © 2026 BN KHALEED SuB. All rights reserved.
 </footer>
 
 </div>
@@ -274,99 +391,152 @@ Logout
 <script src="auth.js"></script>
 
 <script>
-const form = document.getElementById("passwordForm");
-const message = document.getElementById("message");
+const form = document.getElementById("profileForm");
+const message = document.getElementById("profileMessage");
 const saveButton = document.getElementById("saveButton");
+const avatar = document.getElementById("profileAvatar");
 
-let authenticated = false;
+let currentUser = null;
+let profileLoaded = false;
 
-async function checkUser() {
+function updateAvatar(name) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+
+  if (!parts.length) {
+    avatar.textContent = "👤";
+    return;
+  }
+
+  avatar.textContent = parts
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join("");
+}
+
+async function loadProfile() {
   try {
-    const { data, error } =
+    const { data: authData, error: authError } =
       await supabaseClient.auth.getUser();
 
-    if (error || !data.user) {
+    if (authError || !authData.user) {
       window.location.replace("login.html");
       return;
     }
 
-    authenticated = true;
-    message.textContent = "Your account is protected.";
+    currentUser = authData.user;
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("full_name, phone")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    const fullName =
+      profile?.full_name ||
+      currentUser.user_metadata?.full_name ||
+      "";
+
+    const phone =
+      profile?.phone ||
+      currentUser.user_metadata?.phone ||
+      "";
+
+    document.getElementById("fullName").value = fullName;
+    document.getElementById("email").value =
+      currentUser.email || "";
+    document.getElementById("phone").value = phone;
+
+    updateAvatar(fullName);
+
+    profileLoaded = true;
+    saveButton.disabled = false;
+
+    message.textContent = "Your profile is ready.";
 
   } catch (error) {
     message.textContent =
-      "Account verification failed: " + error.message;
+      "Could not load profile: " + error.message;
   }
 }
 
-// Show and hide passwords
-document.querySelectorAll(".toggle-password").forEach(button => {
-  button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.target);
-
-    if (input.type === "password") {
-      input.type = "text";
-      button.textContent = "Hide";
-    } else {
-      input.type = "password";
-      button.textContent = "Show";
-    }
-  });
-});
-
-// Update password
+// Save profile information
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if (!authenticated) {
-    message.textContent = "Please wait for account verification.";
+  if (!currentUser || !profileLoaded) {
+    message.textContent = "Please wait for your profile to load.";
     return;
   }
 
-  const password =
-    document.getElementById("newPassword").value;
+  const fullName =
+    document.getElementById("fullName").value.trim();
 
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
+  const phone =
+    document.getElementById("phone").value.trim();
 
-  if (password.length < 8) {
-    message.textContent =
-      "Password must contain at least 8 characters.";
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    message.textContent =
-      "Passwords do not match.";
+  if (!fullName) {
+    message.textContent = "Please enter your full name.";
     return;
   }
 
   saveButton.disabled = true;
-  saveButton.textContent = "Updating...";
+  saveButton.textContent = "Saving...";
 
   try {
-    const { error } =
+    const { data: existingProfile, error: checkError } =
+      await supabaseClient
+        .from("profiles")
+        .select("id")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    let profileResult;
+
+    if (existingProfile) {
+      profileResult = await supabaseClient
+        .from("profiles")
+        .update({
+          full_name: fullName,
+          phone: phone
+        })
+        .eq("id", currentUser.id);
+    } else {
+      profileResult = await supabaseClient
+        .from("profiles")
+        .insert({
+          id: currentUser.id,
+          full_name: fullName,
+          phone: phone
+        });
+    }
+
+    if (profileResult.error) throw profileResult.error;
+
+    const { error: authUpdateError } =
       await supabaseClient.auth.updateUser({
-        password: password
+        data: {
+          full_name: fullName,
+          phone: phone
+        }
       });
 
-    if (error) throw error;
+    if (authUpdateError) throw authUpdateError;
 
-    message.textContent =
-      "Password updated successfully!";
+    updateAvatar(fullName);
 
-    form.reset();
-
-    document.querySelectorAll(".toggle-password").forEach(button => {
-      button.textContent = "Show";
-    });
+    message.textContent = "Profile updated successfully!";
 
   } catch (error) {
     message.textContent =
-      "Update failed: " + error.message;
+      "Profile update failed: " + error.message;
   } finally {
     saveButton.disabled = false;
-    saveButton.textContent = "Update Password →";
+    saveButton.textContent = "Save Changes →";
   }
 });
 
@@ -381,7 +551,7 @@ document.getElementById("logoutButton")
   }
 });
 
-checkUser();
+loadProfile();
 </script>
 
 </body>
