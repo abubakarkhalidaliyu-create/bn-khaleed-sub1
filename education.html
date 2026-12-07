@@ -2,66 +2,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Education Services | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Services | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.edu-page {
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.edu-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+.edu-top a {
+  color:#80e9d1;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.edu-heading { margin-bottom:24px; }
+.edu-heading h2 { font-size:27px; margin-bottom:7px; }
+.edu-heading p { color:#aab9d0; }
+
+.edu-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  margin-bottom:23px;
+  overflow-wrap:anywhere;
+}
+
+.edu-section-title { margin:22px 0 13px; }
+
+.edu-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin-bottom:25px;
+}
+
+.edu-card {
+  border:2px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:18px 12px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.edu-card:hover { transform:translateY(-4px); }
+
+.edu-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+  box-shadow:0 0 20px rgba(69,224,189,.13);
+}
+
+.edu-logo {
+  width:66px;
+  height:66px;
+  border-radius:18px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:18px;
+}
+
+.waec-logo { background:#087b49; }
+.neco-logo { background:#1754a4; }
+.jamb-logo { background:#e4a900; color:#172033; }
+.nabteb-logo { background:#813caa; }
+
+.edu-card strong { display:block; }
+.edu-card small {
+  display:block;
+  color:#b8c6d8;
+  margin-top:6px;
+}
+
+.edu-form-card {
+  padding:23px;
+  border-radius:24px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px rgba(0,0,0,.17);
+}
+
+.edu-form-card h3 { margin:0 0 18px; }
+
+.edu-form-card label {
+  display:block;
+  margin:16px 0 8px;
+  color:#d6e1ef;
+  font-size:14px;
+}
+
+.edu-form-card input,
+.edu-form-card select {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,20,42,.75);
+  color:white;
+  outline:none;
+  box-sizing:border-box;
+  font-size:15px;
+}
+
+.edu-form-card input:focus,
+.edu-form-card select:focus {
+  border-color:#45e0bd;
+}
+
+.edu-form-card select option {
+  background:#101d35;
+  color:white;
+}
+
+.edu-service-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+  margin:14px 0 20px;
+}
+
+.edu-service-card {
+  padding:15px 10px;
+  border:2px solid rgba(255,255,255,.11);
+  border-radius:15px;
+  background:rgba(255,255,255,.06);
+  color:white;
+  text-align:center;
+  cursor:pointer;
+}
+
+.edu-service-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+}
+
+.edu-service-card strong {
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.edu-service-card small { color:#b8c6d8; }
+
+.edu-submit {
+  width:100%;
+  margin-top:21px;
+  padding:16px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#13cba4,#4c9dff);
+  color:#061b29;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.edu-notice {
+  margin-top:17px;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,190,70,.09);
+  color:#f4d69a;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:380px) {
+  .edu-page { padding:10px; }
+  .edu-form-card { padding:17px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>Education Services</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="edu-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Examination Services</h3>
-      <p id="message">Checking your account...</p>
+<header class="edu-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <form id="educationForm">
+<section class="edu-heading">
+  <h2>Education Services 🎓</h2>
+  <p>Examination PINs and educational services.</p>
+</section>
 
-        <label for="exam">Select Examination</label>
-        <select id="exam" required>
-          <option value="">Choose examination</option>
-          <option value="WAEC">WAEC</option>
-          <option value="NECO">NECO</option>
-          <option value="JAMB">JAMB</option>
-        </select>
+<div class="edu-message" id="message">
+  Checking your account...
+</div>
 
-        <label for="service">Select Service</label>
-        <select id="service" required>
-          <option value="">Choose service</option>
-          <option value="Result Checker">Result Checker</option>
-          <option value="Registration">Registration</option>
-          <option value="Other">Other</option>
-        </select>
+<h3 class="edu-section-title">Choose Examination</h3>
 
-        <label for="quantity">Quantity</label>
-        <input
-          type="number"
-          id="quantity"
-          min="1"
-          max="10"
-          value="1"
-          required
-        >
+<div class="edu-grid">
 
-        <button type="submit">Continue</button>
-      </form>
+<button type="button" class="edu-card" data-exam="WAEC">
+  <div class="edu-logo waec-logo">WAEC</div>
+  <strong>WAEC</strong>
+  <small>West African Examinations</small>
+</button>
 
-      <p>
-        Education services are not activated yet.
-        No payment will be taken and no examination PIN will be issued.
-      </p>
-    </section>
-  </main>
+<button type="button" class="edu-card" data-exam="NECO">
+  <div class="edu-logo neco-logo">NECO</div>
+  <strong>NECO</strong>
+  <small>National Examinations</small>
+</button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<button type="button" class="edu-card" data-exam="JAMB">
+  <div class="edu-logo jamb-logo">JAMB</div>
+  <strong>JAMB</strong>
+  <small>UTME Services</small>
+</button>
+
+<button type="button" class="edu-card" data-exam="NABTEB">
+  <div class="edu-logo nabteb-logo">NAB</div>
+  <strong>NABTEB</strong>
+  <small>Technical Examinations</small>
+</button>
+
+</div>
+
+<section class="edu-form-card">
+
+<h3>Examination Details</h3>
+
+<form id="educationForm">
+
+<label for="exam">Selected Examination</label>
+<select id="exam" required>
+  <option value="">Choose examination</option>
+  <option value="WAEC">WAEC</option>
+  <option value="NECO">NECO</option>
+  <option value="JAMB">JAMB</option>
+  <option value="NABTEB">NABTEB</option>
+</select>
+
+<label>Select Service</label>
+
+<div class="edu-service-grid">
+
+<button type="button" class="edu-service-card" data-service="Result Checker">
+  <strong>Result Checker</strong>
+  <small>Examination result PIN</small>
+</button>
+
+<button type="button" class="edu-service-card" data-service="Registration">
+  <strong>Registration</strong>
+  <small>Examination registration</small>
+</button>
+
+<button type="button" class="edu-service-card" data-service="Other">
+  <strong>Other Services</strong>
+  <small>Additional education services</small>
+</button>
+
+</div>
+
+<select id="service" required>
+  <option value="">Choose service</option>
+  <option value="Result Checker">Result Checker</option>
+  <option value="Registration">Registration</option>
+  <option value="Other">Other</option>
+</select>
+
+<label for="quantity">Quantity</label>
+<input type="number" id="quantity" min="1" max="10" value="1" required>
+
+<button type="submit" class="edu-submit">
+  Continue →
+</button>
+
+</form>
+
+<div class="edu-notice">
+<strong>Service status:</strong> Education services are not activated yet.
+No payment will be taken and no examination PIN will be issued.
+Actual examination products and availability will depend on provider integration.
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -82,7 +331,52 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("educationForm").addEventListener("submit", function(event) {
+const examSelect = document.getElementById("exam");
+const serviceSelect = document.getElementById("service");
+
+document.querySelectorAll(".edu-card").forEach(card => {
+  card.addEventListener("click", () => {
+    examSelect.value = card.dataset.exam;
+
+    document.querySelectorAll(".edu-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+examSelect.addEventListener("change", () => {
+  document.querySelectorAll(".edu-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.exam === examSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".edu-service-card").forEach(card => {
+  card.addEventListener("click", () => {
+    serviceSelect.value = card.dataset.service;
+
+    document.querySelectorAll(".edu-service-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+serviceSelect.addEventListener("change", () => {
+  document.querySelectorAll(".edu-service-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.service === serviceSelect.value
+    );
+  });
+});
+
+document.getElementById("educationForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
