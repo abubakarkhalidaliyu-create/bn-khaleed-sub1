@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Customer Management | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.customers-page {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 18px;
+  color: white;
+}
+
+.customers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.customers-header p,
+.customer-card p {
+  color: #9fb4ca;
+}
+
+.customer-link {
+  display: inline-block;
+  padding: 11px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  background: rgba(0,190,220,.15);
+  border: 1px solid rgba(0,210,240,.3);
+}
+
+.customer-hero {
+  padding: 25px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#10345a,#087f91);
+  margin-bottom: 22px;
+}
+
+.customer-hero p {
+  color: #d8f5ff;
+  line-height: 1.6;
+}
+
+.customer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.customer-stat,
+.customer-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(12,34,58,.8);
+  border: 1px solid rgba(100,210,240,.18);
+}
+
+.customer-stat span {
+  color: #9fb4ca;
+  font-size: 13px;
+}
+
+.customer-stat h2 {
+  color: #65e8f5;
+}
+
+.customer-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.customer-toolbar input {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(100,210,240,.25);
+  background: rgba(12,34,58,.8);
+  color: white;
+}
+
+.customer-button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.customer-list {
+  display: grid;
+  gap: 15px;
+}
+
+.customer-card {
+  overflow-wrap: anywhere;
+}
+
+.customer-card-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.customer-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+  background: linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.customer-card h3 {
+  margin: 0 0 5px;
+}
+
+.customer-card p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.customer-role {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #73ffd0;
+  background: rgba(0,255,170,.12);
+  font-size: 11px;
+}
+
+.customer-empty {
+  padding: 25px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(12,34,58,.7);
+  color: #b5c9dc;
+}
+
+#customerMessage {
+  color: #b9d9e9;
+  line-height: 1.6;
+}
+
+.customer-footer {
+  text-align: center;
+  color: #8197ad;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container customers-page">
+
+<header class="customers-header">
+  <div>
+    <h1>BN KHALEED SuB</h1>
+    <p>Customer Management Center</p>
+  </div>
+
+  <a href="admin.html" class="customer-link">
+    ← Admin Dashboard
+  </a>
+</header>
+
+<section class="customer-hero">
+  <h2>👥 Customer Management</h2>
+  <p>
+    View registered customer accounts, contact information
+    and account registration dates.
+  </p>
+  <span class="customer-role">Administrator Area</span>
+</section>
+
+<div class="customer-stats">
+  <div class="customer-stat">
+    <span>Total Customers Loaded</span>
+    <h2 id="totalCustomers">0</h2>
+  </div>
+
+  <div class="customer-stat">
+    <span>Customer Records</span>
+    <h2 id="recordStatus">Loading</h2>
+  </div>
+</div>
+
+<div class="customer-toolbar">
+  <input
+    type="search"
+    id="customerSearch"
+    placeholder="Search name, email or phone..."
+    autocomplete="off"
+  >
+
+  <button class="customer-button" id="refreshButton" type="button">
+    ↻ Refresh
+  </button>
+</div>
+
+<p id="customerMessage">Verifying administrator access...</p>
+
+<div id="customerList" class="customer-list"></div>
+
+<footer class="customer-footer">
+  © 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+let allCustomers = [];
+
+async function loadCustomers() {
+  const message = document.getElementById("customerMessage");
+  const list = document.getElementById("customerList");
+  const button = document.getElementById("refreshButton");
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  message.textContent = "Checking administrator access...";
+  list.innerHTML = "";
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      message.textContent =
+        "Access denied. Administrator permission is required.";
+      return;
+    }
+
+    message.textContent = "Loading customer records...";
+
+    const { data, error } =
+      await supabaseClient.functions.invoke("quick-action", {
+        body: { action: "list_customers" }
+      });
+
+    if (error) throw error;
+
+    if (!data || !data.success) {
+      throw new Error(
+        data?.message || "Could not load customers."
+      );
+    }
+
+    allCustomers = data.customers || [];
+
+    document.getElementById("totalCustomers").textContent =
+      data.total ?? allCustomers.length;
+
+    document.getElementById("recordStatus").textContent = "Loaded";
+    message.textContent = "Customer records loaded successfully.";
+
+    renderCustomers(allCustomers);
+
+  } catch (error) {
+    console.error("Customer loading error:", error);
+    message.textContent =
+      error.message || "An error occurred while loading customers.";
+
+    document.getElementById("recordStatus").textContent = "Error";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Refresh";
+  }
+}
+
+function renderCustomers(customers) {
+  const list = document.getElementById("customerList");
+  list.innerHTML = "";
+
+  if (!customers.length) {
+    const empty = document.createElement("div");
+    empty.className = "customer-empty";
+    empty.textContent = "No customer records found.";
+    list.appendChild(empty);
+    return;
+  }
+
+  customers.forEach(customer => {
+    const name = customer.full_name || "Unnamed Customer";
+    const email = customer.email || "Email unavailable";
+    const phone = customer.phone || "Phone unavailable";
+
+    const initials = name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(word => word[0])
+      .join("")
+      .toUpperCase();
+
+    const created = customer.created_at
+      ? new Date(customer.created_at).toLocaleDateString("en-NG", {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        })
+      : "Not available";
+
+    const card = document.createElement("div");
+    card.className = "customer-card";
+
+    const top = document.createElement("div");
+    top.className = "customer-card-top";
+
+    const avatar = document.createElement("div");
+    avatar.className = "customer-avatar";
+    avatar.textContent = initials || "C";
+
+    const heading = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const role = document.createElement("span");
+    role.className = "customer-role";
+    role.textContent = customer.role || "customer";
+
+    heading.append(title, role);
+    top.append(avatar, heading);
+
+    const emailLine = document.createElement("p");
+    emailLine.textContent = "Email: " + email;
+
+    const phoneLine = document.createElement("p");
+    phoneLine.textContent = "Phone: " + phone;
+
+    const dateLine = document.createElement("p");
+    dateLine.textContent = "Registered: " + created;
+
+    card.append(top, emailLine, phoneLine, dateLine);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("customerSearch")
+  .addEventListener("input", function() {
+    const search = this.value.toLowerCase().trim();
+
+    const filtered = allCustomers.filter(customer =>
+      [
+        customer.full_name,
+        customer.email,
+        customer.phone
+      ].some(value =>
+        String(value || "").toLowerCase().includes(search)
+      )
+    );
+
+    renderCustomers(filtered);
+  });
+
+document.getElementById("refreshButton")
+  .addEventListener("click", loadCustomers);
+
+loadCustomers();
+</script>
+
+</body>
+</html>
