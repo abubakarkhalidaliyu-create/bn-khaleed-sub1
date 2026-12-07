@@ -2,80 +2,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Electricity | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Payment | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.electric-page {
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.electric-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.electric-top a {
+  color:#8de9d0;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.electric-heading { margin-bottom:22px; }
+.electric-heading h2 { font-size:27px; margin-bottom:7px; }
+.electric-heading p { color:#aab9d0; }
+
+.electric-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  margin-bottom:22px;
+  overflow-wrap:anywhere;
+}
+
+.disco-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:18px 0 26px;
+}
+
+.disco-card {
+  border:2px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:18px;
+  padding:15px 10px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.disco-card:hover { transform:translateY(-4px); }
+
+.disco-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+  box-shadow:0 0 20px rgba(69,224,189,.12);
+}
+
+.disco-logo {
+  width:55px;
+  height:55px;
+  border-radius:16px;
+  margin:0 auto 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#15cba4,#3379dc);
+  color:white;
+  font-size:15px;
+  font-weight:900;
+  padding:4px;
+  box-sizing:border-box;
+}
+
+.disco-card strong {
+  display:block;
+  font-size:15px;
+}
+
+.disco-card small {
+  display:block;
+  color:#b8c6d8;
+  margin-top:4px;
+}
+
+.electric-form {
+  padding:23px;
+  border-radius:24px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px rgba(0,0,0,.17);
+}
+
+.electric-form h3 { margin:0 0 20px; }
+
+.electric-form label {
+  display:block;
+  margin:16px 0 8px;
+  color:#d6e1ef;
+  font-size:14px;
+}
+
+.electric-form input,
+.electric-form select {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,20,42,.75);
+  color:white;
+  outline:none;
+  box-sizing:border-box;
+  font-size:15px;
+}
+
+.electric-form input:focus,
+.electric-form select:focus {
+  border-color:#45e0bd;
+}
+
+.electric-form select option {
+  background:#101d35;
+  color:white;
+}
+
+.meter-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.meter-option {
+  padding:14px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07);
+  color:white;
+  cursor:pointer;
+}
+
+.meter-option.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+}
+
+.meter-option strong {
+  display:block;
+  margin-bottom:5px;
+}
+
+.meter-option small { color:#aab9d0; }
+
+.quick-amounts {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+
+.quick-amounts button {
+  padding:10px 4px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07);
+  color:white;
+  cursor:pointer;
+}
+
+.quick-amounts button:hover {
+  border-color:#45e0bd;
+}
+
+.electric-submit {
+  width:100%;
+  margin-top:20px;
+  padding:16px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#13cba4,#4c9dff);
+  color:#061b29;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.electric-notice {
+  margin-top:17px;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,190,70,.09);
+  color:#f4d69a;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:380px) {
+  .electric-page { padding:10px; }
+  .electric-form { padding:17px; }
+  .quick-amounts { grid-template-columns:repeat(2,1fr); }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>Electricity Payment</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="electric-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Pay Electricity Bill</h3>
-      <p id="message">Checking your account...</p>
+<header class="electric-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <form id="electricityForm">
+<section class="electric-heading">
+  <h2>Electricity Payment ⚡</h2>
+  <p>Pay your electricity bill conveniently.</p>
+</section>
 
-        <label for="disco">Select Distribution Company</label>
-        <select id="disco" required>
-          <option value="">Choose electricity provider</option>
-          <option value="AEDC">AEDC</option>
-          <option value="EKEDC">EKEDC</option>
-          <option value="IKEDC">IKEDC</option>
-          <option value="IBEDC">IBEDC</option>
-          <option value="BEDC">BEDC</option>
-          <option value="KEDCO">KEDCO</option>
-          <option value="EEDC">EEDC</option>
-          <option value="PHED">PHED</option>
-          <option value="JED">JED</option>
-        </select>
+<div class="electric-message" id="message">
+  Checking your account...
+</div>
 
-        <label for="meterType">Meter Type</label>
-        <select id="meterType" required>
-          <option value="">Choose meter type</option>
-          <option value="prepaid">Prepaid</option>
-          <option value="postpaid">Postpaid</option>
-        </select>
+<h3>Choose Electricity Provider</h3>
 
-        <label for="meterNumber">Meter Number</label>
-        <input
-          type="text"
-          id="meterNumber"
-          required
-          placeholder="Enter meter number"
-        >
+<div class="disco-grid">
 
-        <label for="amount">Amount (₦)</label>
-        <input
-          type="number"
-          id="amount"
-          min="500"
-          max="100000"
-          step="1"
-          required
-          placeholder="Enter amount"
-        >
+<button type="button" class="disco-card" data-disco="AEDC">
+  <div class="disco-logo">AEDC</div>
+  <strong>Abuja Electric</strong>
+  <small>AEDC</small>
+</button>
 
-        <button type="submit">Continue</button>
-      </form>
+<button type="button" class="disco-card" data-disco="EKEDC">
+  <div class="disco-logo">EKEDC</div>
+  <strong>Eko Electric</strong>
+  <small>EKEDC</small>
+</button>
 
-      <p>
-        Electricity payments are not activated yet.
-        No payment will be taken and no token or receipt will be issued.
-      </p>
-    </section>
-  </main>
+<button type="button" class="disco-card" data-disco="IKEDC">
+  <div class="disco-logo">IKEDC</div>
+  <strong>Ikeja Electric</strong>
+  <small>IKEDC</small>
+</button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<button type="button" class="disco-card" data-disco="IBEDC">
+  <div class="disco-logo">IBEDC</div>
+  <strong>Ibadan Electric</strong>
+  <small>IBEDC</small>
+</button>
+
+<button type="button" class="disco-card" data-disco="BEDC">
+  <div class="disco-logo">BEDC</div>
+  <strong>Benin Electric</strong>
+  <small>BEDC</small>
+</button>
+
+<button type="button" class="disco-card" data-disco="KEDCO">
+  <div class="disco-logo">KEDCO</div>
+  <strong>Kano Electric</strong>
+  <small>KEDCO</small>
+</button>
+
+<button type="button" class="disco-card" data-disco="EEDC">
+  <div class="disco-logo">EEDC</div>
+  <strong>Enugu Electric</strong>
+  <small>EEDC</small>
+</button>
+
+<button type="button" class="disco-card" data-disco="PHED">
+  <div class="disco-logo">PHED</div>
+  <strong>Port Harcourt Electric</strong>
+  <small>PHED</small>
+</button>
+
+<button type="button" class="disco-card" data-disco="JED">
+  <div class="disco-logo">JED</div>
+  <strong>Jos Electric</strong>
+  <small>JED</small>
+</button>
+
+</div>
+
+<section class="electric-form">
+
+<h3>Electricity Details</h3>
+
+<form id="electricityForm">
+
+<label for="disco">Selected Provider</label>
+<select id="disco" required>
+  <option value="">Choose provider</option>
+  <option value="AEDC">AEDC</option>
+  <option value="EKEDC">EKEDC</option>
+  <option value="IKEDC">IKEDC</option>
+  <option value="IBEDC">IBEDC</option>
+  <option value="BEDC">BEDC</option>
+  <option value="KEDCO">KEDCO</option>
+  <option value="EEDC">EEDC</option>
+  <option value="PHED">PHED</option>
+  <option value="JED">JED</option>
+</select>
+
+<label>Meter Type</label>
+
+<div class="meter-options">
+  <button type="button" class="meter-option" data-meter="prepaid">
+    <strong>Prepaid</strong>
+    <small>Buy electricity units</small>
+  </button>
+
+  <button type="button" class="meter-option" data-meter="postpaid">
+    <strong>Postpaid</strong>
+    <small>Pay electricity bill</small>
+  </button>
+</div>
+
+<input type="hidden" id="meterType" required>
+
+<label for="meterNumber">Meter Number</label>
+<input
+  type="text"
+  id="meterNumber"
+  placeholder="Enter meter number"
+  maxlength="20"
+  required
+>
+
+<label for="amount">Payment Amount (₦)</label>
+<input
+  type="number"
+  id="amount"
+  min="500"
+  max="100000"
+  step="1"
+  placeholder="Enter amount"
+  required
+>
+
+<div class="quick-amounts">
+  <button type="button" data-amount="1000">₦1,000</button>
+  <button type="button" data-amount="2000">₦2,000</button>
+  <button type="button" data-amount="5000">₦5,000</button>
+  <button type="button" data-amount="10000">₦10,000</button>
+</div>
+
+<button type="submit" class="electric-submit">
+  Continue →
+</button>
+
+</form>
+
+<div class="electric-notice">
+<strong>Service status:</strong> Electricity payments are not activated yet.
+No payment will be taken, and no token or receipt will be issued.
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -96,7 +396,50 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("electricityForm").addEventListener("submit", function(event) {
+const discoSelect = document.getElementById("disco");
+const meterInput = document.getElementById("meterType");
+
+document.querySelectorAll(".disco-card").forEach(card => {
+  card.addEventListener("click", () => {
+    discoSelect.value = card.dataset.disco;
+
+    document.querySelectorAll(".disco-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+discoSelect.addEventListener("change", () => {
+  document.querySelectorAll(".disco-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.disco === discoSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".meter-option").forEach(button => {
+  button.addEventListener("click", () => {
+    meterInput.value = button.dataset.meter;
+
+    document.querySelectorAll(".meter-option").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    button.classList.add("selected");
+  });
+});
+
+document.querySelectorAll("[data-amount]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("amount").value =
+      button.dataset.amount;
+  });
+});
+
+document.getElementById("electricityForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
