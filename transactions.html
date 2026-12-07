@@ -2,36 +2,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transactions | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Transaction History | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.transactions-page {
+  max-width:850px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.transactions-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
+}
+
+.transactions-top a {
+  color:#80e9d1;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.transactions-heading h2 {
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+.transactions-heading p {
+  color:#aab9d0;
+}
+
+.account-card {
+  margin:22px 0;
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);
+}
+
+.account-card small {
+  color:#aab9d0;
+}
+
+.account-card strong {
+  display:block;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+}
+
+.transaction-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:25px 0 17px;
+}
+
+.refresh-button {
+  border:1px solid rgba(69,224,189,.3);
+  background:rgba(69,224,189,.1);
+  color:#80e9d1;
+  padding:11px 15px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.transaction-message {
+  padding:14px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  margin-bottom:17px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.transaction-list {
+  display:grid;
+  gap:14px;
+}
+
+.transaction-card {
+  padding:19px;
+  border-radius:20px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  box-shadow:0 12px 30px rgba(0,0,0,.13);
+}
+
+.transaction-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.transaction-service {
+  font-size:16px;
+  font-weight:800;
+  text-transform:capitalize;
+}
+
+.transaction-amount {
+  font-size:21px;
+  font-weight:800;
+  color:#80e9d1;
+  margin-bottom:13px;
+}
+
+.transaction-status {
+  display:inline-block;
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  background:rgba(255,190,70,.12);
+  color:#f4d69a;
+}
+
+.transaction-status.successful {
+  background:rgba(69,224,150,.12);
+  color:#83efb5;
+}
+
+.transaction-status.failed {
+  background:rgba(255,90,90,.12);
+  color:#ffaaaa;
+}
+
+.transaction-detail {
+  color:#b8c6d8;
+  font-size:12px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.transaction-detail strong {
+  color:#e5edf8;
+}
+
+.empty-state {
+  text-align:center;
+  padding:35px 15px;
+  border-radius:20px;
+  background:rgba(255,255,255,.05);
+  color:#b8c6d8;
+}
+
+.empty-state div {
+  font-size:40px;
+  margin-bottom:12px;
+}
+
+.logout-button {
+  width:100%;
+  padding:14px;
+  margin-top:25px;
+  border:1px solid rgba(255,100,100,.25);
+  border-radius:13px;
+  background:rgba(255,80,80,.09);
+  color:#ffaaaa;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(max-width:450px) {
+  .transactions-page { padding:11px; }
+  .transaction-card { padding:15px; }
+  .transaction-amount { font-size:19px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <h1>BN KHALEED SuB</h1>
+<div class="transactions-page">
+
+<header class="transactions-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
+
+<section class="transactions-heading">
   <h2>Transaction History</h2>
+  <p>Track your service requests and transaction records.</p>
+</section>
 
-  <p id="customerEmail">Loading account...</p>
-  <p id="message">Loading transactions...</p>
+<div class="account-card">
+  <small>Logged-in customer</small>
+  <strong id="customerEmail">Loading account...</strong>
+</div>
 
-  <div style="overflow-x:auto;">
-    <table width="100%" border="1" cellpadding="10">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Amount</th>
-          <th>Status</th>
-          <th>Date</th>
-        </tr>
-      </thead>
-      <tbody id="transactionList"></tbody>
-    </table>
-  </div>
+<div class="transaction-toolbar">
+  <h3>My Transactions</h3>
+  <button type="button" class="refresh-button" id="refreshButton">
+    ↻ Refresh
+  </button>
+</div>
 
-  <p><a href="index.html">Back to Dashboard</a></p>
-  <button id="logoutButton">Logout</button>
+<div class="transaction-message" id="message">
+  Loading transactions...
+</div>
+
+<div class="transaction-list" id="transactionList"></div>
+
+<button class="logout-button" id="logoutButton">
+  Logout
+</button>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -43,6 +238,11 @@
 async function loadTransactions() {
   const message = document.getElementById("message");
   const list = document.getElementById("transactionList");
+  const refreshButton = document.getElementById("refreshButton");
+
+  message.textContent = "Loading your transactions...";
+  list.replaceChildren();
+  refreshButton.disabled = true;
 
   try {
     const { data: auth, error: authError } =
@@ -54,51 +254,99 @@ async function loadTransactions() {
     }
 
     document.getElementById("customerEmail").textContent =
-      auth.user.email;
+      auth.user.email || "Customer account";
 
     const { data, error } = await supabaseClient
       .from("transactions")
-      .select("id, service, amount, status, created_at")
+      .select("id, reference, service, amount, status, created_at")
       .eq("user_id", auth.user.id)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    list.replaceChildren();
-
     if (!data || data.length === 0) {
       message.textContent = "No transactions found yet.";
+
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+
+      const icon = document.createElement("div");
+      icon.textContent = "📄";
+
+      const text = document.createElement("p");
+      text.textContent = "Your transaction history will appear here.";
+
+      empty.append(icon, text);
+      list.appendChild(empty);
       return;
     }
 
-    message.textContent = "Your transactions";
+    message.textContent =
+      data.length + " transaction record(s) found.";
 
     data.forEach(transaction => {
-      const row = document.createElement("tr");
+      const card = document.createElement("article");
+      card.className = "transaction-card";
 
-      const values = [
-        transaction.service || "General",
-        new Intl.NumberFormat("en-NG", {
-          style: "currency",
-          currency: "NGN"
-        }).format(Number(transaction.amount)),
-        transaction.status,
-        new Date(transaction.created_at).toLocaleString()
-      ];
+      const top = document.createElement("div");
+      top.className = "transaction-card-top";
 
-      values.forEach(value => {
-        const cell = document.createElement("td");
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
+      const service = document.createElement("div");
+      service.className = "transaction-service";
+      service.textContent = transaction.service || "General";
 
-      list.appendChild(row);
+      const status = document.createElement("span");
+      status.className = "transaction-status";
+
+      const normalizedStatus =
+        String(transaction.status || "pending").toLowerCase();
+
+      status.textContent = normalizedStatus;
+
+      if (normalizedStatus === "successful") {
+        status.classList.add("successful");
+      } else if (normalizedStatus === "failed") {
+        status.classList.add("failed");
+      }
+
+      top.append(service, status);
+
+      const amount = document.createElement("div");
+      amount.className = "transaction-amount";
+      amount.textContent = new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN"
+      }).format(Number(transaction.amount));
+
+      const details = document.createElement("div");
+      details.className = "transaction-detail";
+
+      const reference = document.createElement("div");
+      reference.textContent =
+        "Reference: " + (transaction.reference || "Not available");
+
+      const date = document.createElement("div");
+      date.textContent =
+        "Date: " +
+        (transaction.created_at
+          ? new Date(transaction.created_at).toLocaleString()
+          : "Not available");
+
+      details.append(reference, date);
+      card.append(top, amount, details);
+      list.appendChild(card);
     });
 
   } catch (error) {
-    message.textContent = error.message;
+    message.textContent =
+      "Unable to load transactions: " + error.message;
+  } finally {
+    refreshButton.disabled = false;
   }
 }
+
+document.getElementById("refreshButton")
+.addEventListener("click", loadTransactions);
 
 document.getElementById("logoutButton")
 .addEventListener("click", async () => {
