@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Customer Care | BN KHALEED SuB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .support-page {
+      max-width: 750px;
+      margin: 25px auto;
+      padding: 18px;
+    }
+
+    .support-panel {
+      padding: 25px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.11),
+        rgba(255,255,255,.035));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    .support-intro {
+      color: #aebfd2;
+      line-height: 1.7;
+    }
+
+    .support-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      margin-top: 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.055);
+    }
+
+    .support-icon {
+      min-width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg,#16cde9,#4267ff);
+      font-size: 23px;
+    }
+
+    .support-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .support-info h3 {
+      margin: 0 0 6px;
+    }
+
+    .support-info p {
+      margin: 0;
+      color: #b8c8d9;
+      overflow-wrap: anywhere;
+    }
+
+    .support-action {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: linear-gradient(110deg,#13cce9,#416dff);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .support-back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #62e4ff;
+      text-decoration: none;
+    }
+
+    @media(max-width:480px) {
+      .support-panel { padding: 17px; }
+      .support-card { padding: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container support-page">
+
+  <header>
+    <h1>BN KHALEED SuB</h1>
+    <h2>Customer Care</h2>
+    <p class="support-intro">
+      We're here to help. Contact our support team for assistance
+      with your account and services.
+    </p>
+  </header>
+
+  <main>
+    <section class="support-panel">
+      <h2>Get in Touch</h2>
+
+      <div class="support-card">
+        <div class="support-icon">📞</div>
+        <div class="support-info">
+          <h3>Phone Support</h3>
+          <p>08128551185</p>
+          <a class="support-action" href="tel:08128551185">
+            Call Us
+          </a>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="support-icon">💬</div>
+        <div class="support-info">
+          <h3>WhatsApp Support</h3>
+          <p>08128551185</p>
+          <a class="support-action"
+             href="https://wa.me/2348128551185"
+             target="_blank"
+             rel="noopener">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="support-icon">✉️</div>
+        <div class="support-info">
+          <h3>Email Support</h3>
+          <p>elsadeeque77@gmail.com</p>
+          <a class="support-action"
+             href="mailto:elsadeeque77@gmail.com">
+            Send Email
+          </a>
+        </div>
+      </div>
+
+      <a class="support-back" href="index.html">
+        ← Back to Dashboard
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
+
+<script>
+async function checkUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.replace("login.html");
+    return;
+  }
+}
+
+checkUser();
+</script>
+
+</body>
+</html>
