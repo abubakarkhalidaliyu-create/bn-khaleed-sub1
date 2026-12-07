@@ -9,12 +9,11 @@
 
 <style>
 .data-page {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 18px;
-  color: white;
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
 }
-
 .data-top {
   display:flex;
   justify-content:space-between;
@@ -22,17 +21,14 @@
   margin-bottom:25px;
   gap:10px;
 }
-
 .data-top a {
   color:#8de9d0;
   text-decoration:none;
   font-weight:600;
 }
-
 .data-heading { margin-bottom:22px; }
 .data-heading h2 { font-size:27px; margin-bottom:7px; }
 .data-heading p { color:#aab9d0; }
-
 .data-message {
   padding:13px;
   border-radius:13px;
@@ -42,14 +38,12 @@
   overflow-wrap:anywhere;
   margin-bottom:22px;
 }
-
 .network-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:13px;
   margin:18px 0 27px;
 }
-
 .network-card {
   border:2px solid rgba(255,255,255,.10);
   background:rgba(255,255,255,.07);
@@ -62,15 +56,12 @@
   cursor:pointer;
   transition:.25s ease;
 }
-
 .network-card:hover { transform:translateY(-4px); }
-
 .network-card.selected {
   border-color:#45e0bd;
   background:rgba(69,224,189,.13);
   box-shadow:0 0 20px rgba(69,224,189,.13);
 }
-
 .network-logo {
   width:59px;
   height:59px;
@@ -82,12 +73,10 @@
   font-size:20px;
   font-weight:900;
 }
-
 .mtn-logo { background:#ffcc00; color:#111; }
 .airtel-logo { background:#ed1c24; color:white; }
 .glo-logo { background:#08a84c; color:white; }
 .nine-logo { background:#008b55; color:white; font-size:25px; }
-
 .network-card strong { display:block; font-size:15px; }
 .network-card small { display:block; color:#b8c6d8; margin-top:4px; }
 
@@ -97,7 +86,6 @@
   gap:8px;
   margin:17px 0;
 }
-
 .plan-tab {
   padding:12px 5px;
   border-radius:12px;
@@ -106,20 +94,17 @@
   color:white;
   cursor:pointer;
 }
-
 .plan-tab.active {
   background:rgba(69,224,189,.17);
   border-color:#45e0bd;
   color:#8de9d0;
 }
-
 .bundle-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:12px;
   margin:16px 0 25px;
 }
-
 .bundle-card {
   padding:17px 12px;
   text-align:left;
@@ -130,31 +115,26 @@
   cursor:pointer;
   transition:.2s;
 }
-
 .bundle-card.selected {
   border-color:#45e0bd;
   background:rgba(69,224,189,.13);
 }
-
 .bundle-card strong {
   display:block;
   font-size:22px;
   margin-bottom:7px;
 }
-
 .bundle-card span {
   display:block;
   color:#b8c6d8;
   font-size:13px;
 }
-
 .bundle-card small {
   display:block;
   margin-top:10px;
   color:#8de9d0;
   font-size:13px;
 }
-
 .data-form-card {
   padding:23px;
   border-radius:24px;
@@ -164,16 +144,13 @@
   -webkit-backdrop-filter:blur(20px);
   box-shadow:0 15px 40px rgba(0,0,0,.17);
 }
-
 .data-form-card h3 { margin:0 0 20px; }
-
 .data-form-card label {
   display:block;
   margin:16px 0 8px;
   color:#d6e1ef;
   font-size:14px;
 }
-
 .data-form-card input,
 .data-form-card select {
   width:100%;
@@ -186,17 +163,14 @@
   box-sizing:border-box;
   font-size:15px;
 }
-
 .data-form-card input:focus,
 .data-form-card select:focus {
   border-color:#45e0bd;
 }
-
 .data-form-card select option {
   background:#101d35;
   color:white;
 }
-
 .data-submit {
   width:100%;
   margin-top:20px;
@@ -209,7 +183,10 @@
   font-weight:800;
   cursor:pointer;
 }
-
+.data-submit:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
 .data-notice {
   margin-top:17px;
   padding:13px;
@@ -219,7 +196,6 @@
   font-size:12px;
   line-height:1.6;
 }
-
 @media(max-width:380px) {
   .data-page { padding:10px; }
   .data-form-card { padding:17px; }
@@ -360,16 +336,18 @@
   <option value="10GB">10GB</option>
 </select>
 
-<button type="submit" class="data-submit">
-  Continue →
+<button type="submit" class="data-submit" id="submitButton">
+  Submit Test Request →
 </button>
 
 </form>
 
 <div class="data-notice">
-  <strong>Service status:</strong> Data purchasing is not activated yet.
-  No payment will be taken and no data will be delivered.
-  Displayed bundles are design examples, not confirmed live offers.
+  <strong>TEST MODE:</strong>
+  This form records a pending test transaction only.
+  The database amount is a placeholder of ₦1, not the bundle price.
+  No money is deducted and no data is delivered.
+  Displayed bundles are examples, not confirmed live offers.
 </div>
 
 </section>
@@ -384,22 +362,31 @@
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
+const message = document.getElementById("message");
+const form = document.getElementById("dataForm");
+const networkSelect = document.getElementById("network");
+const planSelect = document.getElementById("plan");
+const submitButton = document.getElementById("submitButton");
+
+let selectedCategory = "daily";
+
 async function checkUser() {
   const { data, error } = await supabaseClient.auth.getUser();
 
   if (error || !data.user) {
     window.location.replace("login.html");
-    return;
+    return false;
   }
 
-  document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
-}
+  message.textContent =
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
 
-const networkSelect = document.getElementById("network");
-const planSelect = document.getElementById("plan");
+  return true;
+}
 
 document.querySelectorAll(".network-card").forEach(card => {
   card.addEventListener("click", () => {
@@ -422,17 +409,23 @@ networkSelect.addEventListener("change", () => {
   });
 });
 
-document.querySelectorAll(".bundle-card").forEach(card => {
-  card.addEventListener("click", () => {
-    planSelect.value = card.dataset.plan;
+function selectBundle(card) {
+  planSelect.value = card.dataset.plan;
 
-    document.querySelectorAll(".bundle-card").forEach(item =>
-      item.classList.remove("selected")
-    );
+  document.querySelectorAll(".bundle-card").forEach(item =>
+    item.classList.remove("selected")
+  );
 
-    card.classList.add("selected");
+  card.classList.add("selected");
+}
+
+function attachBundleEvents() {
+  document.querySelectorAll(".bundle-card").forEach(card => {
+    card.addEventListener("click", () => selectBundle(card));
   });
-});
+}
+
+attachBundleEvents();
 
 planSelect.addEventListener("change", () => {
   document.querySelectorAll(".bundle-card").forEach(card => {
@@ -456,38 +449,82 @@ document.querySelectorAll(".plan-tab").forEach(tab => {
     );
 
     tab.classList.add("active");
+    selectedCategory = tab.dataset.category;
 
-    const plans = samplePlans[tab.dataset.category];
+    const plans = samplePlans[selectedCategory];
     const grid = document.getElementById("bundleGrid");
 
     grid.innerHTML = plans.map(plan => `
       <button type="button" class="bundle-card" data-plan="${plan}">
         <strong>${plan}</strong>
-        <span>${tab.dataset.category.charAt(0).toUpperCase() +
-          tab.dataset.category.slice(1)} bundle</span>
+        <span>${selectedCategory.charAt(0).toUpperCase() +
+          selectedCategory.slice(1)} bundle</span>
         <small>Choose plan →</small>
       </button>
     `).join("");
 
-    document.querySelectorAll(".bundle-card").forEach(card => {
-      card.addEventListener("click", () => {
-        planSelect.value = card.dataset.plan;
+    attachBundleEvents();
 
-        document.querySelectorAll(".bundle-card").forEach(item =>
-          item.classList.remove("selected")
-        );
-
-        card.classList.add("selected");
-      });
-    });
+    planSelect.value = "";
   });
 });
 
-document.getElementById("dataForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Data service is not activated yet. Your details have not been submitted.";
+  if (!form.reportValidity()) return;
+
+  const network = networkSelect.value;
+  const phone = document.getElementById("phone").value.trim();
+  const plan = planSelect.value;
+
+  if (!network || !/^[0-9]{11}$/.test(phone) || !plan) {
+    message.textContent =
+      "Please select a network, enter a valid phone number and choose a data plan.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving test request...";
+  message.textContent = "Sending your test request. Please wait.";
+
+  try {
+    const result = await callPurchaseBackend({
+      service: "data",
+      customer_reference: phone,
+      product_code:
+        "TEST-DATA-" +
+        network.toUpperCase() + "-" +
+        selectedCategory.toUpperCase() + "-" +
+        plan.toUpperCase(),
+      amount: 1
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Request could not be saved.");
+    }
+
+    message.textContent =
+      "SUCCESS: " + result.message +
+      " Reference: " + result.transaction.reference +
+      " Status: " + result.transaction.status;
+
+    form.reset();
+
+    document.querySelectorAll(".network-card, .bundle-card").forEach(card =>
+      card.classList.remove("selected")
+    );
+
+  } catch (error) {
+    console.error("Data test error:", error);
+
+    message.textContent =
+      "REQUEST ERROR: " + error.message;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
