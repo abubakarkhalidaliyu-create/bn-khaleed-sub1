@@ -14,7 +14,6 @@
   padding:18px;
   color:white;
 }
-
 .water-top {
   display:flex;
   justify-content:space-between;
@@ -22,17 +21,14 @@
   gap:10px;
   margin-bottom:28px;
 }
-
 .water-top a {
   color:#80e9d1;
   text-decoration:none;
   font-weight:600;
 }
-
 .water-heading { margin-bottom:24px; }
 .water-heading h2 { font-size:27px; margin-bottom:7px; }
 .water-heading p { color:#aab9d0; }
-
 .water-message {
   padding:13px;
   border-radius:13px;
@@ -42,14 +38,12 @@
   margin-bottom:23px;
   overflow-wrap:anywhere;
 }
-
 .water-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:13px;
   margin:18px 0 27px;
 }
-
 .water-card {
   border:2px solid rgba(255,255,255,.10);
   background:rgba(255,255,255,.07);
@@ -62,15 +56,12 @@
   cursor:pointer;
   transition:.25s;
 }
-
 .water-card:hover { transform:translateY(-4px); }
-
 .water-card.selected {
   border-color:#45e0bd;
   background:rgba(69,224,189,.13);
   box-shadow:0 0 20px rgba(69,224,189,.13);
 }
-
 .water-icon {
   width:65px;
   height:65px;
@@ -82,14 +73,12 @@
   font-size:30px;
   background:linear-gradient(135deg,#087cb8,#37c8dc);
 }
-
 .water-card strong { display:block; }
 .water-card small {
   display:block;
   color:#b8c6d8;
   margin-top:6px;
 }
-
 .water-form-card {
   padding:23px;
   border-radius:24px;
@@ -99,16 +88,13 @@
   -webkit-backdrop-filter:blur(20px);
   box-shadow:0 15px 40px rgba(0,0,0,.17);
 }
-
 .water-form-card h3 { margin:0 0 18px; }
-
 .water-form-card label {
   display:block;
   margin:16px 0 8px;
   color:#d6e1ef;
   font-size:14px;
 }
-
 .water-form-card input,
 .water-form-card select {
   width:100%;
@@ -121,24 +107,20 @@
   box-sizing:border-box;
   font-size:15px;
 }
-
 .water-form-card input:focus,
 .water-form-card select:focus {
   border-color:#45e0bd;
 }
-
 .water-form-card select option {
   background:#101d35;
   color:white;
 }
-
 .quick-amounts {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:9px;
   margin-top:12px;
 }
-
 .quick-amounts button {
   padding:11px 5px;
   border-radius:11px;
@@ -148,12 +130,10 @@
   cursor:pointer;
   font-size:13px;
 }
-
 .quick-amounts button:hover {
   border-color:#45e0bd;
   background:rgba(69,224,189,.13);
 }
-
 .water-submit {
   width:100%;
   margin-top:22px;
@@ -166,7 +146,10 @@
   font-weight:800;
   cursor:pointer;
 }
-
+.water-submit:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
 .water-notice {
   margin-top:17px;
   padding:13px;
@@ -176,7 +159,6 @@
   font-size:12px;
   line-height:1.6;
 }
-
 @media(max-width:380px) {
   .water-page { padding:10px; }
   .water-form-card { padding:17px; }
@@ -185,7 +167,6 @@
 </head>
 
 <body>
-
 <div class="water-page">
 
 <header class="water-top">
@@ -205,29 +186,26 @@
 <h3>Choose Water Provider</h3>
 
 <div class="water-grid">
+  <button type="button" class="water-card" data-provider="State Water Board">
+    <div class="water-icon">💧</div>
+    <strong>State Water Board</strong>
+    <small>State water services</small>
+  </button>
 
-<button type="button" class="water-card" data-provider="State Water Board">
-  <div class="water-icon">💧</div>
-  <strong>State Water Board</strong>
-  <small>State water services</small>
-</button>
+  <button type="button" class="water-card" data-provider="Water Corporation">
+    <div class="water-icon">🌊</div>
+    <strong>Water Corporation</strong>
+    <small>Water utility services</small>
+  </button>
 
-<button type="button" class="water-card" data-provider="Water Corporation">
-  <div class="water-icon">🌊</div>
-  <strong>Water Corporation</strong>
-  <small>Water utility services</small>
-</button>
-
-<button type="button" class="water-card" data-provider="Other">
-  <div class="water-icon">🚰</div>
-  <strong>Other Provider</strong>
-  <small>Other water services</small>
-</button>
-
+  <button type="button" class="water-card" data-provider="Other">
+    <div class="water-icon">🚰</div>
+    <strong>Other Provider</strong>
+    <small>Other water services</small>
+  </button>
 </div>
 
 <section class="water-form-card">
-
 <h3>Payment Details</h3>
 
 <form id="waterForm">
@@ -246,7 +224,7 @@
   id="account"
   required
   maxlength="30"
-  placeholder="Enter customer account number"
+  placeholder="Enter test account number"
 >
 
 <label for="amount">Amount (₦)</label>
@@ -266,30 +244,29 @@
   <button type="button" data-amount="5000">₦5,000</button>
 </div>
 
-<button type="submit" class="water-submit">
-  Continue →
+<button type="submit" class="water-submit" id="submitButton">
+  Submit Test Request →
 </button>
 
 </form>
 
 <div class="water-notice">
-<strong>Service status:</strong> Water bill payments are not activated yet.
-No payment will be taken and no bill will be processed.
-Actual provider availability depends on integration.
+<strong>TEST MODE:</strong> Your request will only be recorded in the test database.
+No money will be deducted and no water bill will be paid.
+Do not enter real customer account details while testing.
 </div>
-
 </section>
 
 <footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
 © 2026 BN KHALEED SuB. All rights reserved.
 </footer>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
 async function checkUser() {
@@ -297,11 +274,14 @@ async function checkUser() {
 
   if (error || !data.user) {
     window.location.replace("login.html");
-    return;
+    return false;
   }
 
   document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
+
+  return true;
 }
 
 const providerSelect = document.getElementById("provider");
@@ -329,19 +309,73 @@ providerSelect.addEventListener("change", () => {
 
 document.querySelectorAll(".quick-amounts button").forEach(button => {
   button.addEventListener("click", () => {
-    document.getElementById("amount").value = button.dataset.amount;
+    document.getElementById("amount").value =
+      button.dataset.amount;
   });
 });
 
-document.getElementById("waterForm").addEventListener("submit", event => {
+document.getElementById("waterForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Water payment is not activated yet. Your details have not been submitted.";
+  const message = document.getElementById("message");
+  const submitButton = document.getElementById("submitButton");
+
+  const provider = providerSelect.value;
+  const account = document.getElementById("account").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!provider || !account || account.length > 30 ||
+      !Number.isFinite(amount) || amount < 500 || amount > 100000) {
+    message.textContent = "Please enter valid payment details.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting test request...";
+
+  try {
+    const result = await callPurchaseBackend({
+      service: "water",
+      customer_reference: account,
+      product_code:
+        "TEST-WATER-" +
+        provider.toUpperCase().replace(/[^A-Z0-9]/g, ""),
+      amount: amount
+    });
+
+    const transaction =
+      result.transaction || result.data || result;
+
+    const reference =
+      transaction.reference ||
+      result.reference ||
+      "Saved successfully";
+
+    const status =
+      transaction.status ||
+      result.status ||
+      "pending";
+
+    message.textContent =
+      "SUCCESS: Water test request saved successfully! Reference: " +
+      reference + " Status: " + status;
+
+    document.getElementById("waterForm").reset();
+
+    document.querySelectorAll(".water-card").forEach(card =>
+      card.classList.remove("selected")
+    );
+
+  } catch (error) {
+    message.textContent =
+      "REQUEST FAILED: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
 </script>
-
 </body>
 </html>
