@@ -4,273 +4,353 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b35">
-  <meta name="description" content="BN KHALEED SuB - Smart digital payments and subscriptions.">
+  <meta name="theme-color" content="#071426">
   <title>Dashboard | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .dash {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .dash-header p {
+      color: #aebfd2;
+    }
+
+    .dash-tag {
+      color: #65e8ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .glass {
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.11),
+        rgba(255,255,255,.035));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 23px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.18);
+    }
+
+    .wallet-card {
+      padding: 25px;
+      background: linear-gradient(120deg,#103c63,#126e8c,#254b9c);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 25px;
+      margin-bottom: 25px;
+    }
+
+    .wallet-card p {
+      color: #d0eaff;
+    }
+
+    .wallet-balance {
+      font-size: clamp(27px,6vw,38px);
+      font-weight: 800;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-actions a {
+      padding: 11px 17px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .section-heading {
+      margin: 28px 0 15px;
+    }
+
+    .section-heading p {
+      color: #aebfd2;
+      font-size: 13px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .service-card {
+      display: block;
+      padding: 19px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.10),
+        rgba(255,255,255,.035));
+      transition: .25s ease;
+    }
+
+    .service-card:active {
+      transform: scale(.97);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      border-radius: 15px;
+      margin-bottom: 13px;
+      background: linear-gradient(135deg,#13cce9,#4267ff);
+    }
+
+    .service-card h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: #aebfd2;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .quick-card {
+      padding: 18px;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+    }
+
+    .quick-card span {
+      font-size: 25px;
+    }
+
+    .quick-card p {
+      margin-bottom: 0;
+      color: #b6c8dc;
+    }
+
+    .account-panel {
+      padding: 20px;
+      margin-top: 25px;
+    }
+
+    .account-link {
+      display: block;
+      padding: 14px 0;
+      color: white;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .logout-button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 17px;
+      border: 1px solid rgba(255,100,100,.3);
+      border-radius: 13px;
+      background: rgba(255,70,70,.12);
+      color: #ffaaaa;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .dash-footer {
+      text-align: center;
+      color: #8296ad;
+      padding: 25px 10px;
+      font-size: 12px;
+    }
+
+    @media(max-width:650px) {
+      .service-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:380px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="container">
 
-  <header class="app-header">
-    <div class="brand">
-      <div class="brand-logo">BK</div>
-      <div>
-        <h1>BN KHALEED SuB</h1>
-        <p>PAY SMART • LIVE BETTER</p>
-      </div>
-    </div>
+<div class="container dash">
 
-    <div class="welcome-area">
-      <span class="online-dot"></span>
+  <header class="dash-header">
+    <div>
+      <span class="dash-tag">WELCOME TO</span>
+      <h1>BN KHALEED SuB</h1>
       <p id="welcome">Loading your account...</p>
     </div>
-
-    <button id="logoutButton" class="logout-button" type="button">
-      Logout
-    </button>
+    <div>💎</div>
   </header>
 
   <main>
-    <section class="dashboard">
 
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">YOUR FINANCIAL SPACE</span>
-          <h2>Dashboard</h2>
-          <p>Everything you need, in one place.</p>
-        </div>
-        <div class="dashboard-mark">✦</div>
+    <section class="wallet-card">
+      <p>MY WALLET BALANCE</p>
+      <div class="wallet-balance" id="balance">Loading...</div>
+
+      <div class="wallet-actions">
+        <a href="transactions.html">Transaction History</a>
+        <a href="customer-care.html">Get Support</a>
       </div>
+    </section>
 
-      <!-- WALLET -->
-      <div class="wallet-card">
-        <div class="wallet-top">
-          <div>
-            <span class="wallet-label">TOTAL WALLET BALANCE</span>
-            <h3>My Wallet</h3>
-          </div>
-          <div class="wallet-icon">₦</div>
-        </div>
+    <div class="section-heading">
+      <h2>Our Services</h2>
+      <p>Choose a service to get started.</p>
+    </div>
 
-        <h2 id="walletBalance">₦0.00</h2>
+    <section class="service-grid">
 
-        <div class="wallet-bottom">
-          <span>Secure digital wallet</span>
-          <a href="wallet.html">View Wallet <span>↗</span></a>
-        </div>
-        <div class="wallet-decoration"></div>
-      </div>
+      <a class="service-card" href="airtime.html">
+        <div class="service-icon">📱</div>
+        <h3>Airtime</h3>
+        <p>Recharge your mobile line.</p>
+      </a>
 
-      <!-- SERVICES -->
-      <div class="services-heading">
-        <div>
-          <span class="eyebrow">EXPLORE WHAT WE OFFER</span>
-          <h2>Our Services</h2>
-          <p>Choose a service to get started.</p>
-        </div>
-        <span class="services-count">08 SERVICES</span>
-      </div>
+      <a class="service-card" href="data.html">
+        <div class="service-icon">🌐</div>
+        <h3>Data Subscription</h3>
+        <p>Buy mobile data bundles.</p>
+      </a>
 
-      <div class="services">
+      <a class="service-card" href="electricity.html">
+        <div class="service-icon">⚡</div>
+        <h3>Electricity</h3>
+        <p>Electricity bill services.</p>
+      </a>
 
-        <a href="airtime.html" class="service-card airtime-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <rect x="29" y="9" width="43" height="79" rx="10" fill="#ffffff" opacity=".95"/>
-              <rect x="34" y="18" width="33" height="54" rx="4" fill="#174b9c"/>
-              <circle cx="50" cy="80" r="3" fill="#174b9c"/>
-              <path d="M44 37 L56 37 M50 31 L50 43 M42 51 L58 51"
-                stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-              <path d="M76 26 L83 19 M79 39 L89 39 M76 52 L83 59"
-                stroke="#ffdb70" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <span class="art-number">01</span>
-          </div>
-          <div class="service-info">
-            <h3>Airtime</h3>
-            <p>Recharge all networks instantly.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
+      <a class="service-card" href="tv.html">
+        <div class="service-icon">📺</div>
+        <h3>TV Subscription</h3>
+        <p>Renew television packages.</p>
+      </a>
 
-        <a href="data.html" class="service-card data-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M15 38 Q50 3 85 38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-              <path d="M27 51 Q50 28 73 51" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-              <path d="M39 64 Q50 54 61 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="50" cy="79" r="6" fill="#fff"/>
-              <circle cx="50" cy="79" r="13" fill="#fff" opacity=".15"/>
-            </svg>
-            <span class="art-number">02</span>
-          </div>
-          <div class="service-info">
-            <h3>Data Subscription</h3>
-            <p>Stay connected with affordable data.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
+      <a class="service-card" href="education.html">
+        <div class="service-icon">🎓</div>
+        <h3>Education</h3>
+        <p>Examination-related services.</p>
+      </a>
 
-        <a href="electricity.html" class="service-card electricity-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M57 8 L25 55 H46 L39 91 L77 42 H55 Z"
-                fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="2"/>
-              <path d="M57 8 L25 55 H46" fill="none" stroke="#ffe59a" stroke-width="3"/>
-            </svg>
-            <span class="art-number">03</span>
-          </div>
-          <div class="service-info">
-            <h3>Electricity</h3>
-            <p>Pay your electricity bills easily.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
+      <a class="service-card" href="internet.html">
+        <div class="service-icon">📡</div>
+        <h3>Internet</h3>
+        <p>Broadband subscription services.</p>
+      </a>
 
-        <a href="tv.html" class="service-card tv-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <rect x="12" y="20" width="76" height="52" rx="8" fill="#fff"/>
-              <rect x="18" y="26" width="64" height="40" rx="4" fill="#873b26"/>
-              <path d="M39 84 H61 M50 72 V84" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-              <path d="M38 10 L50 20 L62 10" fill="none" stroke="#ffe0b8" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <span class="art-number">04</span>
-          </div>
-          <div class="service-info">
-            <h3>TV Subscription</h3>
-            <p>Renew your favourite TV packages.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
+      <a class="service-card" href="water.html">
+        <div class="service-icon">💧</div>
+        <h3>Water Bills</h3>
+        <p>Water utility services.</p>
+      </a>
 
-        <a href="education.html" class="service-card education-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M9 35 L50 15 L91 35 L50 55 Z" fill="#fff"/>
-              <path d="M25 45 V68 Q50 87 75 68 V45 L50 59 Z" fill="#e2f0ff"/>
-              <path d="M88 37 V69" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="88" cy="74" r="5" fill="#ffda80"/>
-            </svg>
-            <span class="art-number">05</span>
-          </div>
-          <div class="service-info">
-            <h3>Education</h3>
-            <p>Make examination payments.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
+      <a class="service-card" href="more-services.html">
+        <div class="service-icon">✨</div>
+        <h3>More Services</h3>
+        <p>Explore additional services.</p>
+      </a>
 
-        <a href="internet.html" class="service-card internet-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="5"/>
-              <path d="M16 50 H84 M50 16 Q25 50 50 84 M50 16 Q75 50 50 84"
-                fill="none" stroke="#fff" stroke-width="4"/>
-              <path d="M23 32 H77 M23 68 H77" stroke="#fff" stroke-width="3" opacity=".7"/>
-            </svg>
-            <span class="art-number">06</span>
-          </div>
-          <div class="service-info">
-            <h3>Internet</h3>
-            <p>Access internet services.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
-
-        <a href="water.html" class="service-card water-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M50 10 C50 10 20 47 20 64 A30 30 0 0 0 80 64 C80 47 50 10 50 10Z"
-                fill="#fff"/>
-              <path d="M37 66 Q39 78 51 79" fill="none" stroke="#5e9cdb" stroke-width="5" stroke-linecap="round"/>
-            </svg>
-            <span class="art-number">07</span>
-          </div>
-          <div class="service-info">
-            <h3>Water</h3>
-            <p>Pay water utility bills.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
-
-        <a href="more-services.html" class="service-card more-card">
-          <div class="service-art">
-            <div class="art-glow"></div>
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/>
-              <path d="M50 32 V68 M32 50 H68" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="77" cy="23" r="6" fill="#ffe4a2"/>
-              <circle cx="20" cy="78" r="5" fill="#ffe4a2"/>
-            </svg>
-            <span class="art-number">08</span>
-          </div>
-          <div class="service-info">
-            <h3>More Services</h3>
-            <p>Discover more available services.</p>
-            <span class="service-arrow">Explore ↗</span>
-          </div>
-        </a>
-
-      </div>
-
-      <!-- ACCOUNT -->
-      <div class="account-heading">
-        <span class="eyebrow">PERSONAL SETTINGS</span>
-        <h2>My Account</h2>
-      </div>
-
-      <div class="account-links">
-        <a href="profile.html">
-          <span class="account-icon">👤</span>
-          <span><strong>My Profile</strong><small>Manage your personal details</small></span>
-          <span class="account-arrow">›</span>
-        </a>
-
-        <a href="transactions.html">
-          <span class="account-icon">↗</span>
-          <span><strong>Transaction History</strong><small>View your payment records</small></span>
-          <span class="account-arrow">›</span>
-        </a>
-
-        <a href="security.html">
-          <span class="account-icon">🔐</span>
-          <span><strong>Security Settings</strong><small>Protect your account</small></span>
-          <span class="account-arrow">›</span>
-        </a>
-      </div>
+      <a class="service-card" href="customer-care.html">
+        <div class="service-icon">🎧</div>
+        <h3>Customer Care</h3>
+        <p>Contact our support team.</p>
+      </a>
 
     </section>
+
+    <div class="section-heading">
+      <h2>Quick Access</h2>
+      <p>Your account shortcuts.</p>
+    </div>
+
+    <section class="quick-grid">
+      <a class="glass quick-card" href="transactions.html">
+        <span>📋</span>
+        <h3>Transactions</h3>
+        <p>View account activity</p>
+      </a>
+
+      <a class="glass quick-card" href="customer-care.html">
+        <span>💬</span>
+        <h3>Support</h3>
+        <p>Get customer assistance</p>
+      </a>
+    </section>
+
+    <section class="glass account-panel">
+      <h2>My Account</h2>
+
+      <a class="account-link" href="profile.html">
+        👤 My Profile
+      </a>
+
+      <a class="account-link" href="security.html">
+        🔐 Security
+      </a>
+
+      <a class="account-link" href="customer-care.html">
+        🎧 Customer Care
+      </a>
+
+      <a class="account-link" href="more-services.html">
+        ✨ Explore More Services
+      </a>
+
+      <button id="logoutButton" class="logout-button">
+        Log Out
+      </button>
+    </section>
+
   </main>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-    <span>PAY SMART • LIVE BETTER</span>
+  <footer class="dash-footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
   </footer>
 
 </div>
 
-<!-- Supabase connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
 
-<!-- Dashboard authentication and wallet -->
 <script>
-async function initializeDashboard() {
-  const welcome = document.getElementById("welcome");
-  const balance = document.getElementById("walletBalance");
+const welcome = document.getElementById("welcome");
+const balance = document.getElementById("balance");
 
+async function initializeDashboard() {
   try {
     const { data, error } = await supabaseClient.auth.getUser();
 
@@ -306,6 +386,7 @@ async function initializeDashboard() {
   } catch (error) {
     console.error(error);
     welcome.textContent = "Unable to load account.";
+    balance.textContent = "Unavailable";
   }
 }
 
