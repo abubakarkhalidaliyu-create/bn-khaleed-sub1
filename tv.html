@@ -41,6 +41,7 @@
   font-size:14px;
   margin-bottom:22px;
   overflow-wrap:anywhere;
+  line-height:1.6;
 }
 
 .provider-grid {
@@ -191,6 +192,11 @@
   cursor:pointer;
 }
 
+.tv-submit:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .tv-notice {
   margin-top:17px;
   padding:13px;
@@ -313,16 +319,16 @@
   <option value="Premium">Premium</option>
 </select>
 
-<button type="submit" class="tv-submit">
-  Continue →
+<button type="submit" class="tv-submit" id="submitButton">
+  Submit Test Request →
 </button>
 
 </form>
 
 <div class="tv-notice">
-<strong>Service status:</strong> TV subscriptions are not activated yet.
-No payment will be taken and no subscription will be renewed.
-Package names shown are examples; actual packages depend on the selected provider.
+<strong>TEST MODE:</strong> This form only saves a test request.
+No money will be deducted and no TV subscription will be renewed.
+Package names are examples; actual packages depend on the provider.
 </div>
 
 </section>
@@ -337,6 +343,7 @@ Package names shown are examples; actual packages depend on the selected provide
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
 async function checkUser() {
@@ -348,11 +355,15 @@ async function checkUser() {
   }
 
   document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
 }
 
 const providerSelect = document.getElementById("provider");
 const planSelect = document.getElementById("plan");
+const form = document.getElementById("tvForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
 document.querySelectorAll(".provider-card").forEach(card => {
   card.addEventListener("click", () => {
@@ -396,11 +407,75 @@ planSelect.addEventListener("change", () => {
   });
 });
 
-document.getElementById("tvForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "TV subscription is not activated yet. Your details have not been submitted.";
+  const provider = providerSelect.value;
+  const plan = planSelect.value;
+  const smartcard =
+    document.getElementById("smartcard").value.trim();
+
+  if (!provider) {
+    message.textContent = "Please select a TV provider.";
+    return;
+  }
+
+  if (!plan) {
+    message.textContent = "Please select a subscription package.";
+    return;
+  }
+
+  if (!smartcard) {
+    message.textContent = "Please enter a test Smartcard or IUC number.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting test request...";
+  message.textContent = "Sending your test request...";
+
+  try {
+    const result = await callPurchaseBackend({
+      service: "tv",
+      customer_reference: smartcard,
+      product_code:
+        "TEST-TV-" +
+        provider.toUpperCase().replace(/[^A-Z0-9]/g, "") +
+        "-" +
+        plan.toUpperCase(),
+      amount: 1
+    });
+
+    const transaction = result.transaction || result.data || result;
+
+    const reference =
+      transaction.reference ||
+      result.reference ||
+      "Saved successfully";
+
+    const status =
+      transaction.status ||
+      result.status ||
+      "pending";
+
+    message.textContent =
+      "SUCCESS: Test TV subscription request saved successfully! " +
+      "Reference: " + reference +
+      " Status: " + status;
+
+    form.reset();
+
+    document.querySelectorAll(
+      ".provider-card, .package-card"
+    ).forEach(item => item.classList.remove("selected"));
+
+  } catch (error) {
+    message.textContent =
+      "ERROR: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
