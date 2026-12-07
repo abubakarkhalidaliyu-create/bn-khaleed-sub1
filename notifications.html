@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Notifications | BN KHALEED SuB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at top left, #123d65, transparent 40%),
+    radial-gradient(circle at bottom right, #075b68, transparent 35%),
+    #071426;
+}
+
+.notification-page {
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 25px;
+  color: #fff;
+}
+
+.header p {
+  color: #9db8ce;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.back-link {
+  color: #42d9f5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(15px);
+}
+
+.summary-card span {
+  display: block;
+  color: #a9c1d5;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.summary-card strong {
+  font-size: 27px;
+  color: #45dcf5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.actions button {
+  border: 1px solid rgba(69,220,245,.35);
+  border-radius: 12px;
+  padding: 11px 15px;
+  color: #fff;
+  background: rgba(69,220,245,.12);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.actions button:hover {
+  background: rgba(69,220,245,.25);
+}
+
+.actions .clear {
+  border-color: rgba(255,100,100,.35);
+  background: rgba(255,80,80,.10);
+}
+
+.section-title {
+  font-size: 17px;
+  margin: 25px 0 14px;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 17px;
+  background: rgba(255,255,255,.065);
+  backdrop-filter: blur(15px);
+  position: relative;
+}
+
+.notification.unread {
+  border-color: rgba(69,220,245,.45);
+  background: rgba(35,150,180,.12);
+}
+
+.notification-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(69,220,245,.15);
+  font-size: 22px;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-content h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.notification-content p {
+  color: #b4c9d9;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notification-time {
+  display: block;
+  margin-top: 9px;
+  color: #7799b2;
+  font-size: 11px;
+}
+
+.unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #35d9f5;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #9bb4c9;
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 18px;
+  background: rgba(255,255,255,.04);
+}
+
+.empty div {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #7793aa;
+  font-size: 12px;
+}
+
+.logout {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid rgba(255,100,100,.3);
+  border-radius: 12px;
+  background: rgba(255,80,80,.1);
+  color: #ffaaaa;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@media(max-width:500px) {
+  body {
+    padding: 14px;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+
+  .notification {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="notification-page">
+
+  <header class="header">
+    <div>
+      <h1>🔔 Notifications</h1>
+      <p>Stay updated with your BN KHALEED SuB account.</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Dashboard</a>
+  </header>
+
+  <section class="summary">
+
+    <div class="summary-card">
+      <span>Total Notifications</span>
+      <strong id="totalCount">0</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Unread Notifications</span>
+      <strong id="unreadCount">0</strong>
+    </div>
+
+  </section>
+
+  <div class="actions">
+    <button onclick="markAllRead()">✓ Mark All as Read</button>
+    <button class="clear" onclick="clearNotifications()">Clear Notifications</button>
+  </div>
+
+  <h2 class="section-title">Recent Notifications</h2>
+
+  <div class="notification-list" id="notificationList"></div>
+
+  <button class="logout" onclick="logout()">Logout</button>
+
+  <footer class="footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
+
+<script>
+const STORAGE_KEY = "bnkhaleed_notifications";
+
+const sampleNotifications = [
+  {
+    id: "welcome",
+    icon: "👋",
+    title: "Welcome to BN KHALEED SuB",
+    message: "Thank you for using our platform. Your account notification page is ready.",
+    time: new Date().toISOString(),
+    read: false
+  },
+  {
+    id: "purchase",
+    icon: "📋",
+    title: "Purchase Request Update",
+    message: "Your test purchase requests are recorded as pending. No payment has been processed and no service has been delivered.",
+    time: new Date().toISOString(),
+    read: false
+  },
+  {
+    id: "wallet",
+    icon: "💳",
+    title: "Wallet Information",
+    message: "You can view your current wallet balance from the Wallet page. Wallet funding is not activated yet.",
+    time: new Date().toISOString(),
+    read: false
+  }
+];
+
+function getNotifications() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved === null) {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(sampleNotifications)
+      );
+
+      return sampleNotifications;
+    }
+
+    const parsed = JSON.parse(saved);
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+function saveNotifications(notifications) {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(notifications)
+  );
+}
+
+function renderNotifications() {
+  const notifications = getNotifications();
+  const list = document.getElementById("notificationList");
+
+  const unread = notifications.filter(item => !item.read).length;
+
+  document.getElementById("totalCount").textContent =
+    notifications.length;
+
+  document.getElementById("unreadCount").textContent =
+    unread;
+
+  if (notifications.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        <div>🔕</div>
+        <h3>No Notifications</h3>
+        <p>You are all caught up.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  list.innerHTML = notifications.map(item => `
+    <article class="notification ${item.read ? "" : "unread"}">
+      <div class="notification-icon">${escapeHTML(item.icon)}</div>
+
+      <div class="notification-content">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.message)}</p>
+        <span class="notification-time">
+          ${formatDate(item.time)}
+        </span>
+      </div>
+
+      ${item.read ? "" : '<span class="unread-dot"></span>'}
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleString("en-NG", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function markAllRead() {
+  const notifications = getNotifications().map(item => ({
+    ...item,
+    read: true
+  }));
+
+  saveNotifications(notifications);
+  renderNotifications();
+}
+
+function clearNotifications() {
+  if (!confirm("Are you sure you want to clear all notifications?")) {
+    return;
+  }
+
+  saveNotifications([]);
+  renderNotifications();
+}
+
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.href = "login.html";
+    return false;
+  }
+
+  return true;
+}
+
+async function logout() {
+  const confirmed = confirm("Are you sure you want to logout?");
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  window.location.href = "login.html";
+}
+
+async function initializePage() {
+  const loggedIn = await checkLogin();
+
+  if (loggedIn) {
+    renderNotifications();
+  }
+}
+
+initializePage();
+</script>
+
+</body>
+</html>
