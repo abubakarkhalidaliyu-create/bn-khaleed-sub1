@@ -24,9 +24,7 @@
       margin-bottom: 25px;
     }
 
-    .dash-header p {
-      color: #aebfd2;
-    }
+    .dash-header p { color: #aebfd2; }
 
     .dash-tag {
       color: #65e8ff;
@@ -53,9 +51,7 @@
       margin-bottom: 25px;
     }
 
-    .wallet-card p {
-      color: #d0eaff;
-    }
+    .wallet-card p { color: #d0eaff; }
 
     .wallet-balance {
       font-size: clamp(27px,6vw,38px);
@@ -79,14 +75,8 @@
       text-decoration: none;
     }
 
-    .section-heading {
-      margin: 28px 0 15px;
-    }
-
-    .section-heading p {
-      color: #aebfd2;
-      font-size: 13px;
-    }
+    .section-heading { margin: 28px 0 15px; }
+    .section-heading p { color: #aebfd2; font-size: 13px; }
 
     .service-grid {
       display: grid;
@@ -107,9 +97,7 @@
       transition: .25s ease;
     }
 
-    .service-card:active {
-      transform: scale(.97);
-    }
+    .service-card:active { transform: scale(.97); }
 
     .service-icon {
       width: 48px;
@@ -122,11 +110,7 @@
       background: linear-gradient(135deg,#13cce9,#4267ff);
     }
 
-    .service-card h3 {
-      margin: 0 0 7px;
-      font-size: 16px;
-    }
-
+    .service-card h3 { margin: 0 0 7px; font-size: 16px; }
     .service-card p {
       margin: 0;
       color: #aebfd2;
@@ -145,16 +129,11 @@
       text-align: center;
       text-decoration: none;
       color: white;
+      position: relative;
     }
 
-    .quick-card span {
-      font-size: 25px;
-    }
-
-    .quick-card p {
-      margin-bottom: 0;
-      color: #b6c8dc;
-    }
+    .quick-card span { font-size: 25px; }
+    .quick-card p { margin-bottom: 0; color: #b6c8dc; }
 
     .account-panel {
       padding: 20px;
@@ -167,6 +146,27 @@
       color: white;
       text-decoration: none;
       border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .notification-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notification-badge {
+      min-width: 23px;
+      height: 23px;
+      padding: 0 7px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px;
+      background: #12cde8;
+      color: #071426;
+      font-size: 11px;
+      font-weight: bold;
     }
 
     .logout-button {
@@ -189,15 +189,11 @@
     }
 
     @media(max-width:650px) {
-      .service-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-      }
+      .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
 
     @media(max-width:380px) {
-      .service-grid {
-        grid-template-columns: 1fr;
-      }
+      .service-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -223,6 +219,7 @@
 
       <div class="wallet-actions">
         <a href="transactions.html">Transaction History</a>
+        <a href="notifications.html">🔔 Notifications</a>
         <a href="customer-care.html">Get Support</a>
       </div>
     </section>
@@ -296,10 +293,17 @@
     </div>
 
     <section class="quick-grid">
+
       <a class="glass quick-card" href="transactions.html">
         <span>📋</span>
         <h3>Transactions</h3>
         <p>View account activity</p>
+      </a>
+
+      <a class="glass quick-card" href="notifications.html">
+        <span>🔔</span>
+        <h3>Notifications</h3>
+        <p>View account updates</p>
       </a>
 
       <a class="glass quick-card" href="customer-care.html">
@@ -307,6 +311,7 @@
         <h3>Support</h3>
         <p>Get customer assistance</p>
       </a>
+
     </section>
 
     <section class="glass account-panel">
@@ -318,6 +323,11 @@
 
       <a class="account-link" href="security.html">
         🔐 Security
+      </a>
+
+      <a class="account-link notification-link" href="notifications.html">
+        <span>🔔 Notifications</span>
+        <span class="notification-badge" id="notificationBadge">0</span>
       </a>
 
       <a class="account-link" href="customer-care.html">
@@ -345,7 +355,7 @@
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
-  <script src="purchase.js"></script>
+<script src="purchase.js"></script>
 
 <script>
 const welcome = document.getElementById("welcome");
@@ -391,6 +401,23 @@ async function initializeDashboard() {
   }
 }
 
+function updateNotificationBadge() {
+  const badge = document.getElementById("notificationBadge");
+
+  try {
+    const saved = localStorage.getItem("bnkhaleed_notifications");
+    const notifications = saved ? JSON.parse(saved) : [];
+    const unread = Array.isArray(notifications)
+      ? notifications.filter(item => !item.read).length
+      : 0;
+
+    badge.textContent = unread;
+    badge.style.display = unread > 0 ? "inline-flex" : "none";
+  } catch (error) {
+    badge.style.display = "none";
+  }
+}
+
 document.getElementById("logoutButton")
   .addEventListener("click", async function() {
     try {
@@ -401,6 +428,7 @@ document.getElementById("logoutButton")
   });
 
 initializeDashboard();
+updateNotificationBadge();
 </script>
 
 </body>
