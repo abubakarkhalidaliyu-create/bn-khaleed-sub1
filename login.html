@@ -4,61 +4,306 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
   <title>Login | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .login-page {
+      min-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px 25px;
+      box-sizing: border-box;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(145deg,
+        rgba(255,255,255,.12),
+        rgba(255,255,255,.035));
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-logo {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 15px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,#12d5ee,#4267ff);
+      color: white;
+      font-size: 29px;
+      font-weight: 900;
+      box-shadow: 0 8px 30px rgba(30,190,255,.25);
+    }
+
+    .login-brand h1 {
+      font-size: 25px;
+      margin: 0;
+    }
+
+    .login-brand p {
+      color: #70e5ff;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 9px;
+    }
+
+    .login-heading {
+      margin-bottom: 25px;
+    }
+
+    .login-heading h2 {
+      font-size: 25px;
+      margin-bottom: 7px;
+    }
+
+    .login-heading p {
+      color: #aebfd2;
+      font-size: 13px;
+    }
+
+    .login-form label {
+      display: block;
+      margin: 18px 0 8px;
+      color: #dce9f7;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .login-input-wrap {
+      position: relative;
+    }
+
+    .login-form input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 13px;
+      background: rgba(4,15,31,.72);
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .login-form input:focus {
+      border-color: #43dfff;
+      box-shadow: 0 0 0 3px rgba(67,223,255,.1);
+    }
+
+    .login-form input::placeholder {
+      color: #8296ad;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #6ce5ff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      margin-top: 13px;
+      color: #65e5ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(110deg,#13cce9,#4267ff);
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(35,135,255,.2);
+    }
+
+    .login-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .login-message {
+      min-height: 20px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .login-bottom {
+      margin-top: 25px;
+      text-align: center;
+      color: #b6c8dc;
+      font-size: 13px;
+    }
+
+    .login-bottom a,
+    .home-link {
+      color: #65e5ff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    .login-footer {
+      text-align: center;
+      color: #8296ad;
+      font-size: 11px;
+      margin-top: 25px;
+    }
+  </style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>BN KHALEED SuB</h1>
-    <p>PAY SMART • LIVE BETTER</p>
-    <h2>Welcome Back</h2>
 
-    <form id="loginForm">
-      <label>Email Address</label>
-      <input id="email" type="email" placeholder="Email address" required>
+<div class="container login-page">
 
-      <label>Password</label>
-      <input id="password" type="password" placeholder="Password" required>
+  <main class="login-card">
 
-      <p><a href="forgot-password.html">Forgot Password?</a></p>
+    <header class="login-brand">
+      <div class="brand-logo">BN</div>
+      <h1>BN KHALEED SuB</h1>
+      <p>PAY SMART • LIVE BETTER</p>
+    </header>
 
-      <button type="submit" id="loginButton">Login</button>
+    <section class="login-heading">
+      <h2>Welcome Back 👋</h2>
+      <p>Sign in to access your personal dashboard.</p>
+    </section>
+
+    <form id="loginForm" class="login-form">
+
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter your email address"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <div class="login-input-wrap">
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+          style="padding-right:65px"
+        >
+
+        <button
+          type="button"
+          class="password-toggle"
+          id="togglePassword"
+        >Show</button>
+      </div>
+
+      <a class="forgot-link" href="forgot-password.html">
+        Forgot Password?
+      </a>
+
+      <button type="submit" id="loginButton" class="login-button">
+        Sign In →
+      </button>
+
     </form>
 
-    <p id="message" role="status"></p>
+    <p id="message" class="login-message" role="status" aria-live="polite"></p>
 
-    <p>New customer? <a href="register.html">Create Account</a></p>
-    <a href="index.html">Back to Home</a>
-  </div>
+    <div class="login-bottom">
+      New customer?
+      <a href="register.html">Create Account</a>
+    </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="supabase-client.js"></script>
-  <script src="auth.js"></script>
+    <a href="index.html" class="home-link">
+      ← Back to Home
+    </a>
 
-  <script>
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("message");
-    const button = document.getElementById("loginButton");
+    <footer class="login-footer">
+      Secure account access • © 2026 BN KHALEED SuB
+    </footer>
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
+  </main>
+</div>
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="auth.js"></script>
 
-      button.disabled = true;
-      message.textContent = "Signing in...";
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+const passwordInput = document.getElementById("password");
 
-      try {
-        await loginUser(email, password);
-        window.location.href = "index.html";
-      } catch (error) {
-        message.textContent = error.message;
-      } finally {
-        button.disabled = false;
-      }
-    });
-  </script>
+document.getElementById("togglePassword").addEventListener("click", function() {
+  const showing = passwordInput.type === "text";
+
+  passwordInput.type = showing ? "password" : "text";
+  this.textContent = showing ? "Show" : "Hide";
+});
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = passwordInput.value;
+
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  message.textContent = "Please wait while we verify your account.";
+
+  try {
+    await loginUser(email, password);
+    message.textContent = "Login successful. Opening dashboard...";
+    window.location.href = "index.html";
+
+  } catch (error) {
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "Sign In →";
+  }
+});
+</script>
+
 </body>
 </html>
