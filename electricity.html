@@ -41,6 +41,7 @@
   font-size:14px;
   margin-bottom:22px;
   overflow-wrap:anywhere;
+  line-height:1.6;
 }
 
 .disco-grid {
@@ -200,6 +201,11 @@
   cursor:pointer;
 }
 
+.electric-submit:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .electric-notice {
   margin-top:17px;
   padding:13px;
@@ -330,7 +336,7 @@
   </button>
 </div>
 
-<input type="hidden" id="meterType" required>
+<input type="hidden" id="meterType">
 
 <label for="meterNumber">Meter Number</label>
 <input
@@ -359,15 +365,16 @@
   <button type="button" data-amount="10000">₦10,000</button>
 </div>
 
-<button type="submit" class="electric-submit">
-  Continue →
+<button type="submit" class="electric-submit" id="submitButton">
+  Submit Test Request →
 </button>
 
 </form>
 
 <div class="electric-notice">
-<strong>Service status:</strong> Electricity payments are not activated yet.
-No payment will be taken, and no token or receipt will be issued.
+<strong>TEST MODE:</strong> This form only saves a test request.
+No money will be deducted, no electricity units will be delivered,
+and no token or receipt will be issued.
 </div>
 
 </section>
@@ -382,6 +389,7 @@ No payment will be taken, and no token or receipt will be issued.
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
 async function checkUser() {
@@ -389,15 +397,21 @@ async function checkUser() {
 
   if (error || !data.user) {
     window.location.replace("login.html");
-    return;
+    return false;
   }
 
   document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
+
+  return true;
 }
 
 const discoSelect = document.getElementById("disco");
 const meterInput = document.getElementById("meterType");
+const form = document.getElementById("electricityForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
 document.querySelectorAll(".disco-card").forEach(card => {
   card.addEventListener("click", () => {
@@ -439,11 +453,73 @@ document.querySelectorAll("[data-amount]").forEach(button => {
   });
 });
 
-document.getElementById("electricityForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Electricity payment is not activated yet. Your details have not been submitted.";
+  const disco = discoSelect.value;
+  const meterType = meterInput.value;
+  const meterNumber =
+    document.getElementById("meterNumber").value.trim();
+  const amount = Number(
+    document.getElementById("amount").value
+  );
+
+  if (!disco) {
+    message.textContent = "Please select an electricity provider.";
+    return;
+  }
+
+  if (!meterType) {
+    message.textContent = "Please select Prepaid or Postpaid.";
+    return;
+  }
+
+  if (!meterNumber) {
+    message.textContent = "Please enter your meter number.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount < 500 || amount > 100000) {
+    message.textContent =
+      "Enter an amount between ₦500 and ₦100,000.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting test request...";
+
+  message.textContent = "Sending your test request...";
+
+  try {
+    const result = await callPurchaseBackend({
+      service: "electricity",
+      customer_reference: meterNumber,
+      product_code:
+        "TEST-ELECTRICITY-" +
+        disco + "-" +
+        meterType.toUpperCase(),
+      amount: amount
+    });
+
+    message.textContent =
+      "SUCCESS: Test electricity request saved successfully! " +
+      "Reference: " + result.reference +
+      " Status: " + result.status;
+
+    form.reset();
+    meterInput.value = "";
+
+    document.querySelectorAll(
+      ".disco-card, .meter-option"
+    ).forEach(item => item.classList.remove("selected"));
+
+  } catch (error) {
+    message.textContent =
+      "ERROR: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
