@@ -6,65 +6,344 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Airtime | BN KHALEED SuB</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .airtime-page {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 18px;
+      color: white;
+    }
+
+    .airtime-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .airtime-top a {
+      color: #8de9d0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .airtime-heading {
+      margin-bottom: 22px;
+    }
+
+    .airtime-heading h2 {
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .airtime-heading p {
+      color: #aab9d0;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin: 20px 0 27px;
+    }
+
+    .network-card {
+      border: 2px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      padding: 17px 12px;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      transition: .25s ease;
+      min-height: 130px;
+    }
+
+    .network-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.13);
+    }
+
+    .network-card.selected {
+      border-color: #45e0bd;
+      background: rgba(69,224,189,.13);
+      box-shadow: 0 0 20px rgba(69,224,189,.13);
+    }
+
+    .network-logo {
+      width: 59px;
+      height: 59px;
+      margin: 0 auto 10px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .mtn-logo {
+      background: #ffcc00;
+      color: #111;
+    }
+
+    .airtel-logo {
+      background: #ed1c24;
+      color: white;
+    }
+
+    .glo-logo {
+      background: #08a84c;
+      color: white;
+    }
+
+    .nine-logo {
+      background: #008b55;
+      color: white;
+      font-size: 25px;
+    }
+
+    .network-card strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .network-card small {
+      display: block;
+      color: #b8c6d8;
+      margin-top: 4px;
+    }
+
+    .airtime-form-card {
+      padding: 23px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 15px 40px rgba(0,0,0,.17);
+    }
+
+    .airtime-form-card h3 {
+      margin: 0 0 20px;
+      font-size: 20px;
+    }
+
+    .airtime-form-card label {
+      display: block;
+      margin: 16px 0 8px;
+      color: #d6e1ef;
+      font-size: 14px;
+    }
+
+    .airtime-form-card input,
+    .airtime-form-card select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(9,20,42,.75);
+      color: white;
+      outline: none;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+
+    .airtime-form-card input:focus,
+    .airtime-form-card select:focus {
+      border-color: #45e0bd;
+      box-shadow: 0 0 0 3px rgba(69,224,189,.10);
+    }
+
+    .airtime-form-card select option {
+      background: #101d35;
+      color: white;
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .quick-amounts button {
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.07);
+      color: white;
+      cursor: pointer;
+    }
+
+    .quick-amounts button:hover {
+      border-color: #45e0bd;
+    }
+
+    .airtime-submit {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(120deg,#13cba4,#4c9dff);
+      color: #061b29;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .airtime-submit:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .airtime-message {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(69,224,189,.08);
+      color: #a9f5df;
+      font-size: 14px;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .airtime-notice {
+      margin-top: 17px;
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(255,190,70,.09);
+      color: #f4d69a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media(max-width:380px) {
+      .airtime-page { padding: 10px; }
+      .airtime-form-card { padding: 17px; }
+      .quick-amounts { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>Buy Airtime</h2>
-    <a href="index.html">Back to Dashboard</a>
+<div class="airtime-page">
+
+  <header class="airtime-top">
+    <strong>BN KHALEED SuB</strong>
+    <a href="index.html">← Dashboard</a>
   </header>
 
-  <main>
-    <section class="dashboard">
-      <h3>Airtime Recharge</h3>
-      <p id="message">Checking your account...</p>
+  <section class="airtime-heading">
+    <h2>Buy Airtime</h2>
+    <p>Recharge any Nigerian network in one place.</p>
+  </section>
 
-      <form id="airtimeForm">
-        <label for="network">Select Network</label>
-        <select id="network" required>
-          <option value="">Choose network</option>
-          <option value="MTN">MTN</option>
-          <option value="Airtel">Airtel</option>
-          <option value="Glo">Glo</option>
-          <option value="9mobile">9mobile</option>
-        </select>
+  <div class="airtime-message" id="message">
+    Checking your account...
+  </div>
 
-        <label for="phone">Phone Number</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="Enter phone number"
-          pattern="[0-9]{11}"
-          maxlength="11"
-          required
-        >
+  <h3>Choose your network</h3>
 
-        <label for="amount">Amount (₦)</label>
-        <input
-          type="number"
-          id="amount"
-          min="50"
-          max="50000"
-          step="1"
-          placeholder="Enter amount"
-          required
-        >
+  <div class="network-grid">
 
-        <button type="submit">Continue</button>
-      </form>
+    <button type="button" class="network-card"
+      data-network="MTN">
+      <div class="network-logo mtn-logo">MTN</div>
+      <strong>MTN Nigeria</strong>
+      <small>Yellow network</small>
+    </button>
 
-      <p>
-        Airtime purchases are not yet activated.
-        No payment will be taken and no recharge will be sent.
-      </p>
-    </section>
-  </main>
+    <button type="button" class="network-card"
+      data-network="Airtel">
+      <div class="network-logo airtel-logo">airtel</div>
+      <strong>Airtel Nigeria</strong>
+      <small>Red network</small>
+    </button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
+    <button type="button" class="network-card"
+      data-network="Glo">
+      <div class="network-logo glo-logo">Glo</div>
+      <strong>Glo Nigeria</strong>
+      <small>Green network</small>
+    </button>
+
+    <button type="button" class="network-card"
+      data-network="9mobile">
+      <div class="network-logo nine-logo">9</div>
+      <strong>9mobile</strong>
+      <small>Green network</small>
+    </button>
+
+  </div>
+
+  <section class="airtime-form-card">
+
+    <h3>Recharge Details</h3>
+
+    <form id="airtimeForm">
+
+      <label for="network">Selected Network</label>
+      <select id="network" required>
+        <option value="">Choose a network</option>
+        <option value="MTN">MTN</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Glo">Glo</option>
+        <option value="9mobile">9mobile</option>
+      </select>
+
+      <label for="phone">Phone Number</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="08012345678"
+        pattern="[0-9]{11}"
+        maxlength="11"
+        inputmode="numeric"
+        required
+      >
+
+      <label for="amount">Recharge Amount (₦)</label>
+      <input
+        type="number"
+        id="amount"
+        min="50"
+        max="50000"
+        step="1"
+        placeholder="Enter amount"
+        required
+      >
+
+      <div class="quick-amounts">
+        <button type="button" data-amount="100">₦100</button>
+        <button type="button" data-amount="200">₦200</button>
+        <button type="button" data-amount="500">₦500</button>
+        <button type="button" data-amount="1000">₦1,000</button>
+      </div>
+
+      <button type="submit" class="airtime-submit">
+        Continue →
+      </button>
+
+    </form>
+
+    <div class="airtime-notice">
+      <strong>Service status:</strong> Airtime purchasing is not activated yet.
+      No payment will be taken and no recharge will be sent.
+    </div>
+
+  </section>
+
+  <footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+    © 2026 BN KHALEED SuB. All rights reserved.
   </footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -82,10 +361,42 @@ async function checkUser() {
   }
 
   document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("airtimeForm").addEventListener("submit", function(event) {
+const networkSelect = document.getElementById("network");
+
+document.querySelectorAll(".network-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const network = card.dataset.network;
+    networkSelect.value = network;
+
+    document.querySelectorAll(".network-card").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    card.classList.add("selected");
+  });
+});
+
+networkSelect.addEventListener("change", () => {
+  document.querySelectorAll(".network-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.network === networkSelect.value
+    );
+  });
+});
+
+document.querySelectorAll("[data-amount]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("amount").value =
+      button.dataset.amount;
+  });
+});
+
+document.getElementById("airtimeForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
