@@ -1,83 +1,336 @@
 
-/* BN KHALEED SUB - SHARED DESIGN */
+/* =================================
+   BN KHALEED SuB - PREMIUM DESIGN
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --navy: #07143d;
-  --gold: #e8b83e;
+  --navy: #101c2c;
+  --navy-light: #192b40;
+  --green: #087f5b;
+  --green-light: #0ca678;
+  --gold: #d6ad55;
+  --background: #f3f6f8;
   --white: #ffffff;
-  --background: #f4f5fa;
-  --text: #18213a;
-  --muted: #858995;
+  --text: #172b3a;
+  --muted: #788695;
+  --border: #e7edf1;
+  --shadow: 0 8px 28px rgba(16, 28, 44, 0.07);
 }
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Inter', sans-serif;
   background: var(--background);
   color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
 }
 
 a {
-  color: var(--navy);
+  color: var(--green);
   text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 15px;
 }
 
 button {
   cursor: pointer;
-  font-family: inherit;
+  border: none;
+  transition: 0.2s ease;
 }
 
-input, select, textarea {
-  max-width: 100%;
-  font-family: inherit;
-}
-
-button:focus,
-input:focus,
-select:focus {
-  outline-color: var(--gold);
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 
 .container {
   width: 100%;
-  max-width: 600px;
+  max-width: 1100px;
   margin: auto;
-  padding: 20px;
+  padding: 22px;
 }
 
-.card {
-  background: var(--white);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+/* HEADER */
+
+header {
+  background: linear-gradient(135deg, var(--navy), #164b43);
+  color: white;
+  padding: 28px 25px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
 }
+
+header h1 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+header p {
+  color: #d7e8e2;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* HEADINGS */
 
 h1, h2, h3 {
-  color: var(--navy);
+  line-height: 1.3;
 }
 
-button.primary,
-.btn-primary {
+h2 {
+  font-size: 21px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+/* MAIN CARDS */
+
+main {
+  width: 100%;
+}
+
+.dashboard,
+section,
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.dashboard p {
+  color: var(--muted);
+}
+
+/* WALLET */
+
+.balance-card,
+.wallet-card {
+  background: linear-gradient(135deg, #087f5b, #07533f);
+  color: white;
+  padding: 27px;
+  border-radius: 20px;
+  margin: 18px 0;
+  box-shadow: 0 12px 25px rgba(8, 127, 91, 0.2);
+}
+
+.balance-card p,
+.wallet-card p {
+  color: #d5f2e8;
+  font-size: 14px;
+}
+
+.balance-card h2,
+.wallet-card h2 {
+  font-size: 32px;
+  margin-top: 10px;
+  color: white;
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 11px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: var(--navy);
+}
+
+.gold-btn {
   background: var(--gold);
   color: var(--navy);
-  border: none;
-  border-radius: 10px;
-  padding: 13px 20px;
-  font-weight: bold;
 }
 
-input, select, textarea {
-  border: 1px solid #dfe2e9;
+/* LINKS AND NAVIGATION */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+nav a {
+  background: white;
+  color: var(--text);
+  padding: 11px 15px;
+  border: 1px solid var(--border);
   border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: var(--green);
+  color: white;
+}
+
+.dashboard a {
+  font-weight: 600;
+}
+
+/* FORMS */
+
+form {
+  width: 100%;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce5e9;
+  border-radius: 11px;
+  background: #f9fbfc;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.1);
+  background: white;
+}
+
+form button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* TABLES */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th, td {
   padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
 }
 
-@media (max-width: 480px) {
+th {
+  background: #edf5f1;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* STATUS */
+
+.status,
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #e5f6ee;
+  color: #087f5b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
   .container {
-    padding: 15px;
+    padding: 13px;
+  }
+
+  header {
+    padding: 23px 19px;
+    border-radius: 16px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard,
+  section,
+  .card {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav a {
+    text-align: center;
+    padding: 12px 7px;
+  }
+
+  .balance-card h2,
+  .wallet-card h2 {
+    font-size: 27px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
   }
 }
