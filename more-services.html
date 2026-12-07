@@ -2,44 +2,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>More Services | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More Services | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.more-page {
+  max-width:750px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.more-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+.more-top a {
+  color:#80e9d1;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.more-heading { margin-bottom:22px; }
+.more-heading h2 { font-size:27px; margin-bottom:7px; }
+.more-heading p { color:#aab9d0; }
+
+.more-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  margin-bottom:25px;
+  overflow-wrap:anywhere;
+}
+
+.more-section-title {
+  margin:25px 0 15px;
+  font-size:19px;
+}
+
+.more-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.more-card {
+  display:block;
+  text-decoration:none;
+  color:white;
+  padding:19px 15px;
+  border-radius:21px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.075);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 12px 30px rgba(0,0,0,.14);
+  transition:.25s;
+  min-width:0;
+}
+
+.more-card:hover {
+  transform:translateY(-5px);
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.11);
+}
+
+.more-icon {
+  width:57px;
+  height:57px;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  margin-bottom:15px;
+  background:linear-gradient(135deg,rgba(19,203,164,.25),rgba(76,157,255,.25));
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.more-card h3 {
+  font-size:15px;
+  margin:0 0 7px;
+}
+
+.more-card p {
+  color:#b8c6d8;
+  font-size:12px;
+  line-height:1.6;
+  margin:0 0 14px;
+}
+
+.more-card span {
+  color:#65e7ca;
+  font-size:12px;
+  font-weight:700;
+}
+
+.more-card.coming {
+  opacity:.78;
+  cursor:default;
+}
+
+.more-card.coming:hover {
+  transform:none;
+  border-color:rgba(255,255,255,.13);
+  background:rgba(255,255,255,.075);
+}
+
+.more-notice {
+  margin-top:25px;
+  padding:17px;
+  border-radius:18px;
+  background:rgba(69,224,189,.07);
+  border:1px solid rgba(69,224,189,.15);
+  color:#b8d9d5;
+  font-size:13px;
+  line-height:1.7;
+}
+
+@media(max-width:380px) {
+  .more-page { padding:10px; }
+  .more-card { padding:15px 11px; }
+  .more-icon { width:48px; height:48px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>More Services</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="more-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Explore Our Services</h3>
-      <p id="message">Checking your account...</p>
+<header class="more-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <div class="services">
-        <p><a href="airtime.html">Airtime Recharge</a></p>
-        <p><a href="data.html">Data Subscription</a></p>
-        <p><a href="electricity.html">Electricity Payment</a></p>
-        <p><a href="tv.html">TV Subscription</a></p>
-        <p><a href="education.html">Education Services</a></p>
-        <p><a href="internet.html">Internet Subscription</a></p>
-        <p><a href="water.html">Water Bill Payment</a></p>
-      </div>
+<section class="more-heading">
+  <h2>Explore Services ✨</h2>
+  <p>Everything you need, together in one place.</p>
+</section>
 
-      <p>
-        More services will be added as BN KHALEED SuB grows.
-      </p>
-    </section>
-  </main>
+<div class="more-message" id="message">
+  Checking your account...
+</div>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<h3 class="more-section-title">Available Service Pages</h3>
+
+<div class="more-grid">
+
+<a href="airtime.html" class="more-card">
+  <div class="more-icon">📱</div>
+  <h3>Airtime Recharge</h3>
+  <p>Explore mobile airtime recharge services.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="data.html" class="more-card">
+  <div class="more-icon">📶</div>
+  <h3>Data Subscription</h3>
+  <p>Browse mobile data subscription options.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="electricity.html" class="more-card">
+  <div class="more-icon">⚡</div>
+  <h3>Electricity</h3>
+  <p>Access electricity bill payment services.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="tv.html" class="more-card">
+  <div class="more-icon">📺</div>
+  <h3>TV Subscription</h3>
+  <p>Explore television subscription services.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="education.html" class="more-card">
+  <div class="more-icon">🎓</div>
+  <h3>Education</h3>
+  <p>Examination and educational services.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="internet.html" class="more-card">
+  <div class="more-icon">🌐</div>
+  <h3>Internet Services</h3>
+  <p>Internet and broadband subscription services.</p>
+  <span>Explore Service →</span>
+</a>
+
+<a href="water.html" class="more-card">
+  <div class="more-icon">💧</div>
+  <h3>Water Payment</h3>
+  <p>Explore water utility payment services.</p>
+  <span>Explore Service →</span>
+</a>
+
+</div>
+
+<h3 class="more-section-title">Coming Soon</h3>
+
+<div class="more-grid">
+
+<div class="more-card coming">
+  <div class="more-icon">🏫</div>
+  <h3>School Fees</h3>
+  <p>School and educational fee payments.</p>
+  <span>Coming Soon</span>
+</div>
+
+<div class="more-card coming">
+  <div class="more-icon">🎁</div>
+  <h3>Gift Cards</h3>
+  <p>Digital gift card services.</p>
+  <span>Coming Soon</span>
+</div>
+
+<div class="more-card coming">
+  <div class="more-icon">🚌</div>
+  <h3>Transport</h3>
+  <p>Transport and travel-related services.</p>
+  <span>Coming Soon</span>
+</div>
+
+<div class="more-card coming">
+  <div class="more-icon">🏛️</div>
+  <h3>Government Bills</h3>
+  <p>Supported government payment services.</p>
+  <span>Coming Soon</span>
+</div>
+
+</div>
+
+<div class="more-notice">
+  <strong>BN KHALEED SuB</strong><br>
+  We're expanding our services to make digital payments and subscriptions easier.
+  New services will become available as integrations are completed.
+</div>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
