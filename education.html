@@ -41,6 +41,7 @@
   font-size:14px;
   margin-bottom:23px;
   overflow-wrap:anywhere;
+  line-height:1.6;
 }
 
 .edu-section-title { margin:22px 0 13px; }
@@ -182,6 +183,11 @@
   cursor:pointer;
 }
 
+.edu-submit:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .edu-notice {
   margin-top:17px;
   padding:13px;
@@ -291,16 +297,23 @@
 </select>
 
 <label for="quantity">Quantity</label>
-<input type="number" id="quantity" min="1" max="10" value="1" required>
+<input
+  type="number"
+  id="quantity"
+  min="1"
+  max="10"
+  value="1"
+  required
+>
 
-<button type="submit" class="edu-submit">
-  Continue →
+<button type="submit" class="edu-submit" id="submitButton">
+  Submit Test Request →
 </button>
 
 </form>
 
 <div class="edu-notice">
-<strong>Service status:</strong> Education services are not activated yet.
+<strong>TEST MODE:</strong> This form only saves a test request.
 No payment will be taken and no examination PIN will be issued.
 Actual examination products and availability will depend on provider integration.
 </div>
@@ -317,6 +330,7 @@ Actual examination products and availability will depend on provider integration
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
 async function checkUser() {
@@ -328,11 +342,16 @@ async function checkUser() {
   }
 
   document.getElementById("message").textContent =
-    "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
+    "Welcome, " +
+    (data.user.user_metadata.full_name || data.user.email);
 }
 
 const examSelect = document.getElementById("exam");
 const serviceSelect = document.getElementById("service");
+const quantityInput = document.getElementById("quantity");
+const form = document.getElementById("educationForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
 document.querySelectorAll(".edu-card").forEach(card => {
   card.addEventListener("click", () => {
@@ -376,11 +395,78 @@ serviceSelect.addEventListener("change", () => {
   });
 });
 
-document.getElementById("educationForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Education service is not activated yet. Your details have not been submitted.";
+  const exam = examSelect.value;
+  const service = serviceSelect.value;
+  const quantity = Number(quantityInput.value);
+
+  if (!exam || !service) {
+    message.textContent =
+      "Please select an examination and service.";
+    return;
+  }
+
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    quantity > 10
+  ) {
+    message.textContent =
+      "Quantity must be between 1 and 10.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting test request...";
+  message.textContent = "Sending your education test request...";
+
+  try {
+    const productCode =
+      "TEST-EDU-" +
+      exam.toUpperCase() + "-" +
+      service.toUpperCase().replace(/[^A-Z0-9]/g, "") +
+      "-QTY" + quantity;
+
+    const result = await callPurchaseBackend({
+      service: "education",
+      customer_reference: "EDUCATION-" + exam,
+      product_code: productCode,
+      amount: 1
+    });
+
+    const transaction =
+      result.transaction || result.data || result;
+
+    const reference =
+      transaction.reference ||
+      result.reference ||
+      "";
+
+    const status =
+      transaction.status ||
+      result.status ||
+      "pending";
+
+    message.textContent =
+      "SUCCESS: Education test request saved successfully!" +
+      (reference ? " Reference: " + reference : "") +
+      " Status: " + status;
+
+    form.reset();
+
+    document.querySelectorAll(
+      ".edu-card, .edu-service-card"
+    ).forEach(item => item.classList.remove("selected"));
+
+  } catch (error) {
+    message.textContent =
+      "ERROR: " + error.message;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
