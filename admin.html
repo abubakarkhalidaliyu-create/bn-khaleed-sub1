@@ -89,6 +89,7 @@
     }
 
     .admin-card {
+      display: block;
       padding: 20px;
       min-height: 145px;
       border-radius: 19px;
@@ -250,12 +251,25 @@
             <span class="coming-soon">Coming Soon</span>
           </div>
 
-          <div class="admin-card">
+          <!-- WORKING TRANSACTION MONITORING LINK -->
+          <a href="admin-transactions.html"
+             class="admin-card"
+             style="text-decoration:none;color:inherit;">
+
             <div class="admin-icon">💳</div>
+
             <h3>Transaction Monitoring</h3>
-            <p>Monitor transaction references, amounts and statuses.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
+
+            <p>
+              Monitor customer requests, transaction references,
+              amounts and statuses.
+            </p>
+
+            <span class="admin-status">
+              Open Transaction Monitoring →
+            </span>
+
+          </a>
 
           <div class="admin-card">
             <div class="admin-icon">💰</div>
