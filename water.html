@@ -2,67 +2,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Water Payment | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Bill Payment | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.water-page {
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.water-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+.water-top a {
+  color:#80e9d1;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.water-heading { margin-bottom:24px; }
+.water-heading h2 { font-size:27px; margin-bottom:7px; }
+.water-heading p { color:#aab9d0; }
+
+.water-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  margin-bottom:23px;
+  overflow-wrap:anywhere;
+}
+
+.water-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin:18px 0 27px;
+}
+
+.water-card {
+  border:2px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:18px 12px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.water-card:hover { transform:translateY(-4px); }
+
+.water-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+  box-shadow:0 0 20px rgba(69,224,189,.13);
+}
+
+.water-icon {
+  width:65px;
+  height:65px;
+  border-radius:19px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  background:linear-gradient(135deg,#087cb8,#37c8dc);
+}
+
+.water-card strong { display:block; }
+.water-card small {
+  display:block;
+  color:#b8c6d8;
+  margin-top:6px;
+}
+
+.water-form-card {
+  padding:23px;
+  border-radius:24px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px rgba(0,0,0,.17);
+}
+
+.water-form-card h3 { margin:0 0 18px; }
+
+.water-form-card label {
+  display:block;
+  margin:16px 0 8px;
+  color:#d6e1ef;
+  font-size:14px;
+}
+
+.water-form-card input,
+.water-form-card select {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,20,42,.75);
+  color:white;
+  outline:none;
+  box-sizing:border-box;
+  font-size:15px;
+}
+
+.water-form-card input:focus,
+.water-form-card select:focus {
+  border-color:#45e0bd;
+}
+
+.water-form-card select option {
+  background:#101d35;
+  color:white;
+}
+
+.quick-amounts {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.quick-amounts button {
+  padding:11px 5px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07);
+  color:white;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.quick-amounts button:hover {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+}
+
+.water-submit {
+  width:100%;
+  margin-top:22px;
+  padding:16px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#13cba4,#4c9dff);
+  color:#061b29;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.water-notice {
+  margin-top:17px;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,190,70,.09);
+  color:#f4d69a;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:380px) {
+  .water-page { padding:10px; }
+  .water-form-card { padding:17px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>Water Bill Payment</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="water-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Pay Water Bill</h3>
-      <p id="message">Checking your account...</p>
+<header class="water-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <form id="waterForm">
+<section class="water-heading">
+  <h2>Water Bill Payment 💧</h2>
+  <p>Manage your water utility bill payments.</p>
+</section>
 
-        <label for="provider">Select Water Provider</label>
-        <select id="provider" required>
-          <option value="">Choose provider</option>
-          <option value="State Water Board">State Water Board</option>
-          <option value="Water Corporation">Water Corporation</option>
-          <option value="Other">Other</option>
-        </select>
+<div class="water-message" id="message">
+  Checking your account...
+</div>
 
-        <label for="account">Customer / Account Number</label>
-        <input
-          type="text"
-          id="account"
-          required
-          placeholder="Enter customer account number"
-        >
+<h3>Choose Water Provider</h3>
 
-        <label for="amount">Amount (₦)</label>
-        <input
-          type="number"
-          id="amount"
-          min="500"
-          max="100000"
-          step="1"
-          required
-          placeholder="Enter amount"
-        >
+<div class="water-grid">
 
-        <button type="submit">Continue</button>
-      </form>
+<button type="button" class="water-card" data-provider="State Water Board">
+  <div class="water-icon">💧</div>
+  <strong>State Water Board</strong>
+  <small>State water services</small>
+</button>
 
-      <p>
-        Water bill payments are not activated yet.
-        No payment will be taken and no bill will be processed.
-      </p>
-    </section>
-  </main>
+<button type="button" class="water-card" data-provider="Water Corporation">
+  <div class="water-icon">🌊</div>
+  <strong>Water Corporation</strong>
+  <small>Water utility services</small>
+</button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<button type="button" class="water-card" data-provider="Other">
+  <div class="water-icon">🚰</div>
+  <strong>Other Provider</strong>
+  <small>Other water services</small>
+</button>
+
+</div>
+
+<section class="water-form-card">
+
+<h3>Payment Details</h3>
+
+<form id="waterForm">
+
+<label for="provider">Selected Provider</label>
+<select id="provider" required>
+  <option value="">Choose provider</option>
+  <option value="State Water Board">State Water Board</option>
+  <option value="Water Corporation">Water Corporation</option>
+  <option value="Other">Other</option>
+</select>
+
+<label for="account">Customer / Account Number</label>
+<input
+  type="text"
+  id="account"
+  required
+  maxlength="30"
+  placeholder="Enter customer account number"
+>
+
+<label for="amount">Amount (₦)</label>
+<input
+  type="number"
+  id="amount"
+  min="500"
+  max="100000"
+  step="1"
+  required
+  placeholder="Enter amount"
+>
+
+<div class="quick-amounts">
+  <button type="button" data-amount="1000">₦1,000</button>
+  <button type="button" data-amount="2000">₦2,000</button>
+  <button type="button" data-amount="5000">₦5,000</button>
+</div>
+
+<button type="submit" class="water-submit">
+  Continue →
+</button>
+
+</form>
+
+<div class="water-notice">
+<strong>Service status:</strong> Water bill payments are not activated yet.
+No payment will be taken and no bill will be processed.
+Actual provider availability depends on integration.
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -83,7 +304,36 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("waterForm").addEventListener("submit", function(event) {
+const providerSelect = document.getElementById("provider");
+
+document.querySelectorAll(".water-card").forEach(card => {
+  card.addEventListener("click", () => {
+    providerSelect.value = card.dataset.provider;
+
+    document.querySelectorAll(".water-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+providerSelect.addEventListener("change", () => {
+  document.querySelectorAll(".water-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.provider === providerSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".quick-amounts button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("amount").value = button.dataset.amount;
+  });
+});
+
+document.getElementById("waterForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
