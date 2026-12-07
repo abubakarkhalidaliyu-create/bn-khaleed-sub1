@@ -253,29 +253,25 @@
 
   <div class="network-grid">
 
-    <button type="button" class="network-card"
-      data-network="MTN">
+    <button type="button" class="network-card" data-network="MTN">
       <div class="network-logo mtn-logo">MTN</div>
       <strong>MTN Nigeria</strong>
       <small>Yellow network</small>
     </button>
 
-    <button type="button" class="network-card"
-      data-network="Airtel">
+    <button type="button" class="network-card" data-network="Airtel">
       <div class="network-logo airtel-logo">airtel</div>
       <strong>Airtel Nigeria</strong>
       <small>Red network</small>
     </button>
 
-    <button type="button" class="network-card"
-      data-network="Glo">
+    <button type="button" class="network-card" data-network="Glo">
       <div class="network-logo glo-logo">Glo</div>
       <strong>Glo Nigeria</strong>
       <small>Green network</small>
     </button>
 
-    <button type="button" class="network-card"
-      data-network="9mobile">
+    <button type="button" class="network-card" data-network="9mobile">
       <div class="network-logo nine-logo">9</div>
       <strong>9mobile</strong>
       <small>Green network</small>
@@ -327,15 +323,16 @@
         <button type="button" data-amount="1000">₦1,000</button>
       </div>
 
-      <button type="submit" class="airtime-submit">
-        Continue →
+      <button type="submit" class="airtime-submit" id="submitButton">
+        Submit Test Request →
       </button>
 
     </form>
 
     <div class="airtime-notice">
-      <strong>Service status:</strong> Airtime purchasing is not activated yet.
-      No payment will be taken and no recharge will be sent.
+      <strong>TEST MODE:</strong>
+      This form only records a pending test transaction in the database.
+      No money is deducted and no airtime is delivered.
     </div>
 
   </section>
@@ -350,27 +347,32 @@
 <script src="supabase-config.js"></script>
 <script src="supabase-client.js"></script>
 <script src="auth.js"></script>
+<script src="purchase.js"></script>
 
 <script>
+const message = document.getElementById("message");
+const form = document.getElementById("airtimeForm");
+const networkSelect = document.getElementById("network");
+const submitButton = document.getElementById("submitButton");
+
 async function checkUser() {
   const { data, error } = await supabaseClient.auth.getUser();
 
   if (error || !data.user) {
     window.location.replace("login.html");
-    return;
+    return false;
   }
 
-  document.getElementById("message").textContent =
+  message.textContent =
     "Welcome, " +
     (data.user.user_metadata.full_name || data.user.email);
-}
 
-const networkSelect = document.getElementById("network");
+  return true;
+}
 
 document.querySelectorAll(".network-card").forEach(card => {
   card.addEventListener("click", () => {
-    const network = card.dataset.network;
-    networkSelect.value = network;
+    networkSelect.value = card.dataset.network;
 
     document.querySelectorAll(".network-card").forEach(item => {
       item.classList.remove("selected");
@@ -396,11 +398,63 @@ document.querySelectorAll("[data-amount]").forEach(button => {
   });
 });
 
-document.getElementById("airtimeForm").addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  document.getElementById("message").textContent =
-    "Airtime service is not activated yet. Your details have not been submitted.";
+  if (!form.reportValidity()) return;
+
+  const network = networkSelect.value;
+  const phone = document.getElementById("phone").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!network || !/^[0-9]{11}$/.test(phone)) {
+    message.textContent = "Please check your network and phone number.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount < 50 || amount > 50000) {
+    message.textContent = "Enter an amount between ₦50 and ₦50,000.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving test request...";
+
+  message.textContent = "Please wait. Sending your test request.";
+
+  try {
+    const result = await callPurchaseBackend({
+      service: "airtime",
+      customer_reference: phone,
+      product_code: "TEST-AIRTIME-" + network.toUpperCase(),
+      amount: amount
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Request could not be saved.");
+    }
+
+    message.textContent =
+      "SUCCESS: " + result.message +
+      " Reference: " + result.transaction.reference +
+      " Status: " + result.transaction.status;
+
+    form.reset();
+
+    document.querySelectorAll(".network-card").forEach(card => {
+      card.classList.remove("selected");
+    });
+
+  } catch (error) {
+    console.error("Airtime test error:", error);
+
+    message.textContent =
+      "REQUEST ERROR: " + error.message;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Test Request →";
+  }
 });
 
 checkUser();
