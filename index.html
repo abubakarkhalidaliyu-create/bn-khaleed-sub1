@@ -402,7 +402,12 @@ document.getElementById("logoutButton")
 
 initializeDashboard();
 
-callPurchaseBackend()
+callPurchaseBackend({
+  service: "airtime",
+  customer_reference: "08012345678",
+  product_code: "TEST-AIRTIME",
+  amount: 100
+})
   .then(data => {
     alert("Backend SUCCESS: " + data.message);
   })
