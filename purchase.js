@@ -3,13 +3,9 @@ async function callPurchaseBackend(requestData = {}) {
   const { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
 
-  if (sessionError) {
-    throw sessionError;
-  }
+  if (sessionError) throw sessionError;
 
-  const session = sessionData.session;
-
-  if (!session) {
+  if (!sessionData.session) {
     throw new Error("Please log in first.");
   }
 
@@ -19,7 +15,18 @@ async function callPurchaseBackend(requestData = {}) {
     });
 
   if (error) {
-    throw error;
+    let message = error.message;
+
+    if (error.context instanceof Response) {
+      try {
+        const details = await error.context.clone().json();
+        message = details.message || message;
+      } catch {
+        message = error.message;
+      }
+    }
+
+    throw new Error(message);
   }
 
   return data;
