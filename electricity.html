@@ -397,14 +397,12 @@ async function checkUser() {
 
   if (error || !data.user) {
     window.location.replace("login.html");
-    return false;
+    return;
   }
 
   document.getElementById("message").textContent =
     "Welcome, " +
     (data.user.user_metadata.full_name || data.user.email);
-
-  return true;
 }
 
 const discoSelect = document.getElementById("disco");
@@ -487,7 +485,6 @@ form.addEventListener("submit", async event => {
 
   submitButton.disabled = true;
   submitButton.textContent = "Submitting test request...";
-
   message.textContent = "Sending your test request...";
 
   try {
@@ -501,10 +498,23 @@ form.addEventListener("submit", async event => {
       amount: amount
     });
 
+    // Support both nested and direct backend response formats.
+    const transaction = result.transaction || result.data || result;
+
+    const reference =
+      transaction.reference ||
+      result.reference ||
+      "Saved successfully";
+
+    const status =
+      transaction.status ||
+      result.status ||
+      "pending";
+
     message.textContent =
       "SUCCESS: Test electricity request saved successfully! " +
-      "Reference: " + result.reference +
-      " Status: " + result.status;
+      "Reference: " + reference +
+      " Status: " + status;
 
     form.reset();
     meterInput.value = "";
