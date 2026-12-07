@@ -2,66 +2,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TV Subscription | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV Subscription | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.tv-page {
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.tv-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.tv-top a {
+  color:#8de9d0;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.tv-heading { margin-bottom:22px; }
+.tv-heading h2 { font-size:27px; margin-bottom:7px; }
+.tv-heading p { color:#aab9d0; }
+
+.tv-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  margin-bottom:22px;
+  overflow-wrap:anywhere;
+}
+
+.provider-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin:18px 0 27px;
+}
+
+.provider-card {
+  border:2px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:17px 12px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.provider-card:hover { transform:translateY(-4px); }
+
+.provider-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+  box-shadow:0 0 20px rgba(69,224,189,.13);
+}
+
+.provider-logo {
+  width:65px;
+  height:65px;
+  border-radius:18px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:19px;
+}
+
+.dstv-logo {
+  background:#0072bc;
+  color:white;
+}
+
+.gotv-logo {
+  background:#f58220;
+  color:white;
+}
+
+.startimes-logo {
+  background:#e8a000;
+  color:#171717;
+  font-size:16px;
+}
+
+.provider-card strong { display:block; }
+.provider-card small {
+  display:block;
+  color:#b8c6d8;
+  margin-top:5px;
+}
+
+.tv-form-card {
+  padding:23px;
+  border-radius:24px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px rgba(0,0,0,.17);
+}
+
+.tv-form-card h3 { margin:0 0 20px; }
+
+.tv-form-card label {
+  display:block;
+  margin:16px 0 8px;
+  color:#d6e1ef;
+  font-size:14px;
+}
+
+.tv-form-card input,
+.tv-form-card select {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,20,42,.75);
+  color:white;
+  outline:none;
+  box-sizing:border-box;
+  font-size:15px;
+}
+
+.tv-form-card input:focus,
+.tv-form-card select:focus {
+  border-color:#45e0bd;
+}
+
+.tv-form-card select option {
+  background:#101d35;
+  color:white;
+}
+
+.package-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+  margin:15px 0 20px;
+}
+
+.package-card {
+  padding:16px 12px;
+  border:2px solid rgba(255,255,255,.11);
+  border-radius:16px;
+  background:rgba(255,255,255,.06);
+  color:white;
+  text-align:left;
+  cursor:pointer;
+}
+
+.package-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+}
+
+.package-card strong {
+  display:block;
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.package-card small { color:#b8c6d8; }
+
+.tv-submit {
+  width:100%;
+  margin-top:20px;
+  padding:16px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#13cba4,#4c9dff);
+  color:#061b29;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.tv-notice {
+  margin-top:17px;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,190,70,.09);
+  color:#f4d69a;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:380px) {
+  .tv-page { padding:10px; }
+  .tv-form-card { padding:17px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>TV Subscription</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="tv-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Renew TV Subscription</h3>
-      <p id="message">Checking your account...</p>
+<header class="tv-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <form id="tvForm">
+<section class="tv-heading">
+  <h2>TV Subscription 📺</h2>
+  <p>Renew your favourite television package.</p>
+</section>
 
-        <label for="provider">Select Provider</label>
-        <select id="provider" required>
-          <option value="">Choose provider</option>
-          <option value="DStv">DStv</option>
-          <option value="GOtv">GOtv</option>
-          <option value="StarTimes">StarTimes</option>
-        </select>
+<div class="tv-message" id="message">
+  Checking your account...
+</div>
 
-        <label for="smartcard">Smartcard / IUC Number</label>
-        <input
-          type="text"
-          id="smartcard"
-          required
-          placeholder="Enter smartcard or IUC number"
-        >
+<h3>Choose TV Provider</h3>
 
-        <label for="plan">Select Package</label>
-        <select id="plan" required>
-          <option value="">Choose package</option>
-          <option value="Basic">Basic</option>
-          <option value="Smart">Smart</option>
-          <option value="Classic">Classic</option>
-          <option value="Compact">Compact</option>
-          <option value="Premium">Premium</option>
-        </select>
+<div class="provider-grid">
 
-        <button type="submit">Continue</button>
-      </form>
+<button type="button" class="provider-card" data-provider="DStv">
+  <div class="provider-logo dstv-logo">DStv</div>
+  <strong>DStv</strong>
+  <small>Digital television</small>
+</button>
 
-      <p>
-        TV subscriptions are not activated yet.
-        No payment will be taken and no subscription will be renewed.
-      </p>
-    </section>
-  </main>
+<button type="button" class="provider-card" data-provider="GOtv">
+  <div class="provider-logo gotv-logo">GOtv</div>
+  <strong>GOtv</strong>
+  <small>Digital television</small>
+</button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<button type="button" class="provider-card" data-provider="StarTimes">
+  <div class="provider-logo startimes-logo">STAR</div>
+  <strong>StarTimes</strong>
+  <small>Digital television</small>
+</button>
+
+</div>
+
+<section class="tv-form-card">
+
+<h3>Subscription Details</h3>
+
+<form id="tvForm">
+
+<label for="provider">Selected Provider</label>
+<select id="provider" required>
+  <option value="">Choose provider</option>
+  <option value="DStv">DStv</option>
+  <option value="GOtv">GOtv</option>
+  <option value="StarTimes">StarTimes</option>
+</select>
+
+<label for="smartcard">Smartcard / IUC Number</label>
+<input
+  type="text"
+  id="smartcard"
+  placeholder="Enter smartcard or IUC number"
+  maxlength="30"
+  required
+>
+
+<label>Select Subscription Package</label>
+
+<div class="package-grid" id="packageGrid">
+
+<button type="button" class="package-card" data-plan="Basic">
+  <strong>Basic</strong>
+  <small>Entry package</small>
+</button>
+
+<button type="button" class="package-card" data-plan="Smart">
+  <strong>Smart</strong>
+  <small>Entertainment package</small>
+</button>
+
+<button type="button" class="package-card" data-plan="Classic">
+  <strong>Classic</strong>
+  <small>More entertainment</small>
+</button>
+
+<button type="button" class="package-card" data-plan="Compact">
+  <strong>Compact</strong>
+  <small>Popular package</small>
+</button>
+
+<button type="button" class="package-card" data-plan="Premium">
+  <strong>Premium</strong>
+  <small>Premium entertainment</small>
+</button>
+
+</div>
+
+<select id="plan" required>
+  <option value="">Choose package</option>
+  <option value="Basic">Basic</option>
+  <option value="Smart">Smart</option>
+  <option value="Classic">Classic</option>
+  <option value="Compact">Compact</option>
+  <option value="Premium">Premium</option>
+</select>
+
+<button type="submit" class="tv-submit">
+  Continue →
+</button>
+
+</form>
+
+<div class="tv-notice">
+<strong>Service status:</strong> TV subscriptions are not activated yet.
+No payment will be taken and no subscription will be renewed.
+Package names shown are examples; actual packages depend on the selected provider.
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -82,7 +351,52 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("tvForm").addEventListener("submit", function(event) {
+const providerSelect = document.getElementById("provider");
+const planSelect = document.getElementById("plan");
+
+document.querySelectorAll(".provider-card").forEach(card => {
+  card.addEventListener("click", () => {
+    providerSelect.value = card.dataset.provider;
+
+    document.querySelectorAll(".provider-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+providerSelect.addEventListener("change", () => {
+  document.querySelectorAll(".provider-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.provider === providerSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".package-card").forEach(card => {
+  card.addEventListener("click", () => {
+    planSelect.value = card.dataset.plan;
+
+    document.querySelectorAll(".package-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+planSelect.addEventListener("change", () => {
+  document.querySelectorAll(".package-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.plan === planSelect.value
+    );
+  });
+});
+
+document.getElementById("tvForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
