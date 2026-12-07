@@ -401,12 +401,13 @@ document.getElementById("logoutButton")
   });
 
 initializeDashboard();
-  callPurchaseBackend()
+
+callPurchaseBackend()
   .then(data => {
-    console.log("Backend response:", data);
+    alert("Backend SUCCESS: " + data.message);
   })
   .catch(error => {
-    console.error("Backend connection error:", error.message);
+    alert("Backend ERROR: " + error.message);
   });
 </script>
 
