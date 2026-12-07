@@ -2,70 +2,382 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Subscription | BN KHALEED SuB</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Subscription | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.data-page {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 18px;
+  color: white;
+}
+
+.data-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:10px;
+}
+
+.data-top a {
+  color:#8de9d0;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.data-heading { margin-bottom:22px; }
+.data-heading h2 { font-size:27px; margin-bottom:7px; }
+.data-heading p { color:#aab9d0; }
+
+.data-message {
+  padding:13px;
+  border-radius:13px;
+  background:rgba(69,224,189,.08);
+  color:#a9f5df;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  margin-bottom:22px;
+}
+
+.network-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin:18px 0 27px;
+}
+
+.network-card {
+  border:2px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:17px 12px;
+  color:white;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+.network-card:hover { transform:translateY(-4px); }
+
+.network-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+  box-shadow:0 0 20px rgba(69,224,189,.13);
+}
+
+.network-logo {
+  width:59px;
+  height:59px;
+  margin:0 auto 10px;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  font-weight:900;
+}
+
+.mtn-logo { background:#ffcc00; color:#111; }
+.airtel-logo { background:#ed1c24; color:white; }
+.glo-logo { background:#08a84c; color:white; }
+.nine-logo { background:#008b55; color:white; font-size:25px; }
+
+.network-card strong { display:block; font-size:15px; }
+.network-card small { display:block; color:#b8c6d8; margin-top:4px; }
+
+.plan-tabs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:17px 0;
+}
+
+.plan-tab {
+  padding:12px 5px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.07);
+  color:white;
+  cursor:pointer;
+}
+
+.plan-tab.active {
+  background:rgba(69,224,189,.17);
+  border-color:#45e0bd;
+  color:#8de9d0;
+}
+
+.bundle-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:16px 0 25px;
+}
+
+.bundle-card {
+  padding:17px 12px;
+  text-align:left;
+  color:white;
+  border:2px solid rgba(255,255,255,.11);
+  border-radius:17px;
+  background:rgba(255,255,255,.065);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.bundle-card.selected {
+  border-color:#45e0bd;
+  background:rgba(69,224,189,.13);
+}
+
+.bundle-card strong {
+  display:block;
+  font-size:22px;
+  margin-bottom:7px;
+}
+
+.bundle-card span {
+  display:block;
+  color:#b8c6d8;
+  font-size:13px;
+}
+
+.bundle-card small {
+  display:block;
+  margin-top:10px;
+  color:#8de9d0;
+  font-size:13px;
+}
+
+.data-form-card {
+  padding:23px;
+  border-radius:24px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px rgba(0,0,0,.17);
+}
+
+.data-form-card h3 { margin:0 0 20px; }
+
+.data-form-card label {
+  display:block;
+  margin:16px 0 8px;
+  color:#d6e1ef;
+  font-size:14px;
+}
+
+.data-form-card input,
+.data-form-card select {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,20,42,.75);
+  color:white;
+  outline:none;
+  box-sizing:border-box;
+  font-size:15px;
+}
+
+.data-form-card input:focus,
+.data-form-card select:focus {
+  border-color:#45e0bd;
+}
+
+.data-form-card select option {
+  background:#101d35;
+  color:white;
+}
+
+.data-submit {
+  width:100%;
+  margin-top:20px;
+  padding:16px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(120deg,#13cba4,#4c9dff);
+  color:#061b29;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.data-notice {
+  margin-top:17px;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(255,190,70,.09);
+  color:#f4d69a;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:380px) {
+  .data-page { padding:10px; }
+  .data-form-card { padding:17px; }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>BN KHALEED SuB</h1>
-    <h2>Data Subscription</h2>
-    <a href="index.html">Back to Dashboard</a>
-  </header>
+<div class="data-page">
 
-  <main>
-    <section class="dashboard">
-      <h3>Buy Data</h3>
-      <p id="message">Checking your account...</p>
+<header class="data-top">
+  <strong>BN KHALEED SuB</strong>
+  <a href="index.html">← Dashboard</a>
+</header>
 
-      <form id="dataForm">
+<section class="data-heading">
+  <h2>Buy Data</h2>
+  <p>Stay connected with affordable data bundles.</p>
+</section>
 
-        <label for="network">Select Network</label>
-        <select id="network" required>
-          <option value="">Choose network</option>
-          <option value="MTN">MTN</option>
-          <option value="Airtel">Airtel</option>
-          <option value="Glo">Glo</option>
-          <option value="9mobile">9mobile</option>
-        </select>
+<div class="data-message" id="message">
+  Checking your account...
+</div>
 
-        <label for="phone">Phone Number</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="Enter phone number"
-          pattern="[0-9]{11}"
-          maxlength="11"
-          required
-        >
+<h3>Choose Network</h3>
 
-        <label for="plan">Select Data Plan</label>
-        <select id="plan" required>
-          <option value="">Choose a plan</option>
-          <option value="500MB">500MB</option>
-          <option value="1GB">1GB</option>
-          <option value="2GB">2GB</option>
-          <option value="3GB">3GB</option>
-          <option value="5GB">5GB</option>
-          <option value="10GB">10GB</option>
-        </select>
+<div class="network-grid">
 
-        <button type="submit">Continue</button>
-      </form>
+<button type="button" class="network-card" data-network="MTN">
+  <div class="network-logo mtn-logo">MTN</div>
+  <strong>MTN Nigeria</strong>
+  <small>Yellow network</small>
+</button>
 
-      <p>
-        Data purchases are not activated yet.
-        No payment will be taken and no data will be delivered.
-      </p>
-    </section>
-  </main>
+<button type="button" class="network-card" data-network="Airtel">
+  <div class="network-logo airtel-logo">airtel</div>
+  <strong>Airtel Nigeria</strong>
+  <small>Red network</small>
+</button>
 
-  <footer>
-    <p>© 2026 BN KHALEED SuB. All rights reserved.</p>
-  </footer>
+<button type="button" class="network-card" data-network="Glo">
+  <div class="network-logo glo-logo">Glo</div>
+  <strong>Glo Nigeria</strong>
+  <small>Green network</small>
+</button>
+
+<button type="button" class="network-card" data-network="9mobile">
+  <div class="network-logo nine-logo">9</div>
+  <strong>9mobile</strong>
+  <small>Green network</small>
+</button>
+
+</div>
+
+<h3>Available Data Bundles</h3>
+
+<div class="plan-tabs">
+  <button type="button" class="plan-tab active" data-category="daily">Daily</button>
+  <button type="button" class="plan-tab" data-category="weekly">Weekly</button>
+  <button type="button" class="plan-tab" data-category="monthly">Monthly</button>
+</div>
+
+<div class="bundle-grid" id="bundleGrid">
+
+<button type="button" class="bundle-card" data-plan="500MB">
+  <strong>500MB</strong>
+  <span>Starter bundle</span>
+  <small>Choose plan →</small>
+</button>
+
+<button type="button" class="bundle-card" data-plan="1GB">
+  <strong>1GB</strong>
+  <span>Light browsing</span>
+  <small>Choose plan →</small>
+</button>
+
+<button type="button" class="bundle-card" data-plan="2GB">
+  <strong>2GB</strong>
+  <span>Everyday browsing</span>
+  <small>Choose plan →</small>
+</button>
+
+<button type="button" class="bundle-card" data-plan="3GB">
+  <strong>3GB</strong>
+  <span>More connectivity</span>
+  <small>Choose plan →</small>
+</button>
+
+<button type="button" class="bundle-card" data-plan="5GB">
+  <strong>5GB</strong>
+  <span>Heavy browsing</span>
+  <small>Choose plan →</small>
+</button>
+
+<button type="button" class="bundle-card" data-plan="10GB">
+  <strong>10GB</strong>
+  <span>Large data bundle</span>
+  <small>Choose plan →</small>
+</button>
+
+</div>
+
+<section class="data-form-card">
+
+<h3>Subscription Details</h3>
+
+<form id="dataForm">
+
+<label for="network">Selected Network</label>
+<select id="network" required>
+  <option value="">Choose network</option>
+  <option value="MTN">MTN</option>
+  <option value="Airtel">Airtel</option>
+  <option value="Glo">Glo</option>
+  <option value="9mobile">9mobile</option>
+</select>
+
+<label for="phone">Phone Number</label>
+<input
+  type="tel"
+  id="phone"
+  placeholder="08012345678"
+  pattern="[0-9]{11}"
+  maxlength="11"
+  inputmode="numeric"
+  required
+>
+
+<label for="plan">Selected Data Plan</label>
+<select id="plan" required>
+  <option value="">Choose a data plan</option>
+  <option value="500MB">500MB</option>
+  <option value="1GB">1GB</option>
+  <option value="2GB">2GB</option>
+  <option value="3GB">3GB</option>
+  <option value="5GB">5GB</option>
+  <option value="10GB">10GB</option>
+</select>
+
+<button type="submit" class="data-submit">
+  Continue →
+</button>
+
+</form>
+
+<div class="data-notice">
+  <strong>Service status:</strong> Data purchasing is not activated yet.
+  No payment will be taken and no data will be delivered.
+  Displayed bundles are design examples, not confirmed live offers.
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px 0;color:#9eacc1;font-size:12px;">
+© 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -86,7 +398,92 @@ async function checkUser() {
     "Welcome, " + (data.user.user_metadata.full_name || data.user.email);
 }
 
-document.getElementById("dataForm").addEventListener("submit", function(event) {
+const networkSelect = document.getElementById("network");
+const planSelect = document.getElementById("plan");
+
+document.querySelectorAll(".network-card").forEach(card => {
+  card.addEventListener("click", () => {
+    networkSelect.value = card.dataset.network;
+
+    document.querySelectorAll(".network-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+networkSelect.addEventListener("change", () => {
+  document.querySelectorAll(".network-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.network === networkSelect.value
+    );
+  });
+});
+
+document.querySelectorAll(".bundle-card").forEach(card => {
+  card.addEventListener("click", () => {
+    planSelect.value = card.dataset.plan;
+
+    document.querySelectorAll(".bundle-card").forEach(item =>
+      item.classList.remove("selected")
+    );
+
+    card.classList.add("selected");
+  });
+});
+
+planSelect.addEventListener("change", () => {
+  document.querySelectorAll(".bundle-card").forEach(card => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.plan === planSelect.value
+    );
+  });
+});
+
+const samplePlans = {
+  daily: ["500MB", "1GB", "2GB", "3GB"],
+  weekly: ["1GB", "2GB", "3GB", "5GB"],
+  monthly: ["1GB", "2GB", "5GB", "10GB"]
+};
+
+document.querySelectorAll(".plan-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".plan-tab").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    tab.classList.add("active");
+
+    const plans = samplePlans[tab.dataset.category];
+    const grid = document.getElementById("bundleGrid");
+
+    grid.innerHTML = plans.map(plan => `
+      <button type="button" class="bundle-card" data-plan="${plan}">
+        <strong>${plan}</strong>
+        <span>${tab.dataset.category.charAt(0).toUpperCase() +
+          tab.dataset.category.slice(1)} bundle</span>
+        <small>Choose plan →</small>
+      </button>
+    `).join("");
+
+    document.querySelectorAll(".bundle-card").forEach(card => {
+      card.addEventListener("click", () => {
+        planSelect.value = card.dataset.plan;
+
+        document.querySelectorAll(".bundle-card").forEach(item =>
+          item.classList.remove("selected")
+        );
+
+        card.classList.add("selected");
+      });
+    });
+  });
+});
+
+document.getElementById("dataForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("message").textContent =
