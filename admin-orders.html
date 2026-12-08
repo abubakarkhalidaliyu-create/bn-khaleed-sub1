@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Order Management | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.orders-page {
+  max-width:1100px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.orders-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:25px;
+}
+
+.orders-header p,
+.order-card p {
+  color:#9fb4ca;
+}
+
+.order-link {
+  display:inline-block;
+  padding:11px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:rgba(0,190,220,.15);
+  border:1px solid rgba(0,210,240,.3);
+}
+
+.orders-hero {
+  padding:25px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#10345a,#087f91);
+  margin-bottom:22px;
+}
+
+.orders-hero p {
+  color:#d8f5ff;
+  line-height:1.6;
+}
+
+.orders-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin:22px 0;
+}
+
+.order-stat,
+.order-card {
+  padding:19px;
+  border-radius:18px;
+  background:rgba(12,34,58,.8);
+  border:1px solid rgba(100,210,240,.18);
+}
+
+.order-stat span {
+  color:#9fb4ca;
+  font-size:13px;
+}
+
+.order-stat h2 {
+  color:#65e8f5;
+  margin-bottom:0;
+}
+
+.orders-toolbar {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+
+.orders-toolbar input,
+.orders-toolbar select {
+  flex:1;
+  min-width:180px;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid rgba(100,210,240,.25);
+  background:#102c49;
+  color:white;
+}
+
+.orders-toolbar select option {
+  background:#102c49;
+  color:white;
+}
+
+.order-button {
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.order-button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.orders-list {
+  display:grid;
+  gap:15px;
+}
+
+.order-card {
+  overflow-wrap:anywhere;
+}
+
+.order-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.order-card h3 {
+  margin:0 0 6px;
+}
+
+.order-card p {
+  margin:8px 0;
+  font-size:13px;
+}
+
+.order-status {
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.status-pending {
+  color:#ffd477;
+  background:rgba(255,190,50,.13);
+}
+
+.status-successful {
+  color:#73ffd0;
+  background:rgba(0,255,170,.12);
+}
+
+.status-failed {
+  color:#ff9b9b;
+  background:rgba(255,60,60,.13);
+}
+
+.order-amount {
+  color:#65e8f5;
+  font-size:21px;
+  font-weight:bold;
+}
+
+.order-empty {
+  padding:25px;
+  text-align:center;
+  border-radius:18px;
+  background:rgba(12,34,58,.7);
+  color:#b5c9dc;
+}
+
+#orderMessage {
+  color:#b9d9e9;
+  line-height:1.6;
+}
+
+.order-footer {
+  text-align:center;
+  color:#8197ad;
+  font-size:12px;
+  padding:25px 10px;
+}
+
+.order-navigation {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+@media(max-width:500px) {
+  .orders-page {
+    padding:12px;
+  }
+
+  .orders-toolbar {
+    flex-direction:column;
+  }
+
+  .orders-toolbar input,
+  .orders-toolbar select,
+  .order-button {
+    width:100%;
+    box-sizing:border-box;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container orders-page">
+
+<header class="orders-header">
+  <div>
+    <h1>BN KHALEED SuB</h1>
+    <p>Order Management Center</p>
+  </div>
+
+  <a href="admin.html" class="order-link">
+    ← Admin Dashboard
+  </a>
+</header>
+
+<section class="orders-hero">
+  <h2>📦 Order Management</h2>
+  <p>
+    Monitor customer service requests, transaction references,
+    amounts, dates and order statuses.
+  </p>
+  <span class="order-status status-pending">Administrator Area</span>
+</section>
+
+<div class="orders-stats">
+
+  <div class="order-stat">
+    <span>Total Orders</span>
+    <h2 id="totalOrders">0</h2>
+  </div>
+
+  <div class="order-stat">
+    <span>Pending</span>
+    <h2 id="pendingOrders">0</h2>
+  </div>
+
+  <div class="order-stat">
+    <span>Successful</span>
+    <h2 id="successfulOrders">0</h2>
+  </div>
+
+  <div class="order-stat">
+    <span>Failed</span>
+    <h2 id="failedOrders">0</h2>
+  </div>
+
+</div>
+
+<div class="order-navigation">
+  <a href="admin.html" class="order-link">Dashboard</a>
+  <a href="admin-customers.html" class="order-link">Customers</a>
+  <a href="admin-transactions.html" class="order-link">Transactions</a>
+</div>
+
+<div class="orders-toolbar">
+
+  <input
+    type="search"
+    id="orderSearch"
+    placeholder="Search reference, customer ID or service..."
+    autocomplete="off"
+  >
+
+  <select id="statusFilter">
+    <option value="all">All Statuses</option>
+    <option value="pending">Pending</option>
+    <option value="successful">Successful</option>
+    <option value="failed">Failed</option>
+  </select>
+
+  <button class="order-button" id="refreshButton" type="button">
+    ↻ Refresh
+  </button>
+
+</div>
+
+<p id="orderMessage" aria-live="polite">
+  Verifying administrator access...
+</p>
+
+<div id="ordersList" class="orders-list"></div>
+
+<footer class="order-footer">
+  © 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+let allOrders = [];
+
+async function loadOrders() {
+  const message = document.getElementById("orderMessage");
+  const list = document.getElementById("ordersList");
+  const button = document.getElementById("refreshButton");
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  message.textContent = "Checking administrator access...";
+  list.replaceChildren();
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      message.textContent =
+        "Access denied. Administrator permission is required.";
+      return;
+    }
+
+    message.textContent = "Loading orders from Supabase...";
+
+    const { data, error } =
+      await supabaseClient
+        .from("transactions")
+        .select("id, user_id, reference, transaction_type, service, amount, status, description, created_at")
+        .order("created_at", { ascending:false })
+        .limit(500);
+
+    if (error) throw error;
+
+    allOrders = data || [];
+
+    updateStatistics(allOrders);
+    renderOrders(allOrders);
+
+    message.textContent =
+      "Orders loaded successfully. Showing up to 500 recent records.";
+
+  } catch (error) {
+    console.error("Order loading error:", error);
+
+    message.textContent =
+      error.message || "Unable to load orders.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Refresh";
+  }
+}
+
+function updateStatistics(orders) {
+  document.getElementById("totalOrders").textContent =
+    orders.length;
+
+  document.getElementById("pendingOrders").textContent =
+    orders.filter(o => o.status === "pending").length;
+
+  document.getElementById("successfulOrders").textContent =
+    orders.filter(o => o.status === "successful").length;
+
+  document.getElementById("failedOrders").textContent =
+    orders.filter(o => o.status === "failed").length;
+}
+
+function renderOrders(orders) {
+  const list = document.getElementById("ordersList");
+  list.replaceChildren();
+
+  if (!orders.length) {
+    const empty = document.createElement("div");
+    empty.className = "order-empty";
+    empty.textContent = "No matching orders found.";
+    list.appendChild(empty);
+    return;
+  }
+
+  orders.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order-card";
+
+    const top = document.createElement("div");
+    top.className = "order-top";
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent =
+      (order.service || "General Service").toUpperCase();
+
+    const reference = document.createElement("p");
+    reference.textContent =
+      "Reference: " + (order.reference || "Unavailable");
+
+    const status = document.createElement("span");
+    const validStatus = [
+      "pending",
+      "successful",
+      "failed"
+    ].includes(order.status) ? order.status : "pending";
+
+    status.className =
+      "order-status status-" + validStatus;
+
+    status.textContent = order.status || "Unknown";
+
+    details.append(title, reference, status);
+
+    const amount = document.createElement("div");
+    amount.className = "order-amount";
+    amount.textContent =
+      "₦" + Number(order.amount || 0).toLocaleString("en-NG", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+
+    top.append(details, amount);
+
+    const customer = document.createElement("p");
+    customer.textContent = "Customer ID: " + order.user_id;
+
+    const type = document.createElement("p");
+    type.textContent =
+      "Transaction Type: " + (order.transaction_type || "N/A");
+
+    const date = document.createElement("p");
+    date.textContent =
+      "Date: " + (
+        order.created_at
+          ? new Date(order.created_at).toLocaleString("en-NG")
+          : "Unavailable"
+      );
+
+    card.append(top, customer, type, date);
+    list.appendChild(card);
+  });
+}
+
+function filterOrders() {
+  const search =
+    document.getElementById("orderSearch").value
+      .toLowerCase().trim();
+
+  const status =
+    document.getElementById("statusFilter").value;
+
+  const filtered = allOrders.filter(order => {
+    const matchesSearch = [
+      order.reference,
+      order.user_id,
+      order.service,
+      order.transaction_type,
+      order.description
+    ].some(value =>
+      String(value || "").toLowerCase().includes(search)
+    );
+
+    const matchesStatus =
+      status === "all" || order.status === status;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  renderOrders(filtered);
+}
+
+document.getElementById("orderSearch")
+  .addEventListener("input", filterOrders);
+
+document.getElementById("statusFilter")
+  .addEventListener("change", filterOrders);
+
+document.getElementById("refreshButton")
+  .addEventListener("click", loadOrders);
+
+loadOrders();
+</script>
+
+</body>
+</html>
