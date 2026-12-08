@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Wallet Management | BN KHALEED SuB</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.wallets-page {
+  max-width:1100px;
+  margin:25px auto;
+  padding:18px;
+  color:white;
+}
+
+.wallets-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:25px;
+}
+
+.wallets-header p,
+.wallet-card p {
+  color:#9fb4ca;
+}
+
+.wallet-link {
+  display:inline-block;
+  padding:11px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:rgba(0,190,220,.15);
+  border:1px solid rgba(0,210,240,.3);
+}
+
+.wallets-hero {
+  padding:25px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#10345a,#087f91);
+  margin-bottom:22px;
+}
+
+.wallets-hero p {
+  color:#d8f5ff;
+  line-height:1.6;
+}
+
+.wallet-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin:22px 0;
+}
+
+.wallet-stat,
+.wallet-card {
+  padding:20px;
+  border-radius:18px;
+  background:rgba(12,34,58,.8);
+  border:1px solid rgba(100,210,240,.18);
+}
+
+.wallet-stat span {
+  color:#9fb4ca;
+  font-size:13px;
+}
+
+.wallet-stat h2 {
+  color:#65e8f5;
+  overflow-wrap:anywhere;
+}
+
+.wallet-toolbar {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+
+.wallet-toolbar input {
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid rgba(100,210,240,.25);
+  background:#102c49;
+  color:white;
+}
+
+.wallet-button {
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.wallet-button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.wallet-list {
+  display:grid;
+  gap:15px;
+}
+
+.wallet-card {
+  overflow-wrap:anywhere;
+}
+
+.wallet-card-top {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:15px;
+}
+
+.wallet-avatar {
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.wallet-card h3 {
+  margin:0 0 5px;
+}
+
+.wallet-card p {
+  margin:8px 0;
+  font-size:13px;
+}
+
+.wallet-balance {
+  color:#65e8f5;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.wallet-status {
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  color:#73ffd0;
+  background:rgba(0,255,170,.12);
+  font-size:11px;
+}
+
+.wallet-empty {
+  padding:25px;
+  text-align:center;
+  border-radius:18px;
+  background:rgba(12,34,58,.7);
+  color:#b5c9dc;
+}
+
+#walletMessage {
+  color:#b9d9e9;
+  line-height:1.6;
+}
+
+.wallet-navigation {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.wallet-footer {
+  text-align:center;
+  color:#8197ad;
+  font-size:12px;
+  padding:25px 10px;
+}
+
+@media(max-width:500px) {
+  .wallets-page {
+    padding:12px;
+  }
+
+  .wallet-toolbar {
+    flex-direction:column;
+  }
+
+  .wallet-toolbar input,
+  .wallet-button {
+    width:100%;
+    box-sizing:border-box;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container wallets-page">
+
+<header class="wallets-header">
+  <div>
+    <h1>BN KHALEED SuB</h1>
+    <p>Wallet Management Center</p>
+  </div>
+
+  <a href="admin.html" class="wallet-link">
+    ← Admin Dashboard
+  </a>
+</header>
+
+<section class="wallets-hero">
+  <h2>💰 Wallet Management</h2>
+  <p>
+    Monitor registered customer wallets, balances,
+    currencies and account information.
+  </p>
+  <span class="wallet-status">Administrator Area</span>
+</section>
+
+<div class="wallet-stats">
+
+  <div class="wallet-stat">
+    <span>Total Wallets</span>
+    <h2 id="totalWallets">0</h2>
+  </div>
+
+  <div class="wallet-stat">
+    <span>Total Recorded Balance</span>
+    <h2 id="totalBalance">₦0.00</h2>
+  </div>
+
+</div>
+
+<div class="wallet-navigation">
+  <a href="admin.html" class="wallet-link">Dashboard</a>
+  <a href="admin-customers.html" class="wallet-link">Customers</a>
+  <a href="admin-transactions.html" class="wallet-link">Transactions</a>
+  <a href="admin-orders.html" class="wallet-link">Orders</a>
+</div>
+
+<div class="wallet-toolbar">
+  <input
+    type="search"
+    id="walletSearch"
+    placeholder="Search name, email or phone..."
+    autocomplete="off"
+  >
+
+  <button class="wallet-button" id="refreshButton" type="button">
+    ↻ Refresh
+  </button>
+</div>
+
+<p id="walletMessage" aria-live="polite">
+  Verifying administrator access...
+</p>
+
+<div id="walletList" class="wallet-list"></div>
+
+<footer class="wallet-footer">
+  © 2026 BN KHALEED SuB. All rights reserved.
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+let allWallets = [];
+
+async function loadWallets() {
+  const message = document.getElementById("walletMessage");
+  const list = document.getElementById("walletList");
+  const button = document.getElementById("refreshButton");
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  message.textContent = "Checking administrator access...";
+  list.replaceChildren();
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      message.textContent =
+        "Access denied. Administrator permission is required.";
+      return;
+    }
+
+    message.textContent = "Loading wallet records...";
+
+    const { data, error } =
+      await supabaseClient.functions.invoke("quick-action", {
+        body: { action: "list_wallets" }
+      });
+
+    if (error) throw error;
+
+    if (!data || !data.success) {
+      throw new Error(
+        data?.message || "Could not load wallet records."
+      );
+    }
+
+    allWallets = Array.isArray(data.wallets)
+      ? data.wallets
+      : [];
+
+    document.getElementById("totalWallets").textContent =
+      data.total ?? allWallets.length;
+
+    const total = allWallets.reduce(
+      (sum, wallet) => sum + Number(wallet.balance || 0), 0
+    );
+
+    document.getElementById("totalBalance").textContent =
+      "₦" + total.toLocaleString("en-NG", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+
+    message.textContent = "Wallet records loaded successfully.";
+
+    renderWallets(allWallets);
+
+  } catch (error) {
+    console.error("Wallet loading error:", error);
+
+    message.textContent =
+      error.message || "Unable to load wallet records.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Refresh";
+  }
+}
+
+function renderWallets(wallets) {
+  const list = document.getElementById("walletList");
+  list.replaceChildren();
+
+  if (!wallets.length) {
+    const empty = document.createElement("div");
+    empty.className = "wallet-empty";
+    empty.textContent = "No wallet records found.";
+    list.appendChild(empty);
+    return;
+  }
+
+  wallets.forEach(wallet => {
+    const name = wallet.full_name || "Unnamed Customer";
+
+    const initials = name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0,2)
+      .map(word => word[0])
+      .join("")
+      .toUpperCase();
+
+    const currency = wallet.currency || "NGN";
+    const balance = Number(wallet.balance || 0);
+
+    const card = document.createElement("div");
+    card.className = "wallet-card";
+
+    const top = document.createElement("div");
+    top.className = "wallet-card-top";
+
+    const avatar = document.createElement("div");
+    avatar.className = "wallet-avatar";
+    avatar.textContent = initials || "W";
+
+    const heading = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const status = document.createElement("span");
+    status.className = "wallet-status";
+    status.textContent = "Wallet Record";
+
+    heading.append(title,status);
+    top.append(avatar,heading);
+
+    const balanceLine = document.createElement("p");
+    balanceLine.className = "wallet-balance";
+    balanceLine.textContent =
+      currency + " " + balance.toLocaleString("en-NG", {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+
+    const emailLine = document.createElement("p");
+    emailLine.textContent =
+      "Email: " + (wallet.email || "Unavailable");
+
+    const phoneLine = document.createElement("p");
+    phoneLine.textContent =
+      "Phone: " + (wallet.phone || "Unavailable");
+
+    const idLine = document.createElement("p");
+    idLine.textContent =
+      "Customer ID: " + (wallet.user_id || "Unavailable");
+
+    card.append(top,balanceLine,emailLine,phoneLine,idLine);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("walletSearch")
+  .addEventListener("input", function() {
+    const search = this.value.toLowerCase().trim();
+
+    const filtered = allWallets.filter(wallet =>
+      [
+        wallet.full_name,
+        wallet.email,
+        wallet.phone
+      ].some(value =>
+        String(value || "").toLowerCase().includes(search)
+      )
+    );
+
+    renderWallets(filtered);
+  });
+
+document.getElementById("refreshButton")
+  .addEventListener("click", loadWallets);
+
+loadWallets();
+</script>
+
+</body>
+</html>
