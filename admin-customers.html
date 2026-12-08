@@ -17,156 +17,189 @@
 }
 
 .customers-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:25px;
 }
 
 .customers-header p,
 .customer-card p {
-  color: #9fb4ca;
+  color:#9fb4ca;
 }
 
 .customer-link {
-  display: inline-block;
-  padding: 11px 16px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: white;
-  background: rgba(0,190,220,.15);
-  border: 1px solid rgba(0,210,240,.3);
+  display:inline-block;
+  padding:11px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:rgba(0,190,220,.15);
+  border:1px solid rgba(0,210,240,.3);
 }
 
 .customer-hero {
-  padding: 25px;
-  border-radius: 22px;
-  background: linear-gradient(135deg,#10345a,#087f91);
-  margin-bottom: 22px;
+  padding:25px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#10345a,#087f91);
+  margin-bottom:22px;
 }
 
 .customer-hero p {
-  color: #d8f5ff;
-  line-height: 1.6;
+  color:#d8f5ff;
+  line-height:1.6;
 }
 
 .customer-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 15px;
-  margin: 22px 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin:22px 0;
 }
 
 .customer-stat,
 .customer-card {
-  padding: 20px;
-  border-radius: 18px;
-  background: rgba(12,34,58,.8);
-  border: 1px solid rgba(100,210,240,.18);
+  padding:20px;
+  border-radius:18px;
+  background:rgba(12,34,58,.8);
+  border:1px solid rgba(100,210,240,.18);
 }
 
 .customer-stat span {
-  color: #9fb4ca;
-  font-size: 13px;
+  color:#9fb4ca;
+  font-size:13px;
 }
 
 .customer-stat h2 {
-  color: #65e8f5;
+  color:#65e8f5;
+  margin-bottom:0;
 }
 
 .customer-toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 22px 0;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
 }
 
 .customer-toolbar input {
-  flex: 1;
-  min-width: 200px;
-  padding: 13px;
-  border-radius: 12px;
-  border: 1px solid rgba(100,210,240,.25);
-  background: rgba(12,34,58,.8);
-  color: white;
+  flex:1;
+  min-width:200px;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid rgba(100,210,240,.25);
+  background:rgba(12,34,58,.8);
+  color:white;
 }
 
 .customer-button {
-  border: none;
-  padding: 12px 18px;
-  border-radius: 12px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(135deg,#078fae,#06b6a4);
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(135deg,#078fae,#06b6a4);
+}
+
+.customer-button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
 }
 
 .customer-list {
-  display: grid;
-  gap: 15px;
+  display:grid;
+  gap:15px;
 }
 
 .customer-card {
-  overflow-wrap: anywhere;
+  overflow-wrap:anywhere;
 }
 
 .customer-card-top {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 15px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:15px;
 }
 
 .customer-avatar {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  font-weight: bold;
-  background: linear-gradient(135deg,#078fae,#06b6a4);
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#078fae,#06b6a4);
 }
 
 .customer-card h3 {
-  margin: 0 0 5px;
+  margin:0 0 5px;
 }
 
 .customer-card p {
-  margin: 8px 0;
-  font-size: 13px;
+  margin:8px 0;
+  font-size:13px;
 }
 
 .customer-role {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  color: #73ffd0;
-  background: rgba(0,255,170,.12);
-  font-size: 11px;
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  color:#73ffd0;
+  background:rgba(0,255,170,.12);
+  font-size:11px;
 }
 
 .customer-empty {
-  padding: 25px;
-  text-align: center;
-  border-radius: 18px;
-  background: rgba(12,34,58,.7);
-  color: #b5c9dc;
+  padding:25px;
+  text-align:center;
+  border-radius:18px;
+  background:rgba(12,34,58,.7);
+  color:#b5c9dc;
 }
 
 #customerMessage {
-  color: #b9d9e9;
-  line-height: 1.6;
+  color:#b9d9e9;
+  line-height:1.6;
 }
 
 .customer-footer {
-  text-align: center;
-  color: #8197ad;
-  font-size: 12px;
-  padding: 25px 10px;
+  text-align:center;
+  color:#8197ad;
+  font-size:12px;
+  padding:25px 10px;
+}
+
+.customer-navigation {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+@media(max-width:500px) {
+  .customers-page {
+    padding:12px;
+  }
+
+  .customer-hero {
+    padding:20px;
+  }
+
+  .customer-toolbar {
+    flex-direction:column;
+  }
+
+  .customer-toolbar input,
+  .customer-button {
+    width:100%;
+    box-sizing:border-box;
+  }
 }
 </style>
 </head>
@@ -189,8 +222,8 @@
 <section class="customer-hero">
   <h2>👥 Customer Management</h2>
   <p>
-    View registered customer accounts, contact information
-    and account registration dates.
+    Manage visibility of registered customer accounts,
+    contact information and registration records.
   </p>
   <span class="customer-role">Administrator Area</span>
 </section>
@@ -202,9 +235,15 @@
   </div>
 
   <div class="customer-stat">
-    <span>Customer Records</span>
+    <span>Records Displayed</span>
     <h2 id="recordStatus">Loading</h2>
   </div>
+</div>
+
+<div class="customer-navigation">
+  <a href="admin.html" class="customer-link">Dashboard</a>
+  <a href="admin-transactions.html" class="customer-link">Transactions</a>
+  <a href="admin-orders.html" class="customer-link">Order Management</a>
 </div>
 
 <div class="customer-toolbar">
@@ -220,7 +259,9 @@
   </button>
 </div>
 
-<p id="customerMessage">Verifying administrator access...</p>
+<p id="customerMessage" aria-live="polite">
+  Verifying administrator access...
+</p>
 
 <div id="customerList" class="customer-list"></div>
 
@@ -245,7 +286,7 @@ async function loadCustomers() {
   button.disabled = true;
   button.textContent = "Loading...";
   message.textContent = "Checking administrator access...";
-  list.innerHTML = "";
+  list.replaceChildren();
 
   try {
     const { data: authData, error: authError } =
@@ -266,6 +307,7 @@ async function loadCustomers() {
     if (profileError || !profile || profile.role !== "admin") {
       message.textContent =
         "Access denied. Administrator permission is required.";
+      document.getElementById("recordStatus").textContent = "Denied";
       return;
     }
 
@@ -284,22 +326,28 @@ async function loadCustomers() {
       );
     }
 
-    allCustomers = data.customers || [];
+    allCustomers = Array.isArray(data.customers)
+      ? data.customers
+      : [];
 
     document.getElementById("totalCustomers").textContent =
       data.total ?? allCustomers.length;
 
-    document.getElementById("recordStatus").textContent = "Loaded";
+    document.getElementById("recordStatus").textContent =
+      allCustomers.length;
+
     message.textContent = "Customer records loaded successfully.";
 
     renderCustomers(allCustomers);
 
   } catch (error) {
     console.error("Customer loading error:", error);
+
     message.textContent =
       error.message || "An error occurred while loading customers.";
 
     document.getElementById("recordStatus").textContent = "Error";
+    document.getElementById("totalCustomers").textContent = "0";
 
   } finally {
     button.disabled = false;
@@ -309,7 +357,7 @@ async function loadCustomers() {
 
 function renderCustomers(customers) {
   const list = document.getElementById("customerList");
-  list.innerHTML = "";
+  list.replaceChildren();
 
   if (!customers.length) {
     const empty = document.createElement("div");
@@ -389,6 +437,9 @@ document.getElementById("customerSearch")
         String(value || "").toLowerCase().includes(search)
       )
     );
+
+    document.getElementById("recordStatus").textContent =
+      filtered.length;
 
     renderCustomers(filtered);
   });
