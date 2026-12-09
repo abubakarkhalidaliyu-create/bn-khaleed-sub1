@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+
+  <title>Fund Wallet | BN KHALEED SuB</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .fund-page {
+      max-width: 750px;
+      margin: 25px auto;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .fund-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .fund-header a {
+      color: #76e4ff;
+      text-decoration: none;
+    }
+
+    .fund-hero {
+      padding: 25px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,#10345a,#087f91);
+      margin-bottom: 20px;
+    }
+
+    .fund-hero p {
+      color: #d8f5ff;
+      line-height: 1.6;
+    }
+
+    .fund-balance {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(12,34,58,.85);
+      border: 1px solid rgba(100,210,240,.2);
+      margin-bottom: 18px;
+    }
+
+    .fund-balance small {
+      color: #a9c5d9;
+    }
+
+    .balance-value {
+      font-size: 32px;
+      font-weight: bold;
+      margin-top: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .fund-card {
+      padding: 21px;
+      border-radius: 18px;
+      background: rgba(12,34,58,.85);
+      border: 1px solid rgba(100,210,240,.17);
+      margin-bottom: 17px;
+    }
+
+    .fund-card h3 {
+      margin-top: 0;
+    }
+
+    .account-placeholder {
+      text-align: center;
+      padding: 22px 12px;
+      border: 1px dashed rgba(100,210,240,.35);
+      border-radius: 15px;
+      background: rgba(0,190,220,.06);
+      margin-top: 15px;
+    }
+
+    .account-placeholder .icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .account-placeholder p {
+      color: #a9c5d9;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .fund-notice {
+      padding: 16px;
+      border-radius: 13px;
+      background: rgba(255,180,50,.08);
+      border: 1px solid rgba(255,180,50,.25);
+      color: #f3d49c;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .fund-button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 17px;
+      border: 0;
+      border-radius: 12px;
+      background: #526477;
+      color: #d5e0e9;
+      font-weight: bold;
+      cursor: not-allowed;
+    }
+
+    .fund-message {
+      color: #a9c5d9;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    .fund-footer {
+      text-align: center;
+      color: #8197ad;
+      font-size: 12px;
+      padding: 25px 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container fund-page">
+
+  <header class="fund-header">
+    <div>
+      <h2>BN KHALEED SuB</h2>
+      <p>Wallet Funding</p>
+    </div>
+
+    <a href="wallet.html">← My Wallet</a>
+  </header>
+
+  <section class="fund-hero">
+    <h2>Fund Your Wallet</h2>
+    <p>
+      Add money to your BN KHALEED SuB wallet
+      to prepare for airtime, data and other services.
+    </p>
+  </section>
+
+  <section class="fund-balance">
+    <small>Available Wallet Balance</small>
+    <div class="balance-value" id="walletBalance">
+      Loading...
+    </div>
+    <p id="balanceMessage" class="fund-message">
+      Checking your wallet...
+    </p>
+  </section>
+
+  <section class="fund-card">
+    <h3>🏦 Your Virtual Bank Account</h3>
+
+    <div class="account-placeholder">
+      <div class="icon">🏦</div>
+
+      <h3>Virtual Account Not Yet Available</h3>
+
+      <p>
+        Your personal funding account will appear here
+        after BN KHALEED SuB connects to an approved
+        virtual account payment provider.
+      </p>
+
+      <span class="admin-status">
+        Payment Integration Pending
+      </span>
+    </div>
+
+    <button class="fund-button" disabled>
+      Virtual Account Coming Soon
+    </button>
+  </section>
+
+  <section class="fund-card">
+    <h3>How Wallet Funding Will Work</h3>
+
+    <p>1. Your unique bank account will be assigned.</p>
+    <p>2. Transfer money to that account from your bank.</p>
+    <p>3. The payment provider verifies the transfer.</p>
+    <p>4. Your wallet is credited after verification.</p>
+    <p>5. Your funding transaction appears in your history.</p>
+  </section>
+
+  <section class="fund-notice">
+    <strong>Development Notice</strong>
+    <p>
+      This funding page is currently in test mode.
+      No bank transfer can be made through this page.
+      Do not send money to any account displayed outside
+      an approved and verified funding process.
+    </p>
+  </section>
+
+  <p id="pageMessage" class="fund-message">
+    Checking account access...
+  </p>
+
+  <footer class="fund-footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function loadFundingPage() {
+  const pageMessage = document.getElementById("pageMessage");
+  const balance = document.getElementById("walletBalance");
+  const balanceMessage = document.getElementById("balanceMessage");
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: wallet, error: walletError } =
+      await supabaseClient
+        .from("wallets")
+        .select("balance,currency")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
+
+    if (walletError) {
+      throw walletError;
+    }
+
+    if (!wallet) {
+      balance.textContent = "Not available";
+      balanceMessage.textContent =
+        "No wallet record was found for this account.";
+    } else {
+      const currency = wallet.currency || "NGN";
+      const amount = Number(wallet.balance || 0);
+
+      balance.textContent =
+        currency + " " + amount.toLocaleString("en-NG", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+      balanceMessage.textContent =
+        "Your wallet balance was loaded successfully.";
+    }
+
+    pageMessage.textContent =
+      "Your account is verified. Virtual account funding is not yet enabled.";
+
+  } catch (error) {
+    pageMessage.textContent =
+      "Could not load wallet information: " + error.message;
+
+    balance.textContent = "Unavailable";
+  }
+}
+
+loadFundingPage();
+</script>
+
+</body>
+</html>
