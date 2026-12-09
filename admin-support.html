@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Support Management | BN KHALEED SuB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .support-admin {
+      max-width: 1050px;
+      margin: 25px auto;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .support-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .support-header h1 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .support-header a {
+      color: #65e6ce;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .support-intro {
+      color: #aebdce;
+      margin-bottom: 22px;
+    }
+
+    .support-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .stat-card span {
+      display: block;
+      color: #aebdce;
+      font-size: 12px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 9px;
+    }
+
+    .support-panel {
+      padding: 21px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .support-panel h2 {
+      font-size: 18px;
+      margin: 0 0 15px;
+    }
+
+    .support-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 14px;
+    }
+
+    .support-row:last-child {
+      border-bottom: none;
+    }
+
+    .support-row span {
+      color: #aebdce;
+    }
+
+    .support-row strong {
+      text-align: right;
+    }
+
+    .pending {
+      color: #ffc66d;
+    }
+
+    .active {
+      color: #65e6ce;
+    }
+
+    .support-notice {
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(40,150,220,.10);
+      border: 1px solid rgba(70,170,240,.25);
+      color: #c6e7ff;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .support-footer {
+      text-align: center;
+      color: #8294a8;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media(max-width:550px) {
+      .support-admin {
+        padding: 12px;
+      }
+
+      .support-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .support-row {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="support-admin">
+
+  <header class="support-header">
+    <div>
+      <h1>BN KHALEED SuB</h1>
+      <p style="color:#aebdce;margin:7px 0;">
+        Customer Support Management
+      </p>
+    </div>
+
+    <a href="admin.html">← Admin Dashboard</a>
+  </header>
+
+  <p class="support-intro">
+    Monitor customer support operations and support system configuration.
+  </p>
+
+  <div class="support-stats">
+
+    <div class="stat-card">
+      <span>Total Support Tickets</span>
+      <strong>—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Pending Tickets</span>
+      <strong>—</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Resolved Tickets</span>
+      <strong>—</strong>
+    </div>
+
+  </div>
+
+  <section class="support-panel">
+    <h2>🎧 Support System Status</h2>
+
+    <div class="support-row">
+      <span>Customer Care Page</span>
+      <strong class="active">Available</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Support Ticket Database</span>
+      <strong class="pending">Not Connected</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Automatic Ticket Assignment</span>
+      <strong class="pending">Not Configured</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Email Notifications</span>
+      <strong class="pending">Not Configured</strong>
+    </div>
+
+    <div class="support-row">
+      <span>SMS Notifications</span>
+      <strong class="pending">Not Configured</strong>
+    </div>
+  </section>
+
+  <section class="support-panel">
+    <h2>📨 Ticket Management</h2>
+
+    <div class="support-row">
+      <span>New Requests</span>
+      <strong class="pending">Not Available</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Assigned Requests</span>
+      <strong class="pending">Not Available</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Resolved Requests</span>
+      <strong class="pending">Not Available</strong>
+    </div>
+
+    <div class="support-row">
+      <span>Customer Feedback</span>
+      <strong class="pending">Not Connected</strong>
+    </div>
+  </section>
+
+  <section class="support-panel">
+    <h2>📌 Development Information</h2>
+
+    <div class="support-notice">
+      This page is currently an informational support dashboard.
+
+      No customer tickets are being stored or processed here.
+      Ticket counts are not available until a secure support
+      database and management system are implemented.
+
+      Do not treat this page as a working customer ticket system.
+    </div>
+  </section>
+
+  <p class="support-footer">
+    © 2026 BN KHALEED SuB. Customer Support Management.
+  </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function verifySupportAdmin() {
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+    if (
+      profileError ||
+      !profile ||
+      profile.role !== "admin"
+    ) {
+      alert("Administrator access required.");
+      window.location.href = "index.html";
+    }
+
+  } catch (error) {
+    console.error("Support admin error:", error);
+    window.location.href = "login.html";
+  }
+}
+
+verifySupportAdmin();
+</script>
+
+</body>
+</html>
