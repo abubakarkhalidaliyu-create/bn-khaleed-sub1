@@ -124,14 +124,9 @@
       margin: 0 0 13px;
     }
 
-    .coming-soon {
-      display: inline-block;
-      font-size: 11px;
-      color: #ffd78a;
-      background: rgba(255,190,70,0.12);
-      border: 1px solid rgba(255,190,70,0.2);
-      border-radius: 20px;
-      padding: 5px 9px;
+    .admin-card .admin-status {
+      background: rgba(0,190,220,0.12);
+      color: #76e4ff;
     }
 
     .admin-info {
@@ -197,6 +192,20 @@
       font-size: 12px;
       padding: 25px 10px;
     }
+
+    @media(max-width:600px) {
+      .admin-page {
+        padding: 12px;
+      }
+
+      .admin-welcome h2 {
+        font-size: 21px;
+      }
+
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -231,7 +240,9 @@
     </section>
 
     <section>
-      <h2 class="admin-section-title">Administration Overview</h2>
+      <h2 class="admin-section-title">
+        Administration Overview
+      </h2>
 
       <p id="message">Checking administrator access...</p>
 
@@ -256,7 +267,7 @@
           <a href="admin-transactions.html" class="admin-card">
             <div class="admin-icon">💳</div>
             <h3>Transaction Monitoring</h3>
-            <p>Monitor transaction references, amounts and payment statuses.</p>
+            <p>Monitor transaction references, amounts and recorded statuses.</p>
             <span class="admin-status">Open Transaction Monitoring →</span>
           </a>
 
@@ -274,26 +285,26 @@
             <span class="admin-status">Open Service Management →</span>
           </a>
 
-          <div class="admin-card">
+          <a href="admin-pricing.html" class="admin-card">
             <div class="admin-icon">🏷️</div>
             <h3>Pricing Management</h3>
-            <p>Manage service prices and product availability.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
+            <p>Review service pricing categories and sample product prices.</p>
+            <span class="admin-status">Open Pricing Management →</span>
+          </a>
 
-          <div class="admin-card">
+          <a href="admin-reports.html" class="admin-card">
             <div class="admin-icon">📊</div>
             <h3>Reports & Analytics</h3>
-            <p>Review sales, platform activity and business reports.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
+            <p>Review transaction activity, service breakdowns and platform reports.</p>
+            <span class="admin-status">Open Reports & Analytics →</span>
+          </a>
 
-          <div class="admin-card">
+          <a href="admin-notifications.html" class="admin-card">
             <div class="admin-icon">🔔</div>
             <h3>Notifications</h3>
-            <p>Prepare customer announcements and system updates.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
+            <p>View system notices and notification service configuration.</p>
+            <span class="admin-status">Open Notifications →</span>
+          </a>
 
         </div>
 
@@ -307,19 +318,21 @@
         <div class="admin-info">
           <strong>Platform Notice</strong>
           <p>
-            The administration dashboard is currently being developed.
-            Existing test purchase requests are recorded as pending.
-            No actual payment or service delivery is taking place yet.
+            The administration dashboard is currently in development.
+            Existing purchase requests are test transactions.
+            No actual payment or provider service delivery is taking place.
           </p>
         </div>
 
         <div class="admin-buttons">
-          <button type="button" class="admin-button secondary"
+          <button type="button"
+            class="admin-button secondary"
             onclick="checkAdmin()">
             Refresh Access
           </button>
 
-          <button type="button" class="admin-button"
+          <button type="button"
+            class="admin-button"
             id="logoutButton">
             Logout
           </button>
@@ -351,7 +364,8 @@ async function checkAdmin() {
   status.textContent = "Verifying administrator...";
 
   try {
-    const { data, error } = await supabaseClient.auth.getUser();
+    const { data, error } =
+      await supabaseClient.auth.getUser();
 
     if (error || !data.user) {
       window.location.replace("login.html");
@@ -373,9 +387,10 @@ async function checkAdmin() {
     }
 
     document.getElementById("adminEmail").textContent =
-      "Email: " + data.user.email;
+      "Email: " + (data.user.email || "Not available");
 
     status.textContent = "Administrator Verified";
+
     message.textContent =
       "Your administrator access has been successfully verified.";
 
@@ -383,6 +398,7 @@ async function checkAdmin() {
 
   } catch (error) {
     status.textContent = "Verification failed";
+
     message.textContent =
       error.message || "Could not verify administrator access.";
   }
@@ -396,17 +412,23 @@ document.getElementById("logoutButton")
     button.textContent = "Logging out...";
 
     try {
-      const { error } = await supabaseClient.auth.signOut();
+      const { error } =
+        await supabaseClient.auth.signOut();
 
       if (!error) {
         window.location.replace("login.html");
       } else {
-        document.getElementById("message").textContent = error.message;
+        document.getElementById("message").textContent =
+          error.message;
+
         button.disabled = false;
         button.textContent = "Logout";
       }
+
     } catch (error) {
-      document.getElementById("message").textContent = error.message;
+      document.getElementById("message").textContent =
+        error.message;
+
       button.disabled = false;
       button.textContent = "Logout";
     }
