@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+
+  <title>Pricing Management | BN KHALEED SuB</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .pricing-page {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .pricing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .pricing-header h1 {
+      margin: 0;
+    }
+
+    .pricing-header p {
+      color: #9db3ca;
+      margin-top: 6px;
+    }
+
+    .pricing-link {
+      padding: 11px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      background: rgba(0,190,220,.15);
+      border: 1px solid rgba(0,210,240,.3);
+    }
+
+    .pricing-hero {
+      padding: 25px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,#10345a,#087f91);
+      margin-bottom: 25px;
+    }
+
+    .pricing-hero h2 {
+      margin-top: 0;
+    }
+
+    .pricing-hero p {
+      color: #d8f5ff;
+      line-height: 1.6;
+    }
+
+    .pricing-status {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: rgba(255,190,70,.13);
+      color: #ffd78a;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .pricing-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .pricing-stat {
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(12,34,58,.8);
+      border: 1px solid rgba(100,210,240,.17);
+    }
+
+    .pricing-stat p {
+      color: #9db3ca;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .pricing-stat h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .pricing-section-title {
+      color: #dff8ff;
+      margin: 30px 0 15px;
+    }
+
+    .pricing-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 14px;
+    }
+
+    .pricing-category {
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(12,34,58,.78);
+      border: 1px solid rgba(100,210,240,.17);
+    }
+
+    .pricing-category h3 {
+      margin: 0 0 8px;
+    }
+
+    .pricing-category p {
+      color: #9fb4ca;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .pricing-category span {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: rgba(255,190,70,.12);
+      color: #ffd78a;
+      font-size: 11px;
+    }
+
+    .pricing-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(100,210,240,.17);
+    }
+
+    .pricing-table {
+      width: 100%;
+      min-width: 550px;
+      border-collapse: collapse;
+      background: rgba(12,34,58,.8);
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 13px;
+    }
+
+    .pricing-table th {
+      color: #75eaff;
+      background: rgba(0,180,210,.08);
+    }
+
+    .pricing-table td {
+      color: #d4e4f1;
+    }
+
+    .demo-label {
+      color: #ffd78a;
+      font-size: 11px;
+    }
+
+    .pricing-notice {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(0,180,210,.08);
+      border: 1px solid rgba(0,200,230,.2);
+      color: #b9d9e9;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .pricing-account {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.09);
+      overflow-wrap: anywhere;
+    }
+
+    .pricing-account p {
+      color: #b5c9dc;
+    }
+
+    .pricing-button {
+      border: none;
+      padding: 12px 19px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      background: linear-gradient(135deg,#078fae,#06b6a4);
+      margin: 8px 8px 0 0;
+    }
+
+    #message {
+      color: #b9d9e9;
+      line-height: 1.6;
+    }
+
+    .pricing-footer {
+      text-align: center;
+      color: #8197ad;
+      font-size: 12px;
+      padding: 25px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container pricing-page">
+
+  <header class="pricing-header">
+    <div>
+      <h1>BN KHALEED SuB</h1>
+      <p>Pricing Management Center</p>
+    </div>
+
+    <a href="admin.html" class="pricing-link">
+      ← Admin Dashboard
+    </a>
+  </header>
+
+  <main>
+
+    <section class="pricing-hero">
+      <h2>Pricing Management</h2>
+      <p>
+        Review service categories and sample pricing structures
+        for the BN KHALEED SuB platform.
+      </p>
+
+      <span class="pricing-status" id="adminStatus">
+        Verifying administrator...
+      </span>
+    </section>
+
+    <p id="message">Checking administrator access...</p>
+
+    <div id="adminContent" hidden>
+
+      <section class="pricing-stats">
+
+        <div class="pricing-stat">
+          <p>Service Categories</p>
+          <h2>7</h2>
+        </div>
+
+        <div class="pricing-stat">
+          <p>Live Price Lists</p>
+          <h2>0</h2>
+        </div>
+
+        <div class="pricing-stat">
+          <p>Active Price Updates</p>
+          <h2>0</h2>
+        </div>
+
+        <div class="pricing-stat">
+          <p>Pricing Mode</p>
+          <h2 style="font-size:19px">Demo</h2>
+        </div>
+
+      </section>
+
+      <h2 class="pricing-section-title">
+        Service Pricing Categories
+      </h2>
+
+      <section class="pricing-categories">
+
+        <article class="pricing-category">
+          <h3>📱 Airtime</h3>
+          <p>MTN, Airtel, Glo and 9mobile.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>🌐 Data</h3>
+          <p>Mobile data plans and subscription packages.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>⚡ Electricity</h3>
+          <p>Electricity distribution and meter services.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>📺 TV Subscription</h3>
+          <p>DStv, GOtv and StarTimes.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>🎓 Education</h3>
+          <p>WAEC, NECO, JAMB and NABTEB.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>🛜 Internet</h3>
+          <p>Spectranet, Smile, FiberOne and others.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+        <article class="pricing-category">
+          <h3>💧 Water</h3>
+          <p>Water utility payment services.</p>
+          <span>Demo Pricing</span>
+        </article>
+
+      </section>
+
+      <h2 class="pricing-section-title">
+        Sample Pricing Structure
+      </h2>
+
+      <div class="pricing-table-wrap">
+
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Product</th>
+              <th>Sample Amount</th>
+              <th>Price Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Airtime</td>
+              <td>MTN Airtime</td>
+              <td>₦100</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>Data</td>
+              <td>Sample Data Plan</td>
+              <td>₦500</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>Electricity</td>
+              <td>Sample Electricity</td>
+              <td>₦1,000</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>TV</td>
+              <td>Sample Subscription</td>
+              <td>₦2,000</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>Education</td>
+              <td>Sample Examination PIN</td>
+              <td>₦3,000</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>Internet</td>
+              <td>Sample Internet Plan</td>
+              <td>₦5,000</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+
+            <tr>
+              <td>Water</td>
+              <td>Sample Water Bill</td>
+              <td>₦1,500</td>
+              <td><span class="demo-label">Demo Only</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <section class="pricing-notice">
+        <strong>Important Pricing Notice</strong>
+
+        <p>
+          All amounts displayed on this page are sample values
+          for interface demonstration only.
+        </p>
+
+        <p>
+          No prices are currently being saved to the database.
+          No customer charges, wallet balances or transactions
+          are changed by this page.
+        </p>
+
+        <p>
+          Real pricing management will require a verified product
+          catalogue, database structure and secure backend
+          authorization before changes can take effect.
+        </p>
+      </section>
+
+      <section class="pricing-account">
+        <h3>Administrator Account</h3>
+
+        <p id="adminEmail">Loading account...</p>
+        <p>Role: Administrator</p>
+        <p>Access: Verified through Supabase</p>
+
+        <button class="pricing-button" onclick="checkAdmin()">
+          Refresh Access
+        </button>
+
+        <button class="pricing-button" id="logoutButton">
+          Logout
+        </button>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="pricing-footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function checkAdmin() {
+  const message = document.getElementById("message");
+  const content = document.getElementById("adminContent");
+  const status = document.getElementById("adminStatus");
+
+  message.textContent = "Checking administrator access...";
+  content.hidden = true;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+    if (
+      profileError ||
+      !profile ||
+      profile.role !== "admin"
+    ) {
+      status.textContent = "Access denied";
+      message.textContent =
+        "Administrator permission is required.";
+      return;
+    }
+
+    document.getElementById("adminEmail").textContent =
+      "Email: " + data.user.email;
+
+    status.textContent = "Administrator Verified";
+    message.textContent =
+      "Pricing management access verified.";
+
+    content.hidden = false;
+
+  } catch (error) {
+    status.textContent = "Verification failed";
+    message.textContent =
+      error.message || "Could not verify access.";
+  }
+}
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async function() {
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    try {
+      const { error } =
+        await supabaseClient.auth.signOut();
+
+      if (!error) {
+        window.location.replace("login.html");
+      } else {
+        document.getElementById("message").textContent =
+          error.message;
+
+        button.disabled = false;
+        button.textContent = "Logout";
+      }
+
+    } catch (error) {
+      document.getElementById("message").textContent =
+        error.message;
+
+      button.disabled = false;
+      button.textContent = "Logout";
+    }
+  });
+
+checkAdmin();
+</script>
+
+</body>
+</html>
