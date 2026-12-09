@@ -1,16 +1,8 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-
-  <title>Admin Dashboard | BN KHALEED SuB</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <style>
+  <meta name="theme-color" content="#071426">  <title>Admin Dashboard | BN KHALEED SuB</title>  <link rel="stylesheet" href="style.css">  <style>
     .admin-page {
       max-width: 1100px;
       margin: 25px auto;
@@ -97,6 +89,8 @@
       border: 1px solid rgba(100, 210, 240, 0.17);
       box-shadow: 0 8px 25px rgba(0,0,0,0.16);
       transition: 0.25s ease;
+      text-decoration: none;
+      color: inherit;
     }
 
     .admin-card:hover {
@@ -195,163 +189,128 @@
       font-size: 12px;
       padding: 25px 10px;
     }
-  </style>
-</head>
-
-<body>
-
-<div class="container admin-page">
-
-  <header class="admin-header">
+  </style></head><body><div class="container admin-page">  <header class="admin-header">
     <div>
       <h1>BN KHALEED SuB</h1>
       <p>Administration Control Center</p>
+    </div><a href="index.html" class="admin-link">
+  Customer Dashboard
+</a>
+
+  </header>  <main><section class="admin-welcome">
+  <h2>Welcome, Administrator</h2>
+
+  <p>
+    Manage platform operations, monitor customer activity
+    and oversee BN KHALEED SuB services from one place.
+  </p>
+
+  <span class="admin-status" id="adminStatus">
+    Verifying administrator...
+  </span>
+</section>
+
+<section>
+  <h2 class="admin-section-title">Administration Overview</h2>
+
+  <p id="message">Checking administrator access...</p>
+
+  <div id="adminContent" hidden>
+
+    <div class="admin-grid">
+
+      <a href="admin-customers.html" class="admin-card">
+        <div class="admin-icon">👥</div>
+        <h3>Customer Management</h3>
+        <p>View customer accounts, contact details and customer records.</p>
+        <span class="admin-status">Open Customer Management →</span>
+      </a>
+
+      <a href="admin-orders.html" class="admin-card">
+        <div class="admin-icon">📦</div>
+        <h3>Order Management</h3>
+        <p>Monitor customer requests, references, amounts and order statuses.</p>
+        <span class="admin-status">Open Order Management →</span>
+      </a>
+
+      <a href="admin-transactions.html" class="admin-card">
+        <div class="admin-icon">💳</div>
+        <h3>Transaction Monitoring</h3>
+        <p>Monitor transaction references, amounts and payment statuses.</p>
+        <span class="admin-status">Open Transaction Monitoring →</span>
+      </a>
+
+      <a href="admin-wallets.html" class="admin-card">
+        <div class="admin-icon">💰</div>
+        <h3>Wallet Management</h3>
+        <p>Monitor customer wallet balances and account records.</p>
+        <span class="admin-status">Open Wallet Management →</span>
+      </a>
+
+      <div class="admin-card">
+        <div class="admin-icon">🛠️</div>
+        <h3>Service Management</h3>
+        <p>Manage airtime, data, electricity, TV and other services.</p>
+        <span class="coming-soon">Coming Soon</span>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-icon">🏷️</div>
+        <h3>Pricing Management</h3>
+        <p>Manage service prices and product availability.</p>
+        <span class="coming-soon">Coming Soon</span>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-icon">📊</div>
+        <h3>Reports & Analytics</h3>
+        <p>Review sales, platform activity and business reports.</p>
+        <span class="coming-soon">Coming Soon</span>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-icon">🔔</div>
+        <h3>Notifications</h3>
+        <p>Prepare customer announcements and system updates.</p>
+        <span class="coming-soon">Coming Soon</span>
+      </div>
+
     </div>
 
-    <a href="index.html" class="admin-link">
-      Customer Dashboard
-    </a>
-  </header>
+    <div class="admin-account">
+      <h3>Administrator Account</h3>
+      <p id="adminEmail">Loading account...</p>
+      <p>Role: Administrator</p>
+      <p>Access: Verified through Supabase</p>
+    </div>
 
-  <main>
-
-    <section class="admin-welcome">
-      <h2>Welcome, Administrator</h2>
-
+    <div class="admin-info">
+      <strong>Platform Notice</strong>
       <p>
-        Manage platform operations, monitor customer activity
-        and oversee BN KHALEED SuB services from one place.
+        The administration dashboard is currently being developed.
+        Existing test purchase requests are recorded as pending.
+        No actual payment or service delivery is taking place yet.
       </p>
+    </div>
 
-      <span class="admin-status" id="adminStatus">
-        Verifying administrator...
-      </span>
-    </section>
+    <div class="admin-buttons">
+      <button type="button" class="admin-button secondary"
+        onclick="checkAdmin()">
+        Refresh Access
+      </button>
 
-    <section>
-      <h2 class="admin-section-title">Administration Overview</h2>
+      <button type="button" class="admin-button"
+        id="logoutButton">
+        Logout
+      </button>
+    </div>
 
-      <p id="message">Checking administrator access...</p>
+  </div>
+</section>
 
-      <div id="adminContent" hidden>
-
-        <div class="admin-grid">
-
-          <div class="admin-card">
-            <div class="admin-icon">👥</div>
-            <h3>Customer Management</h3>
-            <p>View customer accounts and manage customer records.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <div class="admin-card">
-            <div class="admin-icon">📦</div>
-            <h3>Order Management</h3>
-            <p>Monitor pending service requests and order processing.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <!-- WORKING TRANSACTION MONITORING LINK -->
-          <a href="admin-transactions.html"
-             class="admin-card"
-             style="text-decoration:none;color:inherit;">
-
-            <div class="admin-icon">💳</div>
-
-            <h3>Transaction Monitoring</h3>
-
-            <p>
-              Monitor customer requests, transaction references,
-              amounts and statuses.
-            </p>
-
-            <span class="admin-status">
-              Open Transaction Monitoring →
-            </span>
-
-          </a>
-
-          <div class="admin-card">
-            <div class="admin-icon">💰</div>
-            <h3>Wallet Management</h3>
-            <p>Monitor customer wallets and wallet activity.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <div class="admin-card">
-            <div class="admin-icon">🛠️</div>
-            <h3>Service Management</h3>
-            <p>Manage airtime, data, electricity, TV and other services.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <div class="admin-card">
-            <div class="admin-icon">🏷️</div>
-            <h3>Pricing Management</h3>
-            <p>Manage service prices and product availability.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <div class="admin-card">
-            <div class="admin-icon">📊</div>
-            <h3>Reports & Analytics</h3>
-            <p>Review sales, platform activity and business reports.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-          <div class="admin-card">
-            <div class="admin-icon">🔔</div>
-            <h3>Notifications</h3>
-            <p>Prepare customer announcements and system updates.</p>
-            <span class="coming-soon">Coming Soon</span>
-          </div>
-
-        </div>
-
-        <div class="admin-account">
-          <h3>Administrator Account</h3>
-          <p id="adminEmail">Loading account...</p>
-          <p>Role: Administrator</p>
-          <p>Access: Verified through Supabase</p>
-        </div>
-
-        <div class="admin-info">
-          <strong>Platform Notice</strong>
-          <p>
-            The administration dashboard is currently being developed.
-            Existing test purchase requests are recorded as pending.
-            No actual payment or service delivery is taking place yet.
-          </p>
-        </div>
-
-        <div class="admin-buttons">
-          <button type="button" class="admin-button secondary"
-            onclick="checkAdmin()">
-            Refresh Access
-          </button>
-
-          <button type="button" class="admin-button"
-            id="logoutButton">
-            Logout
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="admin-footer">
+  </main>  <footer class="admin-footer">
     © 2026 BN KHALEED SuB. All rights reserved.
-  </footer>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="supabase-client.js"></script>
-
-<script>
+  </footer></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="supabase-client.js"></script><script>
 async function checkAdmin() {
   const message = document.getElementById("message");
   const content = document.getElementById("adminContent");
@@ -361,35 +320,42 @@ async function checkAdmin() {
   content.hidden = true;
   status.textContent = "Verifying administrator...";
 
-  const { data, error } = await supabaseClient.auth.getUser();
+  try {
+    const { data, error } = await supabaseClient.auth.getUser();
 
-  if (error || !data.user) {
-    window.location.replace("login.html");
-    return;
-  }
+    if (error || !data.user) {
+      window.location.replace("login.html");
+      return;
+    }
 
-  const { data: profile, error: profileError } =
-    await supabaseClient
-      .from("profiles")
-      .select("role")
-      .eq("id", data.user.id)
-      .maybeSingle();
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
 
-  if (profileError || !profile || profile.role !== "admin") {
-    status.textContent = "Access denied";
+    if (profileError || !profile || profile.role !== "admin") {
+      status.textContent = "Access denied";
+      message.textContent =
+        "Access denied. Administrator permission is required.";
+      return;
+    }
+
+    document.getElementById("adminEmail").textContent =
+      "Email: " + data.user.email;
+
+    status.textContent = "Administrator Verified";
     message.textContent =
-      "Access denied. Administrator permission is required.";
-    return;
+      "Your administrator access has been successfully verified.";
+
+    content.hidden = false;
+
+  } catch (error) {
+    status.textContent = "Verification failed";
+    message.textContent =
+      error.message || "Could not verify administrator access.";
   }
-
-  document.getElementById("adminEmail").textContent =
-    "Email: " + data.user.email;
-
-  status.textContent = "Administrator Verified";
-  message.textContent =
-    "Your administrator access has been successfully verified.";
-
-  content.hidden = false;
 }
 
 document.getElementById("logoutButton")
@@ -411,7 +377,5 @@ document.getElementById("logoutButton")
   });
 
 checkAdmin();
-</script>
-
-</body>
+</script></body>
 </html>
