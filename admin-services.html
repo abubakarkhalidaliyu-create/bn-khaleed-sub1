@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+
+  <title>Service Management | BN KHALEED SuB</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .services-admin {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 18px;
+      color: white;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .services-header h1 {
+      margin: 0;
+    }
+
+    .services-header p {
+      color: #9db3ca;
+      margin-top: 6px;
+    }
+
+    .back-link {
+      padding: 11px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      background: rgba(0,190,220,.15);
+      border: 1px solid rgba(0,210,240,.3);
+    }
+
+    .services-hero {
+      padding: 25px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,#10345a,#087f91);
+      margin-bottom: 25px;
+    }
+
+    .services-hero h2 {
+      margin-top: 0;
+    }
+
+    .services-hero p {
+      color: #d8f5ff;
+      line-height: 1.6;
+    }
+
+    .services-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(12,34,58,.8);
+      border: 1px solid rgba(100,210,240,.17);
+    }
+
+    .stat-card p {
+      color: #9db3ca;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card h2 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .services-title {
+      color: #dff8ff;
+      margin: 30px 0 15px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      padding: 20px;
+      border-radius: 19px;
+      background: rgba(12,34,58,.78);
+      border: 1px solid rgba(100,210,240,.17);
+      box-shadow: 0 8px 25px rgba(0,0,0,.16);
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,220,255,.55);
+    }
+
+    .service-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 9px;
+    }
+
+    .service-card p {
+      color: #9fb4ca;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .service-status {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #ffd78a;
+      background: rgba(255,190,70,.12);
+      border: 1px solid rgba(255,190,70,.2);
+      margin-top: 5px;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 13px;
+      color: #6eeaff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .service-notice {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(0,180,210,.08);
+      border: 1px solid rgba(0,200,230,.2);
+      color: #b9d9e9;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .services-account {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.09);
+      overflow-wrap: anywhere;
+    }
+
+    .services-account p {
+      color: #b5c9dc;
+    }
+
+    .services-footer {
+      text-align: center;
+      color: #8197ad;
+      font-size: 12px;
+      padding: 25px 10px;
+    }
+
+    .admin-button {
+      border: none;
+      padding: 12px 19px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      background: linear-gradient(135deg,#078fae,#06b6a4);
+      margin-top: 12px;
+    }
+
+    #message {
+      color: #b9d9e9;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container services-admin">
+
+  <header class="services-header">
+    <div>
+      <h1>BN KHALEED SuB</h1>
+      <p>Service Management Center</p>
+    </div>
+
+    <a href="admin.html" class="back-link">
+      ← Admin Dashboard
+    </a>
+  </header>
+
+  <main>
+
+    <section class="services-hero">
+      <h2>Service Management</h2>
+      <p>
+        Monitor your platform service categories, customer
+        service pages and provider integration readiness.
+      </p>
+
+      <span class="service-status" id="adminStatus">
+        Verifying administrator...
+      </span>
+    </section>
+
+    <p id="message">Checking administrator access...</p>
+
+    <div id="adminContent" hidden>
+
+      <section class="services-stats">
+
+        <div class="stat-card">
+          <p>Total Service Categories</p>
+          <h2>7</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Customer Service Pages</p>
+          <h2>7</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Live Provider Integrations</p>
+          <h2>0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Real Purchases Enabled</p>
+          <h2>0</h2>
+        </div>
+
+      </section>
+
+      <h2 class="services-title">Available Service Categories</h2>
+
+      <section class="services-grid">
+
+        <article class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>Airtime</h3>
+          <p>MTN, Airtel, Glo and 9mobile airtime interface.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="airtime.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3>Data Subscription</h3>
+          <p>Mobile data plans and sample subscription packages.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="data.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Electricity</h3>
+          <p>Electricity bill and meter payment interface.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="electricity.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">📺</div>
+          <h3>TV Subscription</h3>
+          <p>DStv, GOtv and StarTimes subscription interface.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="tv.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎓</div>
+          <h3>Education</h3>
+          <p>WAEC, NECO, JAMB and NABTEB service interface.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="education.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🛜</div>
+          <h3>Internet</h3>
+          <p>Internet subscription and sample broadband packages.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="internet.html" class="service-link">View Service →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Water</h3>
+          <p>Water utility bill payment interface.</p>
+          <span class="service-status">Test Interface Only</span>
+          <br>
+          <a href="water.html" class="service-link">View Service →</a>
+        </article>
+
+      </section>
+
+      <section class="service-notice">
+        <strong>Provider Integration Notice</strong>
+
+        <p>
+          These service pages are currently test interfaces.
+          No VTU provider API, payment gateway or live service
+          delivery is activated.
+        </p>
+
+        <p>
+          Service activation, pricing and provider configuration
+          will require secure backend integration and testing.
+        </p>
+      </section>
+
+      <section class="services-account">
+        <h3>Administrator Account</h3>
+        <p id="adminEmail">Loading account...</p>
+        <p>Role: Administrator</p>
+        <p>Access: Verified through Supabase</p>
+
+        <button class="admin-button" onclick="checkAdmin()">
+          Refresh Access
+        </button>
+
+        <button class="admin-button" id="logoutButton">
+          Logout
+        </button>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="services-footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function checkAdmin() {
+  const message = document.getElementById("message");
+  const content = document.getElementById("adminContent");
+  const status = document.getElementById("adminStatus");
+
+  message.textContent = "Checking administrator access...";
+  content.hidden = true;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+    if (
+      profileError ||
+      !profile ||
+      profile.role !== "admin"
+    ) {
+      status.textContent = "Access denied";
+      message.textContent =
+        "Administrator permission is required.";
+      return;
+    }
+
+    document.getElementById("adminEmail").textContent =
+      "Email: " + data.user.email;
+
+    status.textContent = "Administrator Verified";
+    message.textContent =
+      "Service management access verified.";
+
+    content.hidden = false;
+
+  } catch (error) {
+    status.textContent = "Verification failed";
+    message.textContent =
+      error.message || "Could not verify access.";
+  }
+}
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async function() {
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (!error) {
+      window.location.replace("login.html");
+    } else {
+      document.getElementById("message").textContent =
+        error.message;
+
+      button.disabled = false;
+      button.textContent = "Logout";
+    }
+  });
+
+checkAdmin();
+</script>
+
+</body>
+</html>
