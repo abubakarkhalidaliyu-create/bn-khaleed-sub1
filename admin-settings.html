@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+
+  <title>Platform Settings | BN KHALEED SuB</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .settings-page {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .settings-header h1 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .settings-header a {
+      color: #65e6ce;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .settings-intro {
+      color: #aebdce;
+      margin-bottom: 22px;
+    }
+
+    .settings-section {
+      padding: 21px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .settings-section h2 {
+      font-size: 18px;
+      margin: 0 0 17px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 14px;
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row span:first-child {
+      color: #aebdce;
+    }
+
+    .settings-row strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      color: #65e6ce;
+    }
+
+    .pending {
+      color: #ffc66d;
+    }
+
+    .settings-note {
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(40,150,220,.10);
+      border: 1px solid rgba(70,170,240,.25);
+      color: #c6e7ff;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .settings-footer {
+      text-align: center;
+      color: #8294a8;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media(max-width:480px) {
+      .settings-page {
+        padding: 12px;
+      }
+
+      .settings-row {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="settings-page">
+
+  <header class="settings-header">
+    <div>
+      <h1>BN KHALEED SuB</h1>
+      <p style="color:#aebdce;margin:7px 0;">
+        Platform Settings
+      </p>
+    </div>
+
+    <a href="admin.html">← Admin Dashboard</a>
+  </header>
+
+  <p class="settings-intro">
+    View your platform information, security configuration
+    and system integration status.
+  </p>
+
+  <section class="settings-section">
+    <h2>🌐 Platform Information</h2>
+
+    <div class="settings-row">
+      <span>Platform Name</span>
+      <strong>BN KHALEED SuB</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Platform Type</span>
+      <strong>VTU & Digital Services</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Website Status</span>
+      <strong class="status">Published</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Hosting</span>
+      <strong>GitHub Pages</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Primary Currency</span>
+      <strong>NGN (₦)</strong>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>👤 Administrator Information</h2>
+
+    <div class="settings-row">
+      <span>Administrator Email</span>
+      <strong id="adminEmail">Loading...</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Account Role</span>
+      <strong class="status" id="adminRole">Checking...</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Authentication</span>
+      <strong class="status">Supabase Auth</strong>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>🔐 Security Configuration</h2>
+
+    <div class="settings-row">
+      <span>Admin Role Verification</span>
+      <strong class="status">Enabled</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Database Protection</span>
+      <strong class="status">RLS Enabled</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Server Credentials</span>
+      <strong class="status">Server-side Only</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Public Secret Keys</span>
+      <strong class="status">Not Displayed</strong>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>⚙️ System Configuration</h2>
+
+    <div class="settings-row">
+      <span>Maintenance Mode</span>
+      <strong class="pending">Not Configured</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Payment Integration</span>
+      <strong class="pending">Pending</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>VTU Provider Integration</span>
+      <strong class="pending">Pending</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Automatic Notifications</span>
+      <strong class="pending">Not Configured</strong>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>🔌 Connected Services</h2>
+
+    <div class="settings-row">
+      <span>Supabase Database</span>
+      <strong class="status" id="databaseStatus">Checking...</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Supabase Authentication</span>
+      <strong class="status">Configured</strong>
+    </div>
+
+    <div class="settings-row">
+      <span>Payment Provider</span>
+      <strong class="pending">Not Connected</strong>
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2>📌 Important Information</h2>
+
+    <div class="settings-note">
+      This is an informational settings dashboard.
+
+      It does not modify database configuration, change
+      administrator permissions, activate maintenance mode,
+      or enable payment processing.
+
+      Never publish passwords, API secret keys or service-role
+      credentials in this public GitHub repository.
+
+      Live financial integrations require authorized business
+      onboarding and secure server-side configuration.
+    </div>
+  </section>
+
+  <p class="settings-footer">
+    © 2026 BN KHALEED SuB. Platform Settings.
+  </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function loadAdminSettings() {
+  const emailElement = document.getElementById("adminEmail");
+  const roleElement = document.getElementById("adminRole");
+  const databaseElement = document.getElementById("databaseStatus");
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      alert("Administrator access required.");
+      window.location.href = "index.html";
+      return;
+    }
+
+    emailElement.textContent = authData.user.email || "Unavailable";
+    roleElement.textContent = "Administrator";
+
+    const { error: databaseError } =
+      await supabaseClient
+        .from("profiles")
+        .select("id")
+        .limit(1);
+
+    if (databaseError) {
+      databaseElement.textContent = "Check Failed";
+      databaseElement.className = "pending";
+    } else {
+      databaseElement.textContent = "Connected";
+      databaseElement.className = "status";
+    }
+
+  } catch (error) {
+    console.error("Settings error:", error);
+    alert("Unable to load administrator settings.");
+    window.location.href = "login.html";
+  }
+}
+
+loadAdminSettings();
+</script>
+
+</body>
+</html>
