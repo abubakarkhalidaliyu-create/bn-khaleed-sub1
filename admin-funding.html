@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Funding Management | BN KHALEED SuB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .funding-admin {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 18px;
+      color: white;
+    }
+
+    .funding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .funding-header h1 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .funding-header a {
+      color: #65e6ce;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .funding-card {
+      padding: 22px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .funding-card h2 {
+      font-size: 18px;
+      margin: 0 0 15px;
+    }
+
+    .funding-status {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: rgba(255,180,60,.12);
+      color: #ffc66d;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .funding-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 14px;
+    }
+
+    .funding-row:last-child {
+      border-bottom: none;
+    }
+
+    .funding-row span {
+      color: #aebdce;
+    }
+
+    .funding-row strong {
+      text-align: right;
+    }
+
+    .pending {
+      color: #ffc66d;
+    }
+
+    .notice {
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(40,150,220,.10);
+      border: 1px solid rgba(70,170,240,.25);
+      color: #c6e7ff;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .funding-footer {
+      text-align: center;
+      color: #8294a8;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="funding-admin">
+
+  <header class="funding-header">
+    <div>
+      <h1>BN KHALEED SuB</h1>
+      <p style="color:#aebdce;margin:7px 0;">
+        Admin Funding Management
+      </p>
+    </div>
+
+    <a href="admin.html">← Admin Dashboard</a>
+  </header>
+
+  <section class="funding-card">
+    <h2>Wallet Funding Overview</h2>
+    <span class="funding-status">TEST MODE ONLY</span>
+
+    <div class="funding-row">
+      <span>Funding System</span>
+      <strong class="pending">Not Activated</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Payment Provider</span>
+      <strong>Not Connected</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Virtual Accounts</span>
+      <strong>Not Available</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Automatic Wallet Credit</span>
+      <strong>Disabled</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Withdrawals</span>
+      <strong>Disabled</strong>
+    </div>
+  </section>
+
+  <section class="funding-card">
+    <h2>Funding Integration Status</h2>
+
+    <div class="funding-row">
+      <span>Payment Provider Approval</span>
+      <strong class="pending">Pending</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Customer Virtual Accounts</span>
+      <strong class="pending">Pending</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Payment Webhook Verification</span>
+      <strong class="pending">Pending</strong>
+    </div>
+
+    <div class="funding-row">
+      <span>Wallet Credit Verification</span>
+      <strong class="pending">Pending</strong>
+    </div>
+  </section>
+
+  <section class="funding-card">
+    <h2>Security Information</h2>
+
+    <div class="notice">
+      This page is a read-only development dashboard.
+
+      Never credit a customer's wallet from a payment screenshot
+      or an unverified notification.
+
+      Payment credentials must remain on a secure server.
+      They must never be placed inside HTML, JavaScript files,
+      or the public GitHub repository.
+
+      Live payment activation requires an authorized business
+      owner and approved payment-provider onboarding.
+    </div>
+  </section>
+
+  <p class="funding-footer">
+    © 2026 BN KHALEED SuB. Funding Management.
+  </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function verifyAdmin() {
+  try {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      alert("Administrator access required.");
+      window.location.href = "index.html";
+      return;
+    }
+
+  } catch (error) {
+    console.error("Admin verification failed:", error);
+    window.location.href = "login.html";
+  }
+}
+
+verifyAdmin();
+</script>
+
+</body>
+</html>
