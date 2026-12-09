@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+
+  <title>Admin Notifications | BN KHALEED SuB</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .notifications-admin {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 18px;
+      color: white;
+    }
+
+    .na-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .na-header h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .na-header p {
+      color: #a9bad0;
+      margin-top: 7px;
+    }
+
+    .na-notice {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(0,180,220,.08);
+      border: 1px solid rgba(0,200,255,.2);
+      color: #b9eaff;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .na-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .na-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .na-card span {
+      display: block;
+      color: #a9bad0;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .na-card strong {
+      font-size: 24px;
+    }
+
+    .na-section {
+      padding: 19px;
+      margin-bottom: 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .na-section h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    .na-item {
+      padding: 15px;
+      margin-top: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .na-item strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .na-item p {
+      color: #b3c1d2;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .na-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: rgba(0,190,220,.12);
+      color: #76e4ff;
+      font-size: 11px;
+    }
+
+    .na-button {
+      display: inline-block;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#00b8d9,#2878ff);
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .na-status {
+      color: #a9bad0;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .na-footer {
+      text-align: center;
+      color: #91a3b8;
+      font-size: 12px;
+      padding: 15px;
+    }
+
+    @media(max-width:600px) {
+      .notifications-admin {
+        padding: 12px;
+      }
+
+      .na-header h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="notifications-admin">
+
+  <div class="na-header">
+    <div>
+      <h1>🔔 Admin Notifications</h1>
+      <p>Platform notification centre and system updates.</p>
+    </div>
+
+    <button class="na-button" id="refreshButton">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="na-notice">
+    Preview mode: this page currently displays sample system notices.
+    It does not send messages to customers or create database notifications.
+  </div>
+
+  <div class="na-grid">
+
+    <div class="na-card">
+      <span>Sample System Notices</span>
+      <strong id="noticeCount">3</strong>
+    </div>
+
+    <div class="na-card">
+      <span>Notification Delivery</span>
+      <strong>Inactive</strong>
+    </div>
+
+    <div class="na-card">
+      <span>Customer Messaging</span>
+      <strong>Not Connected</strong>
+    </div>
+
+  </div>
+
+  <div class="na-section">
+    <h2>System Notifications</h2>
+
+    <div class="na-item">
+      <strong>🧪 Test Purchase Environment</strong>
+      <p>
+        Purchase requests are currently recorded as test transactions.
+        No real provider service or payment is processed.
+      </p>
+      <span class="na-tag">System Information</span>
+    </div>
+
+    <div class="na-item">
+      <strong>🛡️ Administrator Security</strong>
+      <p>
+        Administrator pages require an authenticated account with
+        administrator access.
+      </p>
+      <span class="na-tag">Security Notice</span>
+    </div>
+
+    <div class="na-item">
+      <strong>📊 Reports & Analytics</strong>
+      <p>
+        Transaction reports display recorded test activity and should
+        not be treated as verified business revenue.
+      </p>
+      <span class="na-tag">Platform Update</span>
+    </div>
+  </div>
+
+  <div class="na-section">
+    <h2>Notification Services</h2>
+
+    <div class="na-item">
+      <strong>Email Notifications</strong>
+      <p>Not connected. No customer emails are sent from this page.</p>
+      <span class="na-tag">Not Configured</span>
+    </div>
+
+    <div class="na-item">
+      <strong>SMS Notifications</strong>
+      <p>SMS provider integration has not been configured.</p>
+      <span class="na-tag">Not Configured</span>
+    </div>
+
+    <div class="na-item">
+      <strong>In-App Notifications</strong>
+      <p>
+        A database-backed customer notification system has not yet
+        been connected.
+      </p>
+      <span class="na-tag">Not Configured</span>
+    </div>
+
+    <p class="na-status" id="pageStatus">
+      Checking administrator access...
+    </p>
+  </div>
+
+  <div class="na-footer">
+    BN KHALEED SuB — Admin Notification Centre
+    <br>
+    <br>
+    <a href="admin.html" style="color:#65dfff;">
+      ← Back to Admin Dashboard
+    </a>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+async function checkAdminAccess() {
+  const status = document.getElementById("pageStatus");
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", data.session.user.id)
+        .single();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      document.querySelector(".notifications-admin").innerHTML =
+        "<h2>Access Denied</h2><p>Administrator access is required.</p>";
+      return;
+    }
+
+    status.textContent =
+      "Administrator access verified. Preview notifications loaded.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Unable to verify access: " + error.message;
+  }
+}
+
+document.getElementById("refreshButton")
+  .addEventListener("click", checkAdminAccess);
+
+checkAdminAccess();
+</script>
+
+</body>
+</html>
