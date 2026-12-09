@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>Admin Overview | BN KHALEED SuB</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .overview-page {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .overview-header h1 { margin: 0; }
+
+    .overview-link {
+      color: #76e4ff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border: 1px solid rgba(100,220,255,.25);
+      border-radius: 12px;
+    }
+
+    .overview-intro {
+      padding: 23px;
+      border-radius: 20px;
+      background: linear-gradient(135deg,#10345a,#087f91);
+      margin-bottom: 22px;
+    }
+
+    .overview-intro p {
+      color: #d8f5ff;
+      line-height: 1.6;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 15px;
+    }
+
+    .overview-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(12,34,58,.85);
+      border: 1px solid rgba(100,210,240,.18);
+    }
+
+    .overview-card .symbol {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .overview-card h3 {
+      font-size: 14px;
+      color: #a9c5d9;
+      margin: 0 0 12px;
+    }
+
+    .overview-value {
+      font-size: 27px;
+      font-weight: bold;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .overview-note {
+      color: #8fa9bf;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .overview-message {
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(0,190,220,.08);
+      color: #b9d9e9;
+      line-height: 1.6;
+    }
+
+    .overview-button {
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 11px;
+      color: white;
+      background: linear-gradient(135deg,#078fae,#06b6a4);
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .overview-button:disabled {
+      opacity: .6;
+    }
+
+    .overview-footer {
+      text-align: center;
+      color: #8197ad;
+      font-size: 12px;
+      padding: 25px 5px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container overview-page">
+
+  <header class="overview-header">
+    <div>
+      <h1>Admin Overview</h1>
+      <p>BN KHALEED SuB Control Center</p>
+    </div>
+    <a class="overview-link" href="admin.html">← Admin Dashboard</a>
+  </header>
+
+  <section class="overview-intro">
+    <h2>Platform Statistics</h2>
+    <p>
+      View customer accounts, recorded orders, transaction
+      statuses and wallet balances from your database.
+    </p>
+  </section>
+
+  <p id="overviewMessage" class="overview-message">
+    Verifying administrator access...
+  </p>
+
+  <div id="overviewContent" hidden>
+
+    <div class="overview-grid">
+
+      <div class="overview-card">
+        <div class="symbol">👥</div>
+        <h3>Total Customers</h3>
+        <div class="overview-value" id="customers">—</div>
+        <div class="overview-note">Registered non-admin profiles</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">📦</div>
+        <h3>Total Orders</h3>
+        <div class="overview-value" id="orders">—</div>
+        <div class="overview-note">Recorded transaction requests</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">⏳</div>
+        <h3>Pending Orders</h3>
+        <div class="overview-value" id="pending">—</div>
+        <div class="overview-note">Records marked pending</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">✅</div>
+        <h3>Successful Orders</h3>
+        <div class="overview-value" id="successful">—</div>
+        <div class="overview-note">Records marked successful</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">❌</div>
+        <h3>Failed Orders</h3>
+        <div class="overview-value" id="failed">—</div>
+        <div class="overview-note">Records marked failed</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">💰</div>
+        <h3>Total Wallet Balances</h3>
+        <div class="overview-value" id="wallets">—</div>
+        <div class="overview-note">Recorded customer wallet balances</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="symbol">📊</div>
+        <h3>Recorded Transaction Amount</h3>
+        <div class="overview-value" id="amount">—</div>
+        <div class="overview-note">Sum of recorded transaction amounts, not verified revenue</div>
+      </div>
+
+    </div>
+
+    <button class="overview-button" id="refreshButton">
+      ↻ Refresh Statistics
+    </button>
+
+  </div>
+
+  <footer class="overview-footer">
+    © 2026 BN KHALEED SuB. All rights reserved.
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+
+<script>
+const money = value =>
+  "₦" + Number(value || 0).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+async function loadOverview() {
+  const message = document.getElementById("overviewMessage");
+  const content = document.getElementById("overviewContent");
+  const button = document.getElementById("refreshButton");
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  message.textContent = "Loading database statistics...";
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const { data: profile, error: roleError } =
+      await supabaseClient
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (roleError || !profile || profile.role !== "admin") {
+      message.textContent =
+        "Access denied. Administrator permission is required.";
+      return;
+    }
+
+    content.hidden = false;
+
+    const results = await Promise.all([
+      supabaseClient
+        .from("profiles")
+        .select("id", { count: "exact", head: true })
+        .neq("role", "admin"),
+
+      supabaseClient
+        .from("transactions")
+        .select("id,status,amount"),
+
+      supabaseClient
+        .from("wallets")
+        .select("balance")
+    ]);
+
+    const [customerResult, transactionResult, walletResult] = results;
+
+    if (customerResult.error) {
+      throw new Error("Customers: " + customerResult.error.message);
+    }
+
+    if (transactionResult.error) {
+      throw new Error("Transactions: " + transactionResult.error.message);
+    }
+
+    if (walletResult.error) {
+      throw new Error("Wallets: " + walletResult.error.message);
+    }
+
+    const transactions = transactionResult.data || [];
+    const wallets = walletResult.data || [];
+
+    const pendingCount = transactions.filter(
+      item => String(item.status).toLowerCase() === "pending"
+    ).length;
+
+    const successfulCount = transactions.filter(
+      item => String(item.status).toLowerCase() === "successful"
+    ).length;
+
+    const failedCount = transactions.filter(
+      item => String(item.status).toLowerCase() === "failed"
+    ).length;
+
+    const totalWallets = wallets.reduce(
+      (sum, item) => sum + Number(item.balance || 0), 0
+    );
+
+    const totalAmount = transactions.reduce(
+      (sum, item) => sum + Number(item.amount || 0), 0
+    );
+
+    document.getElementById("customers").textContent =
+      customerResult.count ?? 0;
+
+    document.getElementById("orders").textContent =
+      transactions.length;
+
+    document.getElementById("pending").textContent =
+      pendingCount;
+
+    document.getElementById("successful").textContent =
+      successfulCount;
+
+    document.getElementById("failed").textContent =
+      failedCount;
+
+    document.getElementById("wallets").textContent =
+      money(totalWallets);
+
+    document.getElementById("amount").textContent =
+      money(totalAmount);
+
+    message.textContent =
+      "Statistics loaded successfully from Supabase. " +
+      "Transaction records are limited to the rows returned by the database query.";
+
+  } catch (error) {
+    message.textContent =
+      "Could not load statistics: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Refresh Statistics";
+  }
+}
+
+document.getElementById("refreshButton")
+  .addEventListener("click", loadOverview);
+
+loadOverview();
+</script>
+
+</body>
+</html>
