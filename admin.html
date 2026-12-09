@@ -5,9 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071426">
-
   <title>Admin Dashboard | BN KHALEED SuB</title>
-
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -27,10 +25,7 @@
       margin-bottom: 25px;
     }
 
-    .admin-header h1 {
-      margin: 0;
-      color: #fff;
-    }
+    .admin-header h1 { margin: 0; }
 
     .admin-header p {
       color: #9db3ca;
@@ -43,17 +38,17 @@
       color: #fff;
       padding: 11px 16px;
       border-radius: 12px;
-      background: rgba(0, 190, 220, 0.15);
-      border: 1px solid rgba(0, 210, 240, 0.3);
+      background: rgba(0,190,220,.15);
+      border: 1px solid rgba(0,210,240,.3);
     }
 
     .admin-welcome {
       padding: 25px;
       border-radius: 22px;
-      background: linear-gradient(135deg, #10345a, #087f91);
-      border: 1px solid rgba(255,255,255,0.13);
+      background: linear-gradient(135deg,#10345a,#087f91);
+      border: 1px solid rgba(255,255,255,.13);
       margin-bottom: 25px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
     }
 
     .admin-welcome h2 {
@@ -70,7 +65,7 @@
       display: inline-block;
       padding: 7px 12px;
       border-radius: 30px;
-      background: rgba(0,255,170,0.15);
+      background: rgba(0,255,170,.15);
       color: #73ffd0;
       font-size: 13px;
       margin-top: 8px;
@@ -84,7 +79,7 @@
 
     .admin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
       gap: 16px;
     }
 
@@ -93,17 +88,17 @@
       padding: 20px;
       min-height: 145px;
       border-radius: 19px;
-      background: rgba(12, 34, 58, 0.78);
-      border: 1px solid rgba(100, 210, 240, 0.17);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.16);
-      transition: 0.25s ease;
+      background: rgba(12,34,58,.78);
+      border: 1px solid rgba(100,210,240,.17);
+      box-shadow: 0 8px 25px rgba(0,0,0,.16);
+      transition: .25s ease;
       text-decoration: none;
       color: inherit;
     }
 
     .admin-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(0,220,255,0.55);
+      border-color: rgba(0,220,255,.55);
     }
 
     .admin-icon {
@@ -125,7 +120,7 @@
     }
 
     .admin-card .admin-status {
-      background: rgba(0,190,220,0.12);
+      background: rgba(0,190,220,.12);
       color: #76e4ff;
     }
 
@@ -133,8 +128,8 @@
       margin-top: 25px;
       padding: 18px;
       border-radius: 17px;
-      background: rgba(0, 180, 210, 0.08);
-      border: 1px solid rgba(0, 200, 230, 0.2);
+      background: rgba(0,180,210,.08);
+      border: 1px solid rgba(0,200,230,.2);
       color: #b9d9e9;
       line-height: 1.6;
       font-size: 13px;
@@ -144,8 +139,8 @@
       margin-top: 20px;
       padding: 18px;
       border-radius: 17px;
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.09);
       overflow-wrap: anywhere;
     }
 
@@ -168,16 +163,16 @@
       cursor: pointer;
       color: #fff;
       font-weight: bold;
-      background: linear-gradient(135deg, #078fae, #06b6a4);
+      background: linear-gradient(135deg,#078fae,#06b6a4);
     }
 
     .admin-button.secondary {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
     }
 
     .admin-button:disabled {
-      opacity: 0.6;
+      opacity: .6;
       cursor: wait;
     }
 
@@ -194,17 +189,9 @@
     }
 
     @media(max-width:600px) {
-      .admin-page {
-        padding: 12px;
-      }
-
-      .admin-welcome h2 {
-        font-size: 21px;
-      }
-
-      .admin-grid {
-        grid-template-columns: 1fr;
-      }
+      .admin-page { padding: 12px; }
+      .admin-welcome h2 { font-size: 21px; }
+      .admin-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -228,12 +215,10 @@
 
     <section class="admin-welcome">
       <h2>Welcome, Administrator</h2>
-
       <p>
         Manage platform operations, monitor customer activity
         and oversee BN KHALEED SuB services from one place.
       </p>
-
       <span class="admin-status" id="adminStatus">
         Verifying administrator...
       </span>
@@ -241,7 +226,7 @@
 
     <section>
       <h2 class="admin-section-title">
-        Administration Overview
+        Administration Control Center
       </h2>
 
       <p id="message">Checking administrator access...</p>
@@ -250,7 +235,15 @@
 
         <div class="admin-grid">
 
-          <!-- 1. Customer Management -->
+          <!-- Platform Overview -->
+          <a href="admin-overview.html" class="admin-card">
+            <div class="admin-icon">📈</div>
+            <h3>Platform Overview</h3>
+            <p>View total customers, orders, transactions and wallet balances.</p>
+            <span class="admin-status">Open Platform Overview →</span>
+          </a>
+
+          <!-- Customer Management -->
           <a href="admin-customers.html" class="admin-card">
             <div class="admin-icon">👥</div>
             <h3>Customer Management</h3>
@@ -258,7 +251,7 @@
             <span class="admin-status">Open Customer Management →</span>
           </a>
 
-          <!-- 2. Order Management -->
+          <!-- Order Management -->
           <a href="admin-orders.html" class="admin-card">
             <div class="admin-icon">📦</div>
             <h3>Order Management</h3>
@@ -266,7 +259,7 @@
             <span class="admin-status">Open Order Management →</span>
           </a>
 
-          <!-- 3. Transaction Monitoring -->
+          <!-- Transaction Monitoring -->
           <a href="admin-transactions.html" class="admin-card">
             <div class="admin-icon">💳</div>
             <h3>Transaction Monitoring</h3>
@@ -274,7 +267,7 @@
             <span class="admin-status">Open Transaction Monitoring →</span>
           </a>
 
-          <!-- 4. Wallet Management -->
+          <!-- Wallet Management -->
           <a href="admin-wallets.html" class="admin-card">
             <div class="admin-icon">💰</div>
             <h3>Wallet Management</h3>
@@ -282,7 +275,7 @@
             <span class="admin-status">Open Wallet Management →</span>
           </a>
 
-          <!-- 5. Service Management -->
+          <!-- Service Management -->
           <a href="admin-services.html" class="admin-card">
             <div class="admin-icon">🛠️</div>
             <h3>Service Management</h3>
@@ -290,7 +283,7 @@
             <span class="admin-status">Open Service Management →</span>
           </a>
 
-          <!-- 6. Pricing Management -->
+          <!-- Pricing Management -->
           <a href="admin-pricing.html" class="admin-card">
             <div class="admin-icon">🏷️</div>
             <h3>Pricing Management</h3>
@@ -298,7 +291,7 @@
             <span class="admin-status">Open Pricing Management →</span>
           </a>
 
-          <!-- 7. Reports & Analytics -->
+          <!-- Reports and Analytics -->
           <a href="admin-reports.html" class="admin-card">
             <div class="admin-icon">📊</div>
             <h3>Reports & Analytics</h3>
@@ -306,7 +299,7 @@
             <span class="admin-status">Open Reports & Analytics →</span>
           </a>
 
-          <!-- 8. Notifications -->
+          <!-- Notifications -->
           <a href="admin-notifications.html" class="admin-card">
             <div class="admin-icon">🔔</div>
             <h3>Notifications</h3>
@@ -326,7 +319,7 @@
         <div class="admin-info">
           <strong>Platform Notice</strong>
           <p>
-            The administration dashboard is currently in development.
+            This dashboard is under development.
             Existing purchase requests are test transactions.
             No actual payment or provider service delivery is taking place.
           </p>
@@ -400,13 +393,12 @@ async function checkAdmin() {
     status.textContent = "Administrator Verified";
 
     message.textContent =
-      "Your administrator access has been successfully verified.";
+      "Administrator access successfully verified.";
 
     content.hidden = false;
 
   } catch (error) {
     status.textContent = "Verification failed";
-
     message.textContent =
       error.message || "Could not verify administrator access.";
   }
@@ -428,7 +420,6 @@ document.getElementById("logoutButton")
       } else {
         document.getElementById("message").textContent =
           error.message;
-
         button.disabled = false;
         button.textContent = "Logout";
       }
@@ -436,7 +427,6 @@ document.getElementById("logoutButton")
     } catch (error) {
       document.getElementById("message").textContent =
         error.message;
-
       button.disabled = false;
       button.textContent = "Logout";
     }
